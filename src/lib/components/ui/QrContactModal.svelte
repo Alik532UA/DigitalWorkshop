@@ -5,7 +5,8 @@
 	import { config } from '$lib/config';
 	import { getLanguage } from '$lib/i18n/LanguageState.svelte';
 	import { getQrStrings } from '$lib/data/qrStrings';
-	import { buildQrTargetUrl, standMode } from '$lib/services/standMode.svelte';
+	import { buildQrTargetUrl } from '$lib/services/qrUrl';
+	import { standMode } from '$lib/services/standMode.svelte';
 	import { focusTrap } from '$lib/utils/focusTrap';
 	import StandModeSegmented from './StandModeSegmented.svelte';
 	import telegramIcon from '$lib/assets/social/message_telegram_512.svg';

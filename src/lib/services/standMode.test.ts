@@ -52,7 +52,7 @@ describe('standMode service', () => {
 	});
 
 	it('buildQrTargetUrl зберігає вкладку й слайд, але прибирає службові параметри', async () => {
-		const { buildQrTargetUrl } = await import('./standMode.svelte');
+		const { buildQrTargetUrl } = await import('./qrUrl');
 		const cleaned = buildQrTargetUrl(
 			'https://alik532ua.github.io/DigitalWorkshop/en/?tab=apps&slide=2&stand=qr&debug=1&hotkeys=off'
 		);

@@ -1,30 +1,10 @@
 import { browser } from '$app/environment';
-import { SvelteURL } from 'svelte/reactivity';
 import { storage } from './storage';
 
 export type ContactMode = 'messengers' | 'adaptive' | 'qr';
 
 /** Ключ у сховищі. Префікс проєкту додає фасад (`digitalworkshop_`). */
 const STORAGE_KEY = 'standMode';
-
-/** Службові параметри, які не повинні потрапляти в QR-код для іншого пристрою. */
-const STRIPPED_PARAMS = ['stand', 'debug', 'hotkeys'] as const;
-
-/**
- * Будує URL для QR-коду на основі поточної адреси, зберігаючи мову, вкладку
- * та слайд, але прибираючи службові параметри стенда/налагодження.
- */
-export function buildQrTargetUrl(rawUrl: string): string {
-	try {
-		const url = new SvelteURL(rawUrl);
-		for (const param of STRIPPED_PARAMS) {
-			url.searchParams.delete(param);
-		}
-		return url.toString();
-	} catch {
-		return rawUrl;
-	}
-}
 
 /**
  * Визначає, чи пристрій є телефоном / сенсорним / вузьким екраном.
