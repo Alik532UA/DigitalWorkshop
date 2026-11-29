@@ -136,7 +136,9 @@ describe('залежності', () => {
 			// TypeScript підхоплює його сам. Без нього `svelte-check` падає на
 			// `node:fs` в інваріантах цієї теки, і виглядає це як помилка коду,
 			// а не як відсутній пакет (CODE-QUALITY-v8 § 1.1).
-			'@types/node'
+			'@types/node',
+			// Типи для `qrcode`, підхоплюються TypeScript автоматично.
+			'@types/qrcode'
 		]);
 
 		const unused = Object.keys(all)

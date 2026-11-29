@@ -1,5 +1,6 @@
 <script lang="ts">
     import { config } from '$lib/config';
+    import { standMode } from '$lib/services/standMode.svelte';
     import { getTabs, getTheme } from "$lib/controllers/UiState.svelte";
     import { t } from "$lib/i18n/LanguageState.svelte";
     import { MessageSquare, Zap } from "lucide-svelte";
@@ -17,12 +18,12 @@
 
 <nav class="mobile-bottom-header" style="--glass-blur-dynamic: blur(20px);">
     <div class="mobile-bottom-header__content">
-        <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="bottom-btn">
+        <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="bottom-btn" onclick={(e) => standMode.handleContactClick(e)}>
             <MessageSquare size={20} />
             <span>{t.footer.ask}</span>
         </a>
         
-        <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="bottom-btn cta">
+        <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="bottom-btn cta" onclick={(e) => standMode.handleContactClick(e)}>
             <Zap size={20} />
             <span>{orderText}</span>
         </a>

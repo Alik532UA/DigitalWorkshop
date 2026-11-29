@@ -1,6 +1,9 @@
 <script lang="ts">
     import { fly } from 'svelte/transition';
     import { config } from '$lib/config';
+    import { getLanguage } from '$lib/i18n/LanguageState.svelte';
+    import { getQrStrings } from '$lib/data/qrStrings';
+    import { standMode } from '$lib/services/standMode.svelte';
     import telegramIcon from '$lib/assets/social/message_telegram_512.svg';
     import viberIcon from '$lib/assets/social/message_viber_512.svg';
     import whatsappIcon from '$lib/assets/social/message_whatsapp_512.svg';
@@ -70,6 +73,9 @@
      */
     let { children, isIconMode = false, customStyle = '' } = $props();
 
+    const language = getLanguage();
+    const qrStrings = $derived(getQrStrings(language.current));
+
     let isHovered = $state(false);
     let isTouch = $state(false);
 
@@ -77,7 +83,7 @@
     let triggerEl: HTMLDivElement | undefined = $state();
 
     function handleMouseEnter() {
-        if (!isTouch) isHovered = true;
+        if (!isTouch && !standMode.enabled) isHovered = true;
     }
 
     function handleMouseLeave() {
@@ -89,11 +95,21 @@
     }
 
     function toggle() {
+        if (standMode.enabled) {
+            isHovered = false;
+            standMode.openModal();
+            return;
+        }
         isHovered = !isHovered;
     }
 
     /** Відкриття з клавіатури: слідом за станом переїжджає й фокус. */
     function openWithKeyboard() {
+        if (standMode.enabled) {
+            isHovered = false;
+            standMode.openModal();
+            return;
+        }
         isHovered = true;
         // Після оновлення DOM — посилань до цього моменту ще не існує.
         requestAnimationFrame(() => {
@@ -189,6 +205,34 @@
             <a href={config.linkedinUrl} target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" onclick={(e) => e.stopPropagation()}>
                 <img src={linkedinIcon} alt="LinkedIn" loading="eager" decoding="async" />
             </a>
+            <button
+                type="button"
+                class="social-icon qr-trigger-btn"
+                aria-label={qrStrings.qrIconLabel}
+                data-testid="contact-qr-btn"
+                onclick={(e) => {
+                    e.stopPropagation();
+                    isHovered = false;
+                    standMode.openModal();
+                }}
+            >
+                <span class="qr-icon-circle" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="5" height="5" x="3" y="3" rx="1" />
+                        <rect width="5" height="5" x="16" y="3" rx="1" />
+                        <rect width="5" height="5" x="3" y="16" rx="1" />
+                        <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+                        <path d="M21 21v.01" />
+                        <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+                        <path d="M3 12h.01" />
+                        <path d="M12 3h.01" />
+                        <path d="M12 16v.01" />
+                        <path d="M16 12h1" />
+                        <path d="M21 12v.01" />
+                        <path d="M12 21v-1" />
+                    </svg>
+                </span>
+            </button>
             <!-- eslint-enable svelte/no-navigation-without-resolve -->
         </div>
     {/if}
@@ -242,11 +286,14 @@
     .contact-dropdown-wrapper:not(.is-icon-mode) .social-options {
         position: absolute;
         top: 0;
-        left: 0;
-        width: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 100%;
+        width: max-content;
         height: 100%;
         justify-content: center;
         align-items: center;
+        gap: 12px;
     }
 
     /* Режим іконки на комп'ютері (горизонтально, замість кнопки) */
@@ -291,6 +338,34 @@
 
     .social-icon:hover img {
         filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); /* Тільки посилення тіні без підняття */
+    }
+
+    .qr-trigger-btn {
+        border: none;
+        background: transparent;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .qr-icon-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        color: #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+        transition: box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .qr-trigger-btn:hover .qr-icon-circle {
+        background: rgba(255, 255, 255, 0.32);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
     }
 
     /* Режим іконки на телефоні (вертикально вверх, замість кнопки) */

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { config } from '$lib/config';
+    import { standMode } from '$lib/services/standMode.svelte';
     import { getTheme, getTabs } from "$lib/controllers/UiState.svelte";
     import { t } from "$lib/i18n/LanguageState.svelte";
     import FooterArcSvg from "../ui/arcs/FooterArcSvg.svelte";
@@ -139,6 +140,7 @@
             class="footer-btn"
             style="left: {leftBtnStyles.left}; bottom: {leftBtnStyles.bottom}; --rot: {leftBtnStyles.rot};"
             data-testid="footer-ask-btn"
+            onclick={(e) => standMode.handleContactClick(e)}
         >
             {t.footer.ask}
         </a>
@@ -149,6 +151,7 @@
             class="footer-btn"
             style="left: {rightBtnStyles.left}; bottom: {rightBtnStyles.bottom}; --rot: {rightBtnStyles.rot};"
             data-testid="footer-order-btn"
+            onclick={(e) => standMode.handleContactClick(e)}
         >
             {orderText}
         </a>

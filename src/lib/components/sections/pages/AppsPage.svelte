@@ -1,5 +1,6 @@
 <script lang="ts">
     import { config } from '$lib/config';
+    import { standMode } from '$lib/services/standMode.svelte';
     import { ChevronRight, CircleHelp, Smartphone } from "lucide-svelte";
     import { t } from "$lib/i18n/LanguageState.svelte";
     import SectionContainer from "../../ui/SectionContainer.svelte";
@@ -24,7 +25,7 @@
             </div>
 
             <div class="cta-section">
-                <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-primary large-btn glass" data-testid="apps-cta-btn">
+                <a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-primary large-btn glass" data-testid="apps-cta-btn" onclick={(e) => standMode.handleContactClick(e)}>
                     {t.tabs.apps.cta} <ChevronRight size={20} />
                 </a>
             </div>
