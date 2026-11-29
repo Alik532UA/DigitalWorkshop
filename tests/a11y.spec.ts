@@ -74,7 +74,7 @@ async function audit(page: Page, key: string) {
 }
 
 test('головна сторінка не має машинно-виявних порушень WCAG', async ({ page }) => {
-	await page.goto('/DigitalWorkshop/');
+	await page.goto('/');
 	// Очікування конкретного елемента, а не `networkidle`: axe на недомальованій
 	// сторінці дав би нуль порушень і зелений результат ні про що.
 	await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
@@ -93,7 +93,7 @@ test.describe('темна тема', () => {
 	test.use({ colorScheme: 'dark' });
 
 	test('головна сторінка не має машинно-виявних порушень WCAG', async ({ page }) => {
-		await page.goto('/DigitalWorkshop/');
+		await page.goto('/');
 		await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
 		await audit(page, 'homeDark');
 	});
@@ -105,7 +105,7 @@ test.describe('темна тема', () => {
  * тестувальник, а не відвідувач.
  */
 test('сторінка чеклиста не має машинно-виявних порушень WCAG', async ({ page }) => {
-	await page.goto('/DigitalWorkshop/beta-test-checklists/');
+	await page.goto('/beta-test-checklists/');
 	// Локатор більше не повторюється (§ 5.6), тому `.first()` тут зайвий.
 	await expect(page.getByTestId('beta-progress-value')).toBeVisible();
 	await audit(page, 'betaChecklist');

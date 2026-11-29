@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://alik532ua.github.io/DigitalWorkshop/</loc>
+    <loc>https://digitalworkshop.pp.ua/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://alik532ua.github.io/DigitalWorkshop/en/</loc>
+    <loc>https://digitalworkshop.pp.ua/en/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://alik532ua.github.io/DigitalWorkshop/en-us/</loc>
+    <loc>https://digitalworkshop.pp.ua/en-us/</loc>
     <priority>0.9</priority>
   </url>
 </urlset>

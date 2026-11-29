@@ -39,7 +39,7 @@ import { readFileSync } from 'node:fs';
  * зсунуто на одну — падає «на порту інша версія». Без правок обидві зелені.
  */
 
-const BASE = '/DigitalWorkshop/';
+const BASE = '/';
 
 setup('на порту цей проєкт і щойно зібрана версія', async ({ request }) => {
 	const built = readFileSync('build/index.html', 'utf8');

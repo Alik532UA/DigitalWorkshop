@@ -17,7 +17,7 @@
 	import { ClockState } from '$lib/controllers/ClockState.svelte';
 
 	import TopControls from '$lib/components/sea/TopControls.svelte';
-	import ClockOverlay from '$lib/components/sea/ClockOverlay.svelte';
+	import HeroIdentity from '$lib/components/sea/HeroIdentity.svelte';
 	import LeftCarousel from '$lib/components/sea/LeftCarousel.svelte';
 	import MobileProjectsGallery from '$lib/components/sea/MobileProjectsGallery.svelte';
 	import SeaBackdrop from '$lib/components/sea/SeaBackdrop.svelte';
@@ -262,9 +262,7 @@
 		onToggleFullscreen={() => state.toggleFullscreen()} onVolumeInput={() => audioState.onSliderInput()}
 	/>
 
-	{#if clockState.isActive}
-		<ClockOverlay {clockState} />
-	{/if}
+	{#if clockState.isActive}{#await import('$lib/components/sea/ClockOverlay.svelte') then { default: ClockOverlay }}<ClockOverlay {clockState} />{/await}{/if}
 
 	<div class="info-layout" role="presentation">
 		<!-- Navigation arrows (Vertical on desktop, in header on mobile) -->
@@ -373,6 +371,7 @@
 									<span class="desktop-text">{t.hero.description_sea_desktop}</span>
 									<span class="mobile-text">{t.hero.description_sea_mobile}</span>
 								</p>
+								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
 									<a
 										href={config.telegramUrl}
@@ -403,6 +402,7 @@
 							<div class="hero-text">
 								<h2 class="tab-title">{tabData?.title}</h2>
 								<p class="tab-intro">{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}</p>
+								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
 									<a
 										href={config.telegramUrl}

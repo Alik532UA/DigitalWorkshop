@@ -1,18 +1,19 @@
-# DigitalWorkshop — Web Development & Interactive Digital Studio
+# DigitalWorkshop — Alik Zapolnov (alik532ua) | Web & IT Studio (Odesa, UA)
 
-> Digital workshop and catalog of interactive web applications, games, and developer utilities built with SvelteKit, TypeScript, and modern web standards.
+> Personal IT workshop and catalog of interactive web applications, games, and developer utilities by Alik Zapolnov (alik532, alik532ua) from Odesa, Ukraine — built with SvelteKit, TypeScript, and modern web standards.
 
 ## Main Pages
 
-- [Digital Workshop (Головна)](https://alik532ua.github.io/DigitalWorkshop/): Showcase of interactive web applications, tools, and digital solutions.
-- [English Version](https://alik532ua.github.io/DigitalWorkshop/en/): Portfolio and app catalog in English.
+- [DigitalWorkshop (Українською)](https://digitalworkshop.pp.ua/): Вітрина інтерактивних веб-застосунків, ігор та IT-рішень від Аліка Запольнова (Одеса, Україна).
+- [English Version](https://digitalworkshop.pp.ua/en/): Portfolio and app catalog in English.
+- [US English Version](https://digitalworkshop.pp.ua/en-us/): Portfolio and app catalog in US English.
 
 ## Featured Applications & Projects
 
 - [MindStep](https://alik532ua.github.io/MindStep/): Step-by-step cognitive training game and educational tool.
 - [Slovko](https://alik532ua.github.io/Slovko/): Daily Ukrainian linguistic word-guessing puzzle.
-- [Adopt an Animal](https://adoptananimal.github.io/adoptananimal/): Charity animal adoption platform.
-- [Developer Resume](https://alik532ua.github.io/CV/): Professional background and engineering credentials.
+- [Adopt an Animal](https://adoptananimal.in.ua/): Charity animal adoption platform.
+- [Alik Zapolnov CV](https://alikcv.pp.ua/): Interactive CV, QA Automation & AI Engineer profile (alikcv.pp.ua).
 
 ## Key Capabilities
 
@@ -23,6 +24,8 @@
 
 ## Contacts & Resources
 
-- GitHub: https://github.com/Alik532UA
-- Telegram: https://t.me/alik532
-- [Sitemap](https://alik532ua.github.io/DigitalWorkshop/sitemap.xml): XML sitemap of indexed routes.
+- CV / Resume: https://alikcv.pp.ua/
+- GitHub: https://github.com/Alik532UA (Alik532UA)
+- Telegram: https://t.me/alik532 (alik532)
+- LinkedIn: https://linkedin.com/in/alik-qa-engineer
+- [Sitemap](https://digitalworkshop.pp.ua/sitemap.xml): XML sitemap of indexed routes.

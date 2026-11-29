@@ -14,11 +14,11 @@
 | -------------------------------------- | ---------------------------------------------- |
 | Профіль                                | **static**                                     |
 | Adapter                                | `@sveltejs/adapter-static`                     |
-| Хостинг                                | GitHub Pages, project page акаунта `Alik532UA` |
-| Origin                                 | `https://alik532ua.github.io`                  |
-| base path                              | `/DigitalWorkshop`                             |
-| Порт dev-сервера                       | 5198 (`.claude/launch.json` цього репозиторію) |
-| Спільний origin з іншими застосунками? | **так**                                        |
+| Хостинг                                | GitHub Pages, власний домен (`digitalworkshop.pp.ua`) |
+| Origin                                 | `https://digitalworkshop.pp.ua`                       |
+| base path                              | `''`                                                  |
+| Порт dev-сервера                       | 5198 (`.claude/launch.json` цього репозиторію)        |
+| Спільний origin з іншими застосунками? | **ні** (окремий домен; префікси нижче збережено)     |
 | PROJECT_PREFIX                         | `digitalworkshop_`                             |
 
 ## Реєстр префіксів на спільному origin

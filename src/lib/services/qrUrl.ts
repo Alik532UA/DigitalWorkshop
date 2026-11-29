@@ -18,3 +18,8 @@ export function buildQrTargetUrl(rawUrl: string): string {
 		return rawUrl;
 	}
 }
+
+/** Локалізований доступний підпис кнопки QR-тригера без підтягування всього `qrStrings.ts`. */
+export function qrIconLabel(lang: string): string {
+	return lang === 'uk' ? 'QR-код для іншого пристрою' : 'QR code for another device';
+}

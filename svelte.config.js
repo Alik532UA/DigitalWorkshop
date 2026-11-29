@@ -93,7 +93,7 @@ const config = {
 			fallback: '404.html'
 		}),
 		paths: {
-			base: '/DigitalWorkshop'
+			base: ''
 		},
 		/*
 		 * Опитування версії — умова того, що відкрита вкладка переживе деплой

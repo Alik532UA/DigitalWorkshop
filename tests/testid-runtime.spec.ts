@@ -58,9 +58,9 @@ const REPEATED: Record<string, readonly string[]> = {
 };
 
 const PAGES = [
-	{ key: 'home', url: '/DigitalWorkshop/', ready: 'sea-hero-cta-btn' },
-	{ key: 'beta', url: '/DigitalWorkshop/beta-test-checklists/', ready: 'beta-progress-value' },
-	{ key: 'archive', url: '/DigitalWorkshop/2026-04/', ready: '' }
+	{ key: 'home', url: '/', ready: 'sea-hero-cta-btn' },
+	{ key: 'beta', url: '/beta-test-checklists/', ready: 'beta-progress-value' },
+	{ key: 'archive', url: '/2026-04/', ready: '' }
 ];
 
 for (const { key, url, ready } of PAGES) {

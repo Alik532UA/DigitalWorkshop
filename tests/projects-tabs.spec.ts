@@ -22,7 +22,7 @@ import { expect, test } from './fixtures';
 const CARD = 'adoptananimal';
 
 test('картка проєкту стоїть у вкладці «Сайти» і має назву', async ({ page }) => {
-	await page.goto('/DigitalWorkshop/uk/');
+	await page.goto('/uk/');
 	await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
 
 	await page.getByTestId('sea-tab-website-btn').click();
@@ -47,7 +47,7 @@ test('картка проєкту стоїть у вкладці «Сайти» 
  * `SeaPageState`). Тому й перевіряється вона українською.
  */
 test('картка проєкту стоїть і у вкладці «Ініціатива»', async ({ page }) => {
-	await page.goto('/DigitalWorkshop/uk/');
+	await page.goto('/uk/');
 	await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
 
 	await page.getByTestId('sea-tab-promo-btn').click();
@@ -64,7 +64,7 @@ test('картка проєкту стоїть і у вкладці «Ініці
  * `alik532ua.github.io/adoptananimal`, хоча сайт уже жив на власному домені.
  */
 test('посилання веде на власний домен і несе мову сторінки', async ({ page }) => {
-	await page.goto('/DigitalWorkshop/uk/');
+	await page.goto('/uk/');
 	await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
 
 	const href = await page.locator(`a:has(img[alt="${CARD}"])`).first().getAttribute('href');

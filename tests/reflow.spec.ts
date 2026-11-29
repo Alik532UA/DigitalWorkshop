@@ -45,8 +45,8 @@ const NARROW = { width: 320, height: 800 };
 const SLACK = 0.5;
 
 const PAGES = [
-	{ key: 'головна', url: '/DigitalWorkshop/', ready: 'sea-hero-cta-btn' },
-	{ key: 'чеклист', url: '/DigitalWorkshop/beta-test-checklists/', ready: 'beta-progress-value' }
+	{ key: 'головна', url: '/', ready: 'sea-hero-cta-btn' },
+	{ key: 'чеклист', url: '/beta-test-checklists/', ready: 'beta-progress-value' }
 ];
 
 for (const { key, url, ready } of PAGES) {

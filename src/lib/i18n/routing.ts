@@ -90,5 +90,5 @@ export function langPath(lang: Language): string {
 
 /** Absolute form, for canonical and hreflang tags. */
 export function langUrl(origin: string, lang: Language): string {
-	return lang === DEFAULT_LANGUAGE ? `${origin}/DigitalWorkshop/` : `${origin}/DigitalWorkshop/${lang}/`;
+	return lang === DEFAULT_LANGUAGE ? `${origin}/` : `${origin}/${lang}/`;
 }

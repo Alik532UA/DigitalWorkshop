@@ -49,8 +49,8 @@ describe('рядок цього сайту в таблиці сусідів', ()
 
 	it('несе той самий origin і базу, що й теги SEO', () => {
 		const seo = readFileSync('src/lib/components/layout/SEO.svelte', 'utf8');
-		expect(ROW.origin).toBe(/SITE_ORIGIN = "([^"]+)"/.exec(seo)?.[1]);
-		expect(ROW.base).toBe(/SITE_BASE = "([^"]+)"/.exec(seo)?.[1]);
+		expect(ROW.origin).toBe(/SITE_ORIGIN = ['"]([^'"]+)['"]/.exec(seo)?.[1]);
+		expect(ROW.base).toBe(/SITE_BASE = ['"]([^'"]*)['"]/.exec(seo)?.[1]);
 	});
 
 	it('узгоджений із макетом щодо кінцевого слеша', () => {
@@ -119,13 +119,13 @@ describe('приймач `?lang=` на голому шляху', () => {
 
 describe('посилання звідси несуть мову, якою читають тут', () => {
 	it('кладе мову в шлях, коли в сусіда вона не типова', () => {
-		expect(siblingUrl('cv', 'uk')).toBe('https://alik532ua.github.io/CV/uk/');
+		expect(siblingUrl('cv', 'uk')).toBe('https://alikcv.pp.ua/uk/');
 		expect(siblingUrl('vetcrewgames', 'de')).toBe('https://alik532ua.github.io/VetCrewGames/de/');
 		expect(siblingUrl('teatralo4ka', 'en')).toBe('https://teatralo4ka.odesa.ua/en/');
 	});
 
 	it('кладе мову в параметр, коли шлях її назвати не може', () => {
-		expect(siblingUrl('cv', 'en')).toBe('https://alik532ua.github.io/CV/?lang=en');
+		expect(siblingUrl('cv', 'en')).toBe('https://alikcv.pp.ua/?lang=en');
 		expect(siblingUrl('vetcrewgames', 'uk')).toBe(
 			'https://alik532ua.github.io/VetCrewGames/?lang=uk'
 		);

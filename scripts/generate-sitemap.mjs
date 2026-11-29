@@ -8,8 +8,8 @@ import { resolve, join } from 'node:path';
  * Машинні переклади мають noindex і в sitemap не включаються (SEO-v8 § 2.4).
  * Архів /2026-04/ та /beta-test-checklists/ не індексуються.
  */
-const SITE_ORIGIN = 'https://alik532ua.github.io';
-const BASE_PATH = '/DigitalWorkshop';
+const SITE_ORIGIN = 'https://digitalworkshop.pp.ua';
+const BASE_PATH = '';
 
 const INDEXED_LANGUAGES = ['uk', 'en', 'en-us'];
 

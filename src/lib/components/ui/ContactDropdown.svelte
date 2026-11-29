@@ -2,7 +2,7 @@
     import { fly } from 'svelte/transition';
     import { config } from '$lib/config';
     import { getLanguage } from '$lib/i18n/LanguageState.svelte';
-    import { getQrStrings } from '$lib/data/qrStrings';
+    import { qrIconLabel } from '$lib/services/qrUrl';
     import { standMode } from '$lib/services/standMode.svelte';
     import telegramIcon from '$lib/assets/social/message_telegram_512.svg';
     import viberIcon from '$lib/assets/social/message_viber_512.svg';
@@ -74,7 +74,6 @@
     let { children, isIconMode = false, customStyle = '' } = $props();
 
     const language = getLanguage();
-    const qrStrings = $derived(getQrStrings(language.current));
 
     let isHovered = $state(false);
     let isTouch = $state(false);
@@ -208,7 +207,7 @@
             <button
                 type="button"
                 class="social-icon qr-trigger-btn"
-                aria-label={qrStrings.qrIconLabel}
+                aria-label={qrIconLabel(language.current)}
                 data-testid="contact-qr-btn"
                 onclick={(e) => {
                     e.stopPropagation();

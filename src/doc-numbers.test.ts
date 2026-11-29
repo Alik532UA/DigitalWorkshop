@@ -278,7 +278,8 @@ describe('числа під гейтом', () => {
 		expect(prefix, 'у storage.ts немає PREFIX').toBeDefined();
 		expect(base, 'у svelte.config.js немає paths.base').toBeDefined();
 		expect(context.includes(`\`${prefix}\``), `${CONTEXT} не називає префікс ${prefix}`).toBe(true);
-		expect(context.includes(`\`${base}\``), `${CONTEXT} не називає base path ${base}`).toBe(true);
+		const baseToken = base ? `\`${base}\`` : "`''`";
+		expect(context.includes(baseToken), `${CONTEXT} не називає base path ${base}`).toBe(true);
 	});
 });
 

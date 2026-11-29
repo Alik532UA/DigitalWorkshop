@@ -21,7 +21,7 @@ import { expect, test } from './fixtures';
  * навмисно: перевірка, яка дублює інваріант над даними, лише подовжує прогін.
  */
 
-const URL = '/DigitalWorkshop/beta-test-checklists/';
+const URL = '/beta-test-checklists/';
 
 /** Перший пункт вкладки `common` у порядку показу — рівень `manual` іде першим. */
 const CHECK = 'common-9';
