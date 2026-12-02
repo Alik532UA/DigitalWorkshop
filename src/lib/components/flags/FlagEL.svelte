@@ -1,11 +1,16 @@
 <!-- Flag of Greece — the nine stripes and the canton cross. -->
 <svg
-    width="100%"
-    height="100%"
-    viewBox="0 0 27 18"
-    preserveAspectRatio="xMidYMid meet"
-    {...$$restProps}
+	width="100%"
+	height="100%"
+	viewBox="0 0 27 18"
+	preserveAspectRatio="xMidYMid meet"
+	{...$$restProps}
 >
-    <rect fill="#0D5EAF" width="27" height="18"/>
-    <path fill="none" stroke-width="2" stroke="#FFF" d="M5,0V11 M0,5H10 M10,3H27 M10,7H27 M0,11H27 M0,15H27"/>
+	<rect fill="#0D5EAF" width="27" height="18" />
+	<path
+		fill="none"
+		stroke-width="2"
+		stroke="#FFF"
+		d="M5,0V11 M0,5H10 M10,3H27 M10,7H27 M0,11H27 M0,15H27"
+	/>
 </svg>

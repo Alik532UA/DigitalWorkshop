@@ -1,5 +1,5 @@
 import { Globe, Gamepad2, Box, FileUser, Flame, Radio } from 'lucide-svelte';
-import type { SiblingId } from '$lib/siblings';
+import type { SiblingId } from '#lib/siblings.ts';
 
 /**
  * Каталог проєктів морської сторінки — ДАНІ, а не поведінка.
@@ -22,10 +22,10 @@ import type { SiblingId } from '$lib/siblings';
  * `undefined`.
  */
 export type ProjectEntry = {
-    id: string;
-    img: string;
-    icon: typeof Globe;
-    tabs: string[];
+	id: string;
+	img: string;
+	icon: typeof Globe;
+	tabs: string[];
 } & ({ site: SiblingId; link?: never } | { site?: never; link: string });
 
 /**
@@ -33,15 +33,51 @@ export type ProjectEntry = {
  * мовах не лишає жодного проєкту без місця, де його показати.
  */
 export const PROJECTS: ProjectEntry[] = [
-    { id: 'slovko', img: 'slovko.jpg', icon: Globe, site: 'slovko', tabs: ['apps'] },
-    { id: 'mindstep', img: 'mindstep.jpg', icon: Gamepad2, site: 'mindstep', tabs: ['games'] },
-    { id: 'audioremote', img: 'AudioRemote.webp', icon: Radio, site: 'audioremote', tabs: ['apps', 'promo'] },
-    { id: 'deviantblaze', img: 'DeviantBlaze.webp', icon: Flame, site: 'deviantblaze', tabs: ['website', 'promo'] },
-    { id: 'teatralo4ka', img: 'teatralo4ka.jpg', icon: Globe, site: 'teatralo4ka', tabs: ['website', 'promo'] },
-    { id: 'cv3d', img: 'cv_3d.jpg', icon: Box, link: 'https://alik532ua.itch.io/alik-cv-interactive-3d-experience', tabs: ['games'] },
-    { id: 'cv_web', img: 'cv_web.jpg', icon: FileUser, site: 'cv', tabs: ['website'] },
-    { id: 'and_dvergr', img: 'AndDvergrShallSpeakAI.jpg', icon: Gamepad2, link: 'https://www.youtube.com/@AndDvergrShallSpeakAI', tabs: ['games'] },
-    { id: 'as5', img: 'as5_odesa_ua.jpg', icon: Globe, site: 'as5', tabs: ['website', 'promo'] },
-    { id: 'vetcrew', img: 'VetCrewGames.jpg', icon: Gamepad2, site: 'vetcrewgames', tabs: ['games'] },
-    { id: 'adoptananimal', img: 'adoptananimal.jpg', icon: Globe, site: 'adoptananimal', tabs: ['website', 'promo'] }
+	{ id: 'slovko', img: 'slovko.jpg', icon: Globe, site: 'slovko', tabs: ['apps'] },
+	{ id: 'mindstep', img: 'mindstep.jpg', icon: Gamepad2, site: 'mindstep', tabs: ['games'] },
+	{
+		id: 'audioremote',
+		img: 'AudioRemote.webp',
+		icon: Radio,
+		site: 'audioremote',
+		tabs: ['apps', 'promo']
+	},
+	{
+		id: 'deviantblaze',
+		img: 'DeviantBlaze.webp',
+		icon: Flame,
+		site: 'deviantblaze',
+		tabs: ['website', 'promo']
+	},
+	{
+		id: 'teatralo4ka',
+		img: 'teatralo4ka.jpg',
+		icon: Globe,
+		site: 'teatralo4ka',
+		tabs: ['website', 'promo']
+	},
+	{
+		id: 'cv3d',
+		img: 'cv_3d.jpg',
+		icon: Box,
+		link: 'https://alik532ua.itch.io/alik-cv-interactive-3d-experience',
+		tabs: ['games']
+	},
+	{ id: 'cv_web', img: 'cv_web.jpg', icon: FileUser, site: 'cv', tabs: ['website'] },
+	{
+		id: 'and_dvergr',
+		img: 'AndDvergrShallSpeakAI.jpg',
+		icon: Gamepad2,
+		link: 'https://www.youtube.com/@AndDvergrShallSpeakAI',
+		tabs: ['games']
+	},
+	{ id: 'as5', img: 'as5_odesa_ua.jpg', icon: Globe, site: 'as5', tabs: ['website', 'promo'] },
+	{ id: 'vetcrew', img: 'VetCrewGames.jpg', icon: Gamepad2, site: 'vetcrewgames', tabs: ['games'] },
+	{
+		id: 'adoptananimal',
+		img: 'adoptananimal.jpg',
+		icon: Globe,
+		site: 'adoptananimal',
+		tabs: ['website', 'promo']
+	}
 ];

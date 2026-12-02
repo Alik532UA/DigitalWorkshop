@@ -13,8 +13,8 @@
 const phone = '380937251208';
 
 export const config = {
-    telegramUrl: 'https://t.me/alik532',
-    viberUrl: `viber://chat?number=%2B${phone}`,
-    whatsappUrl: `https://wa.me/${phone}`,
-    linkedinUrl: 'https://linkedin.com/in/alik-qa-engineer'
+	telegramUrl: 'https://t.me/alik532',
+	viberUrl: `viber://chat?number=%2B${phone}`,
+	whatsappUrl: `https://wa.me/${phone}`,
+	linkedinUrl: 'https://linkedin.com/in/alik-qa-engineer'
 };

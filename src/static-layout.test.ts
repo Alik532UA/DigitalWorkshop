@@ -80,21 +80,30 @@ describe('static/', () => {
 
 		const referenced = new Set<string>();
 		for (const file of sources) {
-			for (const [, url] of readFileSync(file, 'utf8').matchAll(
-				/[{]base[}]\/([\w./-]+[.][a-z0-9]{2,5})/gi
+			const text = readFileSync(file, 'utf8');
+			for (const [, url] of text.matchAll(/[{]base[}]\/([\w./-]+[.][a-z0-9]{2,5})/gi)) {
+				referenced.add(url);
+			}
+			for (const [, url] of text.matchAll(/asset\(\s*['"]([\w./-]+[.][a-z0-9]{2,5})['"]\s*\)/gi)) {
+				referenced.add(url);
+			}
+			for (const [, url] of text.matchAll(
+				/[{]resolve\(\s*['"]\/['"]\s*\)[}]([\w./-]+[.][a-z0-9]{2,5})/gi
 			)) {
 				referenced.add(url);
 			}
 		}
 
-		expect(referenced.size, 'посилань на статику не знайдено — перевіряти нема чого').toBeGreaterThan(
-			0
-		);
+		expect(
+			referenced.size,
+			'посилань на статику не знайдено — перевіряти нема чого'
+		).toBeGreaterThan(0);
 
 		const missing = [...referenced].filter((url) => !existsSync(join(STATIC, url)));
-		expect(missing, `посилання без файлу в static/ — 404 без жодного сліду: ${missing.join(', ')}`).toEqual(
-			[]
-		);
+		expect(
+			missing,
+			`посилання без файлу в static/ — 404 без жодного сліду: ${missing.join(', ')}`
+		).toEqual([]);
 	});
 });
 
@@ -124,7 +133,10 @@ describe('медіа: є джерело, яке грає Safari', () => {
 	const SAFARI_PLAYS = /^(video|audio)\/mp4|^audio\/(mpeg|aac|wav)|^video\/quicktime/;
 
 	const withMedia = walk(join(ROOT, 'src'), (n) => /[.]svelte$/.test(n))
-		.map((file) => ({ file: toPosix(file).replace(`${toPosix(ROOT)}/`, ''), src: readFileSync(file, 'utf8') }))
+		.map((file) => ({
+			file: toPosix(file).replace(`${toPosix(ROOT)}/`, ''),
+			src: readFileSync(file, 'utf8')
+		}))
 		.flatMap(({ file, src }) =>
 			[...src.matchAll(/<(video|audio)\b([\s\S]*?)<\/\1>/g)].map((m) => ({
 				file,
@@ -135,13 +147,19 @@ describe('медіа: є джерело, яке грає Safari', () => {
 		);
 
 	it('перевірка жива: медіаелементи знайдено', () => {
-		expect(withMedia.length, 'у джерелах немає жодного <video>/<audio> — перевіряти нічого').toBeGreaterThan(0);
+		expect(
+			withMedia.length,
+			'у джерелах немає жодного <video>/<audio> — перевіряти нічого'
+		).toBeGreaterThan(0);
 	});
 
 	it('кожен елемент має хоча б одне джерело, яке грає Safari', () => {
 		const bad = withMedia
 			.filter(({ types }) => !types.some((t) => SAFARI_PLAYS.test(t)))
-			.map(({ file, tag, types }) => `${file}: <${tag}> має лише [${types.join(', ') || 'жодного <source>'}]`);
+			.map(
+				({ file, tag, types }) =>
+					`${file}: <${tag}> має лише [${types.join(', ') || 'жодного <source>'}]`
+			);
 		expect(
 			bad,
 			'на Apple цей елемент не відтворить нічого, і мовчки — помилки не буде:\n' + bad.join('\n')
@@ -150,11 +168,14 @@ describe('медіа: є джерело, яке грає Safari', () => {
 
 	it('кожен <source> називає codecs — інакше Safari застрягне на першому', () => {
 		const bad = withMedia.flatMap(({ file, tag, types }) =>
-			types.filter((t) => !/;\s*codecs=/.test(t)).map((t) => `${file}: <${tag}> джерело type="${t}"`)
+			types
+				.filter((t) => !/;\s*codecs=/.test(t))
+				.map((t) => `${file}: <${tag}> джерело type="${t}"`)
 		);
 		expect(
 			bad,
-			'без codecs= браузер обирає джерело за самим контейнером і до наступного вже не перейде:\n' + bad.join('\n')
+			'без codecs= браузер обирає джерело за самим контейнером і до наступного вже не перейде:\n' +
+				bad.join('\n')
 		).toEqual([]);
 	});
 
@@ -209,7 +230,7 @@ describe('сироти в static/ (PROJECT-STRUCTURE-v9 § 2.1)', () => {
 	 * `static/robots.txt` входять свідомо: вони самі посилаються на адреси сайту.
 	 */
 	const CORPUS_DIRS = ['src', 'scripts', 'tests', 'docs'];
-	const CORPUS_FILES = ['static/llms.txt', 'static/robots.txt', 'svelte.config.js', 'README.md'];
+	const CORPUS_FILES = ['static/llms.txt', 'static/robots.txt', 'vite.config.ts', 'README.md'];
 
 	const corpus = [
 		...CORPUS_DIRS.flatMap((dir) =>

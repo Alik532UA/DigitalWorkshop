@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { QrStrings } from '$lib/data/qrStrings';
-	import { standMode, type ContactMode } from '$lib/services/standMode.svelte';
+	import type { QrStrings } from '#lib/data/qrStrings.ts';
+	import { standMode, type ContactMode } from '#lib/services/standMode.svelte.ts';
 
 	const MODE_OPTIONS: ContactMode[] = ['messengers', 'adaptive', 'qr'];
 
@@ -68,7 +68,10 @@
 		padding: 7px 10px;
 		border-radius: 9px;
 		cursor: pointer;
-		transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease,
+			box-shadow 0.2s ease;
 	}
 
 	.ios-segmented-btn.active {

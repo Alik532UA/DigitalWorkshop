@@ -122,7 +122,7 @@ describe('версіонування', () => {
  * `+layout.svelte` — червоне «сигнал нікуди не веде». Після відкату зелено.
  */
 describe('новий деплой не ламає відкриту вкладку (§ 6.1)', () => {
-	const config = read(join(ROOT, 'svelte.config.js'));
+	const config = read(join(ROOT, 'vite.config.ts'));
 
 	it('версія перепитується: version.pollInterval більший за нуль', () => {
 		const m = /pollInterval:\s*([\d_]+)/.exec(config);

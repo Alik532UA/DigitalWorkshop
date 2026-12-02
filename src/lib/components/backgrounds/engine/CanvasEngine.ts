@@ -1,135 +1,134 @@
-import { browser } from "$app/environment";
+import { browser } from '$app/env';
 
 export abstract class CanvasEngine {
-    protected canvas: HTMLCanvasElement | null = null;
-    protected ctx: CanvasRenderingContext2D | null = null;
-    protected width = 0;
-    protected height = 0;
-    protected scrollY = 0;
-    protected theme: string = "dark";
-    protected color: string = "#00f2ff";
-    
-    private animationId: number = 0;
-    private lastWidth = 0;
+	protected canvas: HTMLCanvasElement | null = null;
+	protected ctx: CanvasRenderingContext2D | null = null;
+	protected width = 0;
+	protected height = 0;
+	protected scrollY = 0;
+	protected theme: string = 'dark';
+	protected color: string = '#00f2ff';
 
-    constructor(initialTheme: string, initialColor: string = "#00f2ff") {
-        this.theme = initialTheme;
-        this.color = initialColor;
-    }
+	private animationId: number = 0;
+	private lastWidth = 0;
 
-    public mount(canvas: HTMLCanvasElement) {
-        this.canvas = canvas;
-        this.ctx = canvas.getContext("2d");
-        
-        if (browser) {
-            // Initial setup
-            this.width = this.canvas.clientWidth;
-            this.height = this.canvas.clientHeight;
-            this.canvas.width = this.width;
-            this.canvas.height = this.height;
-            this.lastWidth = this.width;
+	constructor(initialTheme: string, initialColor: string = '#00f2ff') {
+		this.theme = initialTheme;
+		this.color = initialColor;
+	}
 
-            this.init();
-            this.startLoop();
-            
-            window.addEventListener("resize", this.handleResizeBound);
-            window.addEventListener("scroll", this.handleScrollBound);
-        }
-    }
+	public mount(canvas: HTMLCanvasElement) {
+		this.canvas = canvas;
+		this.ctx = canvas.getContext('2d');
 
-    public unmount() {
-        this.stopLoop();
-        if (browser) {
-            window.removeEventListener("resize", this.handleResizeBound);
-            window.removeEventListener("scroll", this.handleScrollBound);
-        }
-        this.canvas = null;
-        this.ctx = null;
-    }
+		if (browser) {
+			// Initial setup
+			this.width = this.canvas.clientWidth;
+			this.height = this.canvas.clientHeight;
+			this.canvas.width = this.width;
+			this.canvas.height = this.height;
+			this.lastWidth = this.width;
 
-    public setTheme(theme: string, color?: string) {
-        this.theme = theme;
-        if (color) {
-            this.color = color;
-        }
-    }
+			this.init();
+			this.startLoop();
 
-    private startLoop() {
-        const loop = () => {
-            if (!this.canvas || !this.ctx) return;
-            this.draw();
-            this.animationId = requestAnimationFrame(loop);
-        };
-        loop();
-    }
+			window.addEventListener('resize', this.handleResizeBound);
+			window.addEventListener('scroll', this.handleScrollBound);
+		}
+	}
 
-    private stopLoop() {
-        if (this.animationId) {
-            cancelAnimationFrame(this.animationId);
-            this.animationId = 0;
-        }
-    }
+	public unmount() {
+		this.stopLoop();
+		if (browser) {
+			window.removeEventListener('resize', this.handleResizeBound);
+			window.removeEventListener('scroll', this.handleScrollBound);
+		}
+		this.canvas = null;
+		this.ctx = null;
+	}
 
-    private handleResizeBound = () => this.handleResize();
-    private handleScrollBound = () => this.handleScroll();
+	public setTheme(theme: string, color?: string) {
+		this.theme = theme;
+		if (color) {
+			this.color = color;
+		}
+	}
 
-    private handleResize() {
-        if (!this.canvas) return;
+	private startLoop() {
+		const loop = () => {
+			if (!this.canvas || !this.ctx) return;
+			this.draw();
+			this.animationId = requestAnimationFrame(loop);
+		};
+		loop();
+	}
 
-        const newWidth = this.canvas.clientWidth;
-        
-        // Strict check: if width hasn't changed, ignore vertical resize.
-        // This prevents mobile address bar from resetting animations.
-        if (newWidth === this.lastWidth) return;
+	private stopLoop() {
+		if (this.animationId) {
+			cancelAnimationFrame(this.animationId);
+			this.animationId = 0;
+		}
+	}
 
-        this.lastWidth = newWidth;
-        this.width = newWidth;
-        this.height = this.canvas.clientHeight;
-        
-        this.canvas.width = this.width;
-        this.canvas.height = this.height;
+	private handleResizeBound = () => this.handleResize();
+	private handleScrollBound = () => this.handleScroll();
 
-        this.init();
-    }
+	private handleResize() {
+		if (!this.canvas) return;
 
-    private handleScroll() {
-        if (browser) {
-            this.scrollY = window.scrollY;
-        }
-    }
+		const newWidth = this.canvas.clientWidth;
 
-    protected abstract init(): void;
-    protected abstract draw(): void;
+		// Strict check: if width hasn't changed, ignore vertical resize.
+		// This prevents mobile address bar from resetting animations.
+		if (newWidth === this.lastWidth) return;
 
-    protected hexToRgb(hex: string): string {
-        if (!hex) return "0, 242, 255";
-        let r = 0, g = 0, b = 0;
-        try {
-            if (hex.length === 4) {
-                r = parseInt(hex[1] + hex[1], 16);
-                g = parseInt(hex[2] + hex[2], 16);
-                b = parseInt(hex[3] + hex[3], 16);
-            } else if (hex.length === 7) {
-                r = parseInt(hex.substring(1, 3), 16);
-                g = parseInt(hex.substring(3, 5), 16);
-                b = parseInt(hex.substring(5, 7), 16);
-            }
-        } catch (e) {
-            return "0, 242, 255";
-        }
-        return `${r}, ${g}, ${b}`;
-    }
+		this.lastWidth = newWidth;
+		this.width = newWidth;
+		this.height = this.canvas.clientHeight;
 
-    protected getColors() {
-        // Тепер ЗАВЖДИ використовуємо колір вкладки для формування динамічного фону
-        const rgb = this.hexToRgb(this.color);
-        const primary = `rgba(${rgb}, `;
-        
-        // Для secondary можна використати той самий колір, 
-        // або трохи змінений, якщо захочемо градієнти пізніше.
-        return {
-            primary: primary,
-            secondary: primary,
-        };
-    }
+		this.canvas.width = this.width;
+		this.canvas.height = this.height;
+
+		this.init();
+	}
+
+	private handleScroll() {
+		if (browser) {
+			this.scrollY = window.scrollY;
+		}
+	}
+
+	protected abstract init(): void;
+	protected abstract draw(): void;
+
+	protected hexToRgb(hex: string): string {
+		if (!hex) return '0, 242, 255';
+		let r = 0,
+			g = 0,
+			b = 0;
+		try {
+			if (hex.length === 4) {
+				r = parseInt(hex[1] + hex[1], 16);
+				g = parseInt(hex[2] + hex[2], 16);
+				b = parseInt(hex[3] + hex[3], 16);
+			} else if (hex.length === 7) {
+				r = parseInt(hex.substring(1, 3), 16);
+				g = parseInt(hex.substring(3, 5), 16);
+				b = parseInt(hex.substring(5, 7), 16);
+			}
+		} catch (e) {
+			return '0, 242, 255';
+		}
+		return `${r}, ${g}, ${b}`;
+	}
+
+	protected getColors() {
+		// Тепер ЗАВЖДИ використовуємо колір вкладки для формування динамічного фону
+		const rgb = this.hexToRgb(this.color);
+		const primary = `rgba(${rgb}, `;
+
+		// Для secondary можна використати той самий колір,
+		// або трохи змінений, якщо захочемо градієнти пізніше.
+		return { primary, secondary: primary };
+	}
 }

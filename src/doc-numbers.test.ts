@@ -274,9 +274,9 @@ describe('числа під гейтом', () => {
 
 	it('PROJECT_PREFIX і base path у документі збігаються з кодом', () => {
 		const prefix = /export const PREFIX = '([^']+)'/.exec(read('src/lib/services/storage.ts'))?.[1];
-		const base = /base:\s*'([^']*)'/.exec(read('svelte.config.js'))?.[1];
+		const base = /base:\s*'([^']*)'/.exec(read('vite.config.ts'))?.[1];
 		expect(prefix, 'у storage.ts немає PREFIX').toBeDefined();
-		expect(base, 'у svelte.config.js немає paths.base').toBeDefined();
+		expect(base, 'у vite.config.ts немає paths.base').toBeDefined();
 		expect(context.includes(`\`${prefix}\``), `${CONTEXT} не називає префікс ${prefix}`).toBe(true);
 		const baseToken = base ? `\`${base}\`` : "`''`";
 		expect(context.includes(baseToken), `${CONTEXT} не називає base path ${base}`).toBe(true);

@@ -9,16 +9,18 @@ import { withoutComments } from './source-text';
  */
 describe('withoutComments', () => {
 	it('прибирає рядковий коментар при LF', () => {
-		expect(withoutComments("const a = 1;\n// unsafe-inline\n")).not.toContain('unsafe-inline');
+		expect(withoutComments('const a = 1;\n// unsafe-inline\n')).not.toContain('unsafe-inline');
 	});
 
 	it('прибирає рядковий коментар при CRLF', () => {
 		// Саме цей випадок робив гейт CSP червоним на Windows і зеленим у CI.
-		expect(withoutComments("const a = 1;\r\n// unsafe-inline\r\n")).not.toContain('unsafe-inline');
+		expect(withoutComments('const a = 1;\r\n// unsafe-inline\r\n')).not.toContain('unsafe-inline');
 	});
 
 	it('прибирає коментар у кінці рядка з кодом', () => {
-		expect(withoutComments("const a = 1; // console.log тут не виклик")).not.toContain('console.log');
+		expect(withoutComments('const a = 1; // console.log тут не виклик')).not.toContain(
+			'console.log'
+		);
 	});
 
 	it('прибирає блокові коментарі', () => {
@@ -26,7 +28,9 @@ describe('withoutComments', () => {
 	});
 
 	it('прибирає HTML-коментарі розмітки', () => {
-		expect(withoutComments('<!-- svelte-ignore a11y_x -->\n<div />')).not.toContain('svelte-ignore');
+		expect(withoutComments('<!-- svelte-ignore a11y_x -->\n<div />')).not.toContain(
+			'svelte-ignore'
+		);
 	});
 
 	it('НЕ обрізає адреси — у них теж є подвійний слеш', () => {
@@ -35,7 +39,7 @@ describe('withoutComments', () => {
 	});
 
 	it('лишає код, а не тільки прибирає коментарі', () => {
-		const source = ["const a = 1; // хвіст", '// цілий рядок', 'const b = 2;'].join('\r\n');
+		const source = ['const a = 1; // хвіст', '// цілий рядок', 'const b = 2;'].join('\r\n');
 		const result = withoutComments(source);
 		expect(result).toContain('const a = 1;');
 		expect(result).toContain('const b = 2;');

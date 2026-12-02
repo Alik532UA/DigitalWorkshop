@@ -1,4 +1,4 @@
-import { browser, dev } from "$app/environment";
+import { browser, dev } from '$app/env';
 
 /**
  * Google Analytics 4.
@@ -12,7 +12,7 @@ import { browser, dev } from "$app/environment";
  * no script is loaded and nothing is sent — so the file can be carried into a
  * new project without it reporting into this property.
  */
-const GA_ID: string = "G-91TWFXBR3Z";
+const GA_ID: string = 'G-91TWFXBR3Z';
 
 /**
  * Значення, з яким файл переноситься в новий проєкт: із ним усе нижче стає
@@ -25,7 +25,7 @@ const GA_ID: string = "G-91TWFXBR3Z";
  * чужий ресурс. Названа константа робить домовленість перевірною: у коментарі
  * вище сказано «замініть на плейсхолдер», і тепер видно, на який саме.
  */
-const PLACEHOLDER: string = "G-XXXXXXXXXX";
+const PLACEHOLDER: string = 'G-XXXXXXXXXX';
 
 const isConfigured = GA_ID !== PLACEHOLDER && /^G-[A-Z0-9]{6,}$/.test(GA_ID);
 
@@ -78,13 +78,13 @@ export function initAnalytics() {
 		dataLayer.push(arguments);
 	};
 
-	window.gtag("js", new Date());
+	window.gtag('js', new Date());
 	// Page views are sent by hand from the root layout instead: the automatic
 	// one fires before the router has settled, and never fires again for
 	// client-side route changes.
-	window.gtag("config", GA_ID, { send_page_view: false });
+	window.gtag('config', GA_ID, { send_page_view: false });
 
-	const script = document.createElement("script");
+	const script = document.createElement('script');
 	script.async = true;
 	script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
 	document.head.appendChild(script);
@@ -100,11 +100,11 @@ export function trackPageView() {
 	// The active language lives in ?lang= and is rewritten in place on every
 	// switch. Left in page_location it would split this one page into forty-odd
 	// separate rows in the report, so the query string is dropped.
-	window.gtag?.("event", "page_view", { page_location: `${origin}${pathname}` });
+	window.gtag?.('event', 'page_view', { page_location: `${origin}${pathname}` });
 }
 
 export function track(event: AnalyticsEvent, params: EventParams = {}) {
 	if (!enabled()) return;
 	initAnalytics();
-	window.gtag?.("event", event, params);
+	window.gtag?.('event', event, params);
 }

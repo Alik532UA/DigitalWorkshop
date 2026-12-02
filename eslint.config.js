@@ -201,8 +201,16 @@ export default ts.config(
 			],
 			'no-restricted-properties': [
 				'error',
-				{ object: 'window', property: 'localStorage', message: 'STORAGE-NAMESPACE-v8: лише через фасад storage.' },
-				{ object: 'window', property: 'sessionStorage', message: 'STORAGE-NAMESPACE-v8: лише через фасад storage.' }
+				{
+					object: 'window',
+					property: 'localStorage',
+					message: 'STORAGE-NAMESPACE-v8: лише через фасад storage.'
+				},
+				{
+					object: 'window',
+					property: 'sessionStorage',
+					message: 'STORAGE-NAMESPACE-v8: лише через фасад storage.'
+				}
 			]
 		}
 	},

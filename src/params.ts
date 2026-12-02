@@ -1,5 +1,5 @@
-import { isLanguage } from "$lib/i18n/LanguageState.svelte";
-import type { ParamMatcher } from "@sveltejs/kit";
+import { defineParams } from '@sveltejs/kit/params';
+import { isLanguage } from '#lib/i18n/languages.ts';
 
 /**
  * Restricts the optional [[lang]] segment to actual language codes.
@@ -9,4 +9,8 @@ import type { ParamMatcher } from "@sveltejs/kit";
  * but relying on that ordering is fragile: the next route added at the root
  * would silently start looking like a language to this one.
  */
-export const match: ParamMatcher = (param) => isLanguage(param);
+const matchLang = (param: string) => isLanguage(param);
+
+export const params = defineParams({
+	lang: (param) => (matchLang(param) ? param : undefined)
+});

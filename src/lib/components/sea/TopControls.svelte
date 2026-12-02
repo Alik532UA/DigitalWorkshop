@@ -1,14 +1,18 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import type { Language } from '$lib/i18n/LanguageState.svelte';
-	import { LANGUAGE_META, LANGUAGE_GROUP_ORDER, LANGUAGE_GROUP_LABELS } from '$lib/i18n/languageMeta';
-	import iconLanguage from '$lib/assets/tabler/language.svg?raw';
-	import iconClock from '$lib/assets/tabler/clock.svg?raw';
-	import iconMaximize from '$lib/assets/tabler/arrows-maximize.svg?raw';
-	import iconMinimize from '$lib/assets/tabler/arrows-minimize.svg?raw';
-	import iconMusicOn from '$lib/assets/tabler/music.svg?raw';
-	import iconMusicOff from '$lib/assets/tabler/music-off.svg?raw';
-	import { sanitizeSvg } from '$lib/security/sanitize';
+	import type { Language } from '#lib/i18n/LanguageState.svelte.ts';
+	import {
+		LANGUAGE_META,
+		LANGUAGE_GROUP_ORDER,
+		LANGUAGE_GROUP_LABELS
+	} from '#lib/i18n/languageMeta.ts';
+	import iconLanguage from '#lib/assets/tabler/language.svg?raw';
+	import iconClock from '#lib/assets/tabler/clock.svg?raw';
+	import iconMaximize from '#lib/assets/tabler/arrows-maximize.svg?raw';
+	import iconMinimize from '#lib/assets/tabler/arrows-minimize.svg?raw';
+	import iconMusicOn from '#lib/assets/tabler/music.svg?raw';
+	import iconMusicOff from '#lib/assets/tabler/music-off.svg?raw';
+	import { sanitizeSvg } from '#lib/security/sanitize.ts';
 
 	interface Props {
 		isMouseActive: boolean;

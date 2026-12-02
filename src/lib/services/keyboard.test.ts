@@ -21,7 +21,14 @@ function target(matches: string | null): EventTarget {
 }
 
 const key = (over: Partial<KeyboardEvent> = {}) =>
-	({ code: 'KeyT', ctrlKey: false, metaKey: false, altKey: false, target: null, ...over }) as KeyboardEvent;
+	({
+		code: 'KeyT',
+		ctrlKey: false,
+		metaKey: false,
+		altKey: false,
+		target: null,
+		...over
+	}) as KeyboardEvent;
 
 describe('isTypingTarget', () => {
 	it('порожня ціль не є полем', () => {

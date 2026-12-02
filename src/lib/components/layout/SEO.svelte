@@ -1,15 +1,21 @@
 <script lang="ts">
-	import { getLanguage, translations } from '$lib/i18n/LanguageState.svelte';
+	import { getLanguage, translations } from '#lib/i18n/LanguageState.svelte.ts';
 	import { page } from '$app/state';
-	import { INDEXED_LANGUAGES, bcp47, isHiddenRoute, isIndexed, langUrl } from '$lib/i18n/routing';
-	import { jsonLdScript } from '$lib/security/jsonLd';
+	import {
+		INDEXED_LANGUAGES,
+		bcp47,
+		isHiddenRoute,
+		isIndexed,
+		langUrl
+	} from '#lib/i18n/routing.ts';
+	import { jsonLdScript } from '#lib/security/jsonLd.ts';
 
 	// Spelled out rather than taken from page.url / $app/paths: these tags are
 	// read out of the prerendered HTML, where page.url.origin is SvelteKit's
 	// "sveltekit-prerender" placeholder, and `base` resolves to a relative "."
 	// that cannot be glued onto an absolute origin.
-	const SITE_ORIGIN = "https://digitalworkshop.pp.ua";
-	const SITE_BASE = "";
+	const SITE_ORIGIN = 'https://digitalworkshop.pp.ua';
+	const SITE_BASE = '';
 
 	const language = getLanguage();
 	let t = $derived(translations[language.current]);

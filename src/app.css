@@ -1,17 +1,17 @@
 @font-face {
-    font-family: 'e-Ukraine';
-    src: url('/fonts/e-Ukraine-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+	font-family: 'e-Ukraine';
+	src: url('/fonts/e-Ukraine-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
 }
 
 @font-face {
-    font-family: 'e-Ukraine';
-    src: url('/fonts/e-Ukraine-Bold.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
+	font-family: 'e-Ukraine';
+	src: url('/fonts/e-Ukraine-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
 }
 
 /*
@@ -43,14 +43,14 @@
  * (SVELTE-UI-v8 `SUI-SCOPE-SPECIFICITY`).
  */
 :root {
-    color-scheme: light dark;
-    --bg-color: light-dark(#f5f5f7, #242424);
-    --sidebar-bg: light-dark(rgba(255, 255, 255, 0.4), rgba(45, 45, 45, 0.45));
-    --header-bg: light-dark(rgba(245, 245, 247, 0.5), rgba(35, 35, 35, 0.5));
-    --card-bg: light-dark(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.2));
-    --border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
-    --text-primary: light-dark(#1d1d1f, #f5f5f5);
-    /*
+	color-scheme: light dark;
+	--bg-color: light-dark(#f5f5f7, #242424);
+	--sidebar-bg: light-dark(rgba(255, 255, 255, 0.4), rgba(45, 45, 45, 0.45));
+	--header-bg: light-dark(rgba(245, 245, 247, 0.5), rgba(35, 35, 35, 0.5));
+	--card-bg: light-dark(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.2));
+	--border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.15));
+	--text-primary: light-dark(#1d1d1f, #f5f5f5);
+	/*
      * Було `#86868b` — 3.32:1 на `#f5f5f7` при потрібних 4.5. Це «системний
      * сірий» Apple, узятий як є: він розрахований на текст, який
      * не є основним вмістом, а тут ним підписано і вступ чеклиста, і версію, і
@@ -63,33 +63,33 @@
      * що змінна оголошена в кожній темі, а не що пара «текст+тло» проходить WCAG.
      * Контраст — властивість ПАРИ, і без рантайму пари не існує.
      */
-    --text-secondary: light-dark(#6e6e73, #c0c0c0);
-    /* --accent-primary тепер приходить динамічно з +layout.svelte */
-    /* Похідний від акценту, і напрямок домішки протилежний у темах: у світлій
+	--text-secondary: light-dark(#6e6e73, #c0c0c0);
+	/* --accent-primary тепер приходить динамічно з +layout.svelte */
+	/* Похідний від акценту, і напрямок домішки протилежний у темах: у світлій
        акцент затемнюють чорним, у темній — світлять білим. */
-    --accent-secondary: light-dark(
-        color-mix(in srgb, var(--accent-primary), #000 20%),
-        color-mix(in srgb, var(--accent-primary), #fff 20%)
-    );
-    --gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    --glass-blur: blur(5px);
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --font-main: 'e-Ukraine', sans-serif;
-    /* Кнопки в шапці читали `var(--dropdown-bg, rgba(255,255,255,0.25))`, а
+	--accent-secondary: light-dark(
+		color-mix(in srgb, var(--accent-primary), #000 20%),
+		color-mix(in srgb, var(--accent-primary), #fff 20%)
+	);
+	--gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+	--glass-blur: blur(5px);
+	--transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	--font-main: 'e-Ukraine', sans-serif;
+	/* Кнопки в шапці читали `var(--dropdown-bg, rgba(255,255,255,0.25))`, а
        оголошення не існувало в жодній темі — тобто фолбек і БУВ значенням, той
        самий білий у світлій, темній і кольоровій. Оголошення тут нічого не
        змінює візуально (значення те саме), але робить змінну справжньою: тепер
        вона в одному місці й видно, що темна тема свого варіанта не має. */
-    --dropdown-bg: rgba(255, 255, 255, 0.25);
-    /* Обводка фокуса. Навмисно НЕ `--accent-primary`: той їде за активною
+	--dropdown-bg: rgba(255, 255, 255, 0.25);
+	/* Обводка фокуса. Навмисно НЕ `--accent-primary`: той їде за активною
        вкладкою, тобто контраст кільця залежав би від того, яку вкладку зараз
        відкрито. Індикатор фокуса має бути передбачуваним.
 
        Пара, як тло й текст: у темній темі кільце було `#ffffff`. Без другого
        аргументу чорне кільце лягало б на темне тло, коли схему обрав CSS, а не
        скрипт. */
-    --focus-ring: light-dark(#1d1d1f, #ffffff);
-    /* Тут стояло друге `color-scheme: light` — воно перекривало `light dark` на
+	--focus-ring: light-dark(#1d1d1f, #ffffff);
+	/* Тут стояло друге `color-scheme: light` — воно перекривало `light dark` на
        початку блока й повертало старе поводження цілком. Прибрано, а не
        виправлено: схема оголошується один раз, першим рядком. */
 }
@@ -109,7 +109,7 @@
  * Тобто частковий переклад створює стан, якого не було ні в одній темі.
  */
 html[data-theme='dark'] {
-    color-scheme: dark;
+	color-scheme: dark;
 }
 
 /*
@@ -135,7 +135,7 @@ html[data-theme='dark'] {
  * Правило — UI-UX-v9 `UIUX-ONLY-LIGHT`.
  */
 html[data-theme='light'] {
-    color-scheme: only light;
+	color-scheme: only light;
 }
 
 /*
@@ -144,19 +144,18 @@ html[data-theme='light'] {
  * специфічністю (0,1,1 проти 0,1,0), а не за порядком рядків у файлі.
  */
 html[data-theme='colorful'] {
-    --bg-color: #f5f5f7;
-    --sidebar-bg: rgba(255, 255, 255, 0.2);
-    --header-bg: rgba(255, 255, 255, 0.2);
-    --card-bg: rgba(255, 255, 255, 0.4);
-    --border-color: rgba(255, 255, 255, 0.3);
-    --text-primary: #1a1a1a;
-    --text-secondary: #4a4a4a;
-    --focus-ring: #1a1a1a;
-    /* `only light` — та сама відмова від Auto Dark Theme, що й у світлій темі
+	--bg-color: #f5f5f7;
+	--sidebar-bg: rgba(255, 255, 255, 0.2);
+	--header-bg: rgba(255, 255, 255, 0.2);
+	--card-bg: rgba(255, 255, 255, 0.4);
+	--border-color: rgba(255, 255, 255, 0.3);
+	--text-primary: #1a1a1a;
+	--text-secondary: #4a4a4a;
+	--focus-ring: #1a1a1a;
+	/* `only light` — та сама відмова від Auto Dark Theme, що й у світлій темі
        вище: третя тема теж світла, і без `only` браузер перемалює і її. */
-    color-scheme: only light;
+	color-scheme: only light;
 }
-
 
 /* --- Індикатор фокуса (ACCESSIBILITY-v8 § 3, HIGH) ---
  *
@@ -174,18 +173,17 @@ html[data-theme='colorful'] {
  * (скло, кнопки, картки), і глобальний `box-shadow` знімав би її в момент
  * фокуса. `outline-offset` дає просвіт, тому кільце не зливається з рамкою. */
 :focus-visible {
-    outline: 3px solid var(--focus-ring);
-    outline-offset: 2px;
+	outline: 3px solid var(--focus-ring);
+	outline-offset: 2px;
 }
 
 /* `.project-btn.glass` тримає `outline: 1px solid transparent !important`
    (нижче в цьому файлі), і без такої самої ваги кільце фокуса до неї не
    доходить узагалі — правило програє за важливістю, а не за специфічністю. */
 .project-btn.glass:focus-visible {
-    outline: 3px solid var(--focus-ring) !important;
-    outline-offset: 2px !important;
+	outline: 3px solid var(--focus-ring) !important;
+	outline-offset: 2px !important;
 }
-
 
 /* --- Кнопка закриття (UI-ELEMENTS-v8 § 1.1, 1.3) --- */
 
@@ -205,7 +203,7 @@ html[data-theme='colorful'] {
  * переліку немає `transform`, оберт стається МИТТЄВО — тобто його не видно
  * взагалі, і кнопка здається несправною.
  */
-[data-testid$="-close-btn"] {
+[data-testid$='-close-btn'] {
 	transition:
 		transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
 		background-color 0.25s ease,
@@ -215,11 +213,11 @@ html[data-theme='colorful'] {
 
 /* `:has(svg)` — той самий локатор носить і ТЕКСТОВА кнопка, що закриває вікно.
    Вона теж закриває, тож локатор у неї правильний, але обертати напис безглуздо. */
-[data-testid$="-close-btn"]:has(svg):hover {
+[data-testid$='-close-btn']:has(svg):hover {
 	transform: rotate(90deg) scale(1.08);
 }
 
-[data-testid$="-close-btn"]:has(svg):active {
+[data-testid$='-close-btn']:has(svg):active {
 	transform: rotate(90deg) scale(0.92);
 }
 
@@ -227,54 +225,56 @@ html[data-theme='colorful'] {
    `transform` лишався б — і оберт стрибав би, тобто саме тим різким рухом,
    якого просив уникнути читач. Тому тут його прибирають зовсім. */
 @media (prefers-reduced-motion: reduce) {
-	[data-testid$="-close-btn"],
-	[data-testid$="-close-btn"]:hover,
-	[data-testid$="-close-btn"]:active {
+	[data-testid$='-close-btn'],
+	[data-testid$='-close-btn']:hover,
+	[data-testid$='-close-btn']:active {
 		transform: none;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *, ::before, ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-    font-family: var(--font-main);
-    /* Глобальний transition прибрано для кращої продуктивності */
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+	font-family: var(--font-main);
+	/* Глобальний transition прибрано для кращої продуктивності */
 }
 
 html {
-    /* Hide scrollbar for IE, Edge and Firefox */
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+	/* Hide scrollbar for IE, Edge and Firefox */
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
 html::-webkit-scrollbar {
-    display: none;
+	display: none;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    overflow-x: hidden;
-    transition: background-color 0.5s ease;
-    /* Також додаємо сюди для впевненості */
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+	background-color: var(--bg-color);
+	color: var(--text-primary);
+	overflow-x: hidden;
+	transition: background-color 0.5s ease;
+	/* Також додаємо сюди для впевненості */
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }
 
 body::-webkit-scrollbar {
-    display: none;
+	display: none;
 }
 
 /*
@@ -283,31 +283,31 @@ body::-webkit-scrollbar {
  */
 html:has(.beta-page),
 body:has(.beta-page) {
-    -ms-overflow-style: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-color) var(--bg-color);
+	-ms-overflow-style: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--border-color) var(--bg-color);
 }
 
 html:has(.beta-page)::-webkit-scrollbar,
 body:has(.beta-page)::-webkit-scrollbar {
-    display: block;
-    width: 8px;
+	display: block;
+	width: 8px;
 }
 
 html:has(.beta-page)::-webkit-scrollbar-track,
 body:has(.beta-page)::-webkit-scrollbar-track {
-    background: var(--bg-color);
+	background: var(--bg-color);
 }
 
 html:has(.beta-page)::-webkit-scrollbar-thumb,
 body:has(.beta-page)::-webkit-scrollbar-thumb {
-    background: var(--border-color);
-    border-radius: 4px;
+	background: var(--border-color);
+	border-radius: 4px;
 }
 
 html:has(.beta-page)::-webkit-scrollbar-thumb:hover,
 body:has(.beta-page)::-webkit-scrollbar-thumb:hover {
-    background: var(--text-secondary);
+	background: var(--text-secondary);
 }
 
 /*
@@ -331,150 +331,150 @@ body:has(.beta-page)::-webkit-scrollbar-thumb:hover {
 html.theme-shifting,
 html.theme-shifting body,
 html.theme-shifting *:not(canvas) {
-    transition:
-        background-color 0.56s ease,
-        color 0.56s ease,
-        border-color 0.56s ease,
-        fill 0.56s ease,
-        stroke 0.56s ease;
+	transition:
+		background-color 0.56s ease,
+		color 0.56s ease,
+		border-color 0.56s ease,
+		fill 0.56s ease,
+		stroke 0.56s ease;
 }
 
 /* Вимикає перехід, але НЕ саму зміну теми: побачити тему — це інформація, а не
    рух (ACCESSIBILITY-v9 § 7). */
 @media (prefers-reduced-motion: reduce) {
-    html.theme-shifting,
-    html.theme-shifting body,
-    html.theme-shifting *:not(canvas) {
-        transition: none;
-    }
+	html.theme-shifting,
+	html.theme-shifting body,
+	html.theme-shifting *:not(canvas) {
+		transition: none;
+	}
 }
 
 /* Фоновий шар для теми, щоб він був ПІД динамічним фоном */
 .theme-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -2;
-    background: var(--bg-color);
-    transition: background 0.5s ease;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -2;
+	background: var(--bg-color);
+	transition: background 0.5s ease;
 }
 
 [data-theme='colorful'] .theme-background {
-    background: var(--dynamic-bg-pastel);
+	background: var(--dynamic-bg-pastel);
 }
 
 /* Обгортка додатку - тепер прозора, щоб було видно фони */
 .app-wrapper {
-    min-height: 100vh;
-    background: transparent;
-    position: relative;
-    /* Видалено overflow: hidden, щоб не обривати обчислення backdrop-filter */
+	min-height: 100vh;
+	background: transparent;
+	position: relative;
+	/* Видалено overflow: hidden, щоб не обривати обчислення backdrop-filter */
 }
 
 @keyframes blur-in {
-    from {
-        backdrop-filter: blur(0);
-        -webkit-backdrop-filter: blur(0);
-    }
-    to {
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-    }
+	from {
+		backdrop-filter: blur(0);
+		-webkit-backdrop-filter: blur(0);
+	}
+	to {
+		backdrop-filter: var(--glass-blur);
+		-webkit-backdrop-filter: var(--glass-blur);
+	}
 }
 
 @keyframes blur-in-15 {
-    from {
-        backdrop-filter: blur(0);
-        -webkit-backdrop-filter: blur(0);
-    }
-    to {
-        backdrop-filter: blur(15px);
-        -webkit-backdrop-filter: blur(15px);
-    }
+	from {
+		backdrop-filter: blur(0);
+		-webkit-backdrop-filter: blur(0);
+	}
+	to {
+		backdrop-filter: blur(15px);
+		-webkit-backdrop-filter: blur(15px);
+	}
 }
 
 @keyframes blur-in-20 {
-    from {
-        backdrop-filter: blur(0);
-        -webkit-backdrop-filter: blur(0);
-    }
-    to {
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-    }
+	from {
+		backdrop-filter: blur(0);
+		-webkit-backdrop-filter: blur(0);
+	}
+	to {
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+	}
 }
 
 .glass {
-    background: var(--card-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--border-color);
-    animation: blur-in 5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+	background: var(--card-bg);
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	border: 1px solid var(--border-color);
+	animation: blur-in 5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
 }
 
 .dropdown-card.glass,
 .settings-dropdown.glass,
 .debug-dropdown.glass {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    animation: blur-in-15 2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	backdrop-filter: blur(15px);
+	-webkit-backdrop-filter: blur(15px);
+	animation: blur-in-15 2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .glow-text {
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 20px rgba(var(--accent-primary-rgb), 0.3);
+	background: var(--gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	text-shadow: 0 0 20px rgba(var(--accent-primary-rgb), 0.3);
 }
 
 .btn-primary {
-    background: var(--gradient);
-    color: var(--text-primary);
-    padding: 12px 24px;
-    border-radius: 35px;
-    border: none;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: var(--transition);
-    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+	background: var(--gradient);
+	color: var(--text-primary);
+	padding: 12px 24px;
+	border-radius: 35px;
+	border: none;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: var(--transition);
+	box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .btn-primary:hover {
-    transform: scale(1.02);
-    box-shadow: 0 0 25px rgba(var(--accent-primary-rgb), 0.5);
+	transform: scale(1.02);
+	box-shadow: 0 0 25px rgba(var(--accent-primary-rgb), 0.5);
 }
 
 .btn-primary.glass {
-    position: relative;
-    background: transparent;
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: none;
+	position: relative;
+	background: transparent;
+	backdrop-filter: var(--glass-blur);
+	-webkit-backdrop-filter: var(--glass-blur);
+	border: none;
 }
 
 .btn-primary.glass::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--gradient);
-    opacity: 0.35;
-    z-index: -1;
-    transition: var(--transition);
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--gradient);
+	opacity: 0.35;
+	z-index: -1;
+	transition: var(--transition);
 }
 
 .btn-primary.glass:hover::before {
-    opacity: 0.9;
+	opacity: 0.9;
 }
 
 /* Скляна кнопка проєкту / CTA.
@@ -483,160 +483,170 @@ html.theme-shifting *:not(canvas) {
    Тон беремо через color-mix від --accent-primary (правильний колір на кожному слайді).
    Без рамки/обводки — щоб кнопка лишалась чистим склом. */
 .project-btn.glass {
-    position: relative !important;
-    background: color-mix(in srgb, var(--accent-primary) 50%, transparent) !important;
-    color: white !important;
-    border: none !important;
-    outline: 1px solid transparent !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    will-change: backdrop-filter;
-    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+	position: relative !important;
+	background: color-mix(in srgb, var(--accent-primary) 50%, transparent) !important;
+	color: white !important;
+	border: none !important;
+	outline: 1px solid transparent !important;
+	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22) !important;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	will-change: backdrop-filter;
+	transition:
+		background 0.3s ease,
+		transform 0.3s ease,
+		box-shadow 0.3s ease !important;
 }
 
 /* Прибираємо градієнтний псевдоелемент від .btn-primary.glass — тон уже у background. */
 .project-btn.glass::before,
 .project-btn.glass::after {
-    display: none !important;
+	display: none !important;
 }
 
 .project-btn.glass:hover {
-    transform: scale(1.02) !important;
-    background: color-mix(in srgb, var(--accent-primary) 65%, transparent) !important;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3) !important;
+	transform: scale(1.02) !important;
+	background: color-mix(in srgb, var(--accent-primary) 65%, transparent) !important;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3) !important;
 }
 
 /* Тінь картки на першому слайді: м'яке кругове розмиття без зміщення вниз (0 0 24px),
    щоб чорна тінь картки не падала вниз за межі картки і не просвічувала крізь скляну кнопку. */
 .slide-wrapper.active .slide-hero {
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.4) !important;
+	box-shadow: 0 0 24px rgba(0, 0, 0, 0.4) !important;
 }
 
 .slide-hero .contact-dropdown-wrapper {
-    bottom: -72px !important;
+	bottom: -72px !important;
 }
 
 /* --- Плавне наростання блюру кнопок активного слайда (як у .info-block::before) ---
    При появі слайда чи зміні вкладок кнопка плавно нарощує blur після 0.8s затримки,
    синхронно з контейнером картки. */
 @keyframes buttonBlurIn {
-    0% {
-        backdrop-filter: blur(0px);
-        -webkit-backdrop-filter: blur(0px);
-    }
-    100% {
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
+	0% {
+		backdrop-filter: blur(0px);
+		-webkit-backdrop-filter: blur(0px);
+	}
+	100% {
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+	}
 }
 
 .slide-wrapper.active .project-btn.glass {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    animation: buttonBlurIn 5s ease 0.8s backwards !important;
-    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease !important;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	animation: buttonBlurIn 5s ease 0.8s backwards !important;
+	transition:
+		background 0.3s ease,
+		transform 0.3s ease,
+		box-shadow 0.3s ease !important;
 }
 
 .slide-wrapper:not(.active) .project-btn.glass {
-    backdrop-filter: blur(0px) !important;
-    -webkit-backdrop-filter: blur(0px) !important;
-    animation: none !important;
-    transition: backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease !important;
+	backdrop-filter: blur(0px) !important;
+	-webkit-backdrop-filter: blur(0px) !important;
+	animation: none !important;
+	transition:
+		backdrop-filter 0.3s ease,
+		-webkit-backdrop-filter 0.3s ease !important;
 }
 
 .sea-container.clock-active .project-btn.glass {
-    animation: none !important;
-    backdrop-filter: blur(0px) !important;
-    -webkit-backdrop-filter: blur(0px) !important;
+	animation: none !important;
+	backdrop-filter: blur(0px) !important;
+	-webkit-backdrop-filter: blur(0px) !important;
 }
 
 /* --- Плавна поява blur при поверненні кнопки/іконки з режиму соцмереж (ContactDropdown) ---
    Поки дропдаун відкритий (.hovered), кнопка/іконка прихована (opacity:0 на .trigger-wrapper). */
 .contact-dropdown-wrapper.hovered .glass-icon {
-    backdrop-filter: blur(0px) !important;
-    -webkit-backdrop-filter: blur(0px) !important;
-    animation: none !important;
-    transition: none !important;
+	backdrop-filter: blur(0px) !important;
+	-webkit-backdrop-filter: blur(0px) !important;
+	animation: none !important;
+	transition: none !important;
 }
 
 /* .glass-icon має власний transition: all 0.3s — зберігаємо його для інших властивостей,
    але backdrop-filter отримує затримку + плавний підйом при поверненні. */
 .contact-dropdown-wrapper:not(.hovered) .glass-icon {
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-                backdrop-filter 0.6s ease 0.3s, -webkit-backdrop-filter 0.6s ease 0.3s !important;
+	transition:
+		all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+		backdrop-filter 0.6s ease 0.3s,
+		-webkit-backdrop-filter 0.6s ease 0.3s !important;
 }
 
 .btn-secondary {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-    padding: 12px 24px;
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: var(--transition);
-    backdrop-filter: var(--glass-blur);
+	background: var(--card-bg);
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	padding: 12px 24px;
+	border-radius: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: var(--transition);
+	backdrop-filter: var(--glass-blur);
 }
 
 .btn-secondary:hover {
-    background: var(--border-color);
-    border-color: var(--accent-primary);
+	background: var(--border-color);
+	border-color: var(--accent-primary);
 }
 
 .section-title {
-    font-size: 2.5rem;
-    margin-bottom: 40px;
-    position: relative;
-    display: inline-block;
-    text-align: center;
+	font-size: 2.5rem;
+	margin-bottom: 40px;
+	position: relative;
+	display: inline-block;
+	text-align: center;
 }
 
 .section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 4px;
-    background: var(--gradient);
-    border-radius: 2px;
+	content: '';
+	position: absolute;
+	bottom: -10px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 60%;
+	height: 4px;
+	background: var(--gradient);
+	border-radius: 2px;
 }
 
 .card {
-    border-radius: 20px;
-    padding: 30px;
-    transition: var(--transition);
+	border-radius: 20px;
+	padding: 30px;
+	transition: var(--transition);
 }
 
 .card:hover {
-    border-color: var(--accent-primary);
+	border-color: var(--accent-primary);
 }
 
 .page-container {
-    padding: 0;
+	padding: 0;
 }
 
 .inline-icon {
-    vertical-align: middle;
-    margin-right: 8px;
-    margin-top: -2px;
+	vertical-align: middle;
+	margin-right: 8px;
+	margin-top: -2px;
 }
 
 svg {
-    display: inline-block;
-    vertical-align: text-bottom;
+	display: inline-block;
+	vertical-align: text-bottom;
 }
 
 @media (max-width: 768px) {
-    .section-title {
-        font-size: 2rem;
-    }
+	.section-title {
+		font-size: 2rem;
+	}
 }
 
 /* ==========================================================================
@@ -644,149 +654,149 @@ svg {
    ========================================================================== */
 
 @keyframes seaEntranceFade {
-    0% {
-        opacity: 0;
-    }
-    100% {
-        opacity: 1;
-    }
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
 }
 
 @keyframes seaEntranceTop {
-    0% {
-        opacity: 0;
-        transform: translateY(-28px);
-    }
-    100% {
-        opacity: 0.5;
-        transform: translateY(0);
-    }
+	0% {
+		opacity: 0;
+		transform: translateY(-28px);
+	}
+	100% {
+		opacity: 0.5;
+		transform: translateY(0);
+	}
 }
 
 @keyframes seaEntranceLeft {
-    0% {
-        opacity: 0;
-        transform: translateX(-48px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-    }
+	0% {
+		opacity: 0;
+		transform: translateX(-48px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
 }
 
 @keyframes seaEntranceCenter {
-    0% {
-        opacity: 0;
-        transform: translateY(32px) scale(0.97);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+	0% {
+		opacity: 0;
+		transform: translateY(32px) scale(0.97);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
 }
 
 @keyframes seaEntranceRight {
-    0% {
-        opacity: 0;
-        transform: translateX(40px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateX(0);
-    }
+	0% {
+		opacity: 0;
+		transform: translateX(40px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
 }
 
 @keyframes seaEntranceBottom {
-    0% {
-        opacity: 0;
-        transform: translateY(32px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+	0% {
+		opacity: 0;
+		transform: translateY(32px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .sea-container .background-video {
-    animation: seaEntranceFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+	animation: seaEntranceFade 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .sea-container:not(.clock-active) .top-controls {
-    animation: seaEntranceTop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+	animation: seaEntranceTop 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
 }
 
 .sea-container:not(.clock-active) .left-carousel-wrapper {
-    animation: seaEntranceLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+	animation: seaEntranceLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
 }
 
 .sea-container:not(.clock-active) .info-layout {
-    animation: seaEntranceCenter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+	animation: seaEntranceCenter 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
 }
 
 .sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(1) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s backwards;
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.28s backwards;
 }
 
 .sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(2) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s backwards;
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.36s backwards;
 }
 
 .sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(3) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.44s backwards;
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.44s backwards;
 }
 
 .sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(4) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards;
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.52s backwards;
 }
 
 .sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(5) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.60s backwards;
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
 }
 
-.sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(n+6) {
-    animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.68s backwards;
+.sea-container:not(.clock-active) .sidebar-icons .sidebar-item:nth-child(n + 6) {
+	animation: seaEntranceRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.68s backwards;
 }
 
 .sea-container:not(.clock-active) .bottom-right-controls {
-    animation: seaEntranceBottom 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.62s backwards;
+	animation: seaEntranceBottom 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.62s backwards;
 }
 
 @media (max-width: 768px) {
-    @keyframes seaEntranceCenterMobile {
-        0% {
-            opacity: 0;
-            transform: translate(-50%, 32px) scale(0.97);
-        }
-        100% {
-            opacity: 1;
-            transform: translate(-50%, 0) scale(1);
-        }
-    }
+	@keyframes seaEntranceCenterMobile {
+		0% {
+			opacity: 0;
+			transform: translate(-50%, 32px) scale(0.97);
+		}
+		100% {
+			opacity: 1;
+			transform: translate(-50%, 0) scale(1);
+		}
+	}
 
-    @keyframes seaEntranceMobileNav {
-        0% {
-            opacity: 0;
-            transform: translate(-50%, 35px);
-        }
-        100% {
-            opacity: 1;
-            transform: translate(-50%, 0);
-        }
-    }
+	@keyframes seaEntranceMobileNav {
+		0% {
+			opacity: 0;
+			transform: translate(-50%, 35px);
+		}
+		100% {
+			opacity: 1;
+			transform: translate(-50%, 0);
+		}
+	}
 
-    .sea-container:not(.clock-active) .info-layout {
-        animation: seaEntranceCenterMobile 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
-    }
+	.sea-container:not(.clock-active) .info-layout {
+		animation: seaEntranceCenterMobile 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s backwards;
+	}
 
-    .sea-container:not(.clock-active) .nav-controls-container {
-        animation: seaEntranceMobileNav 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
-    }
+	.sea-container:not(.clock-active) .nav-controls-container {
+		animation: seaEntranceMobileNav 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+	}
 
-    .sea-container:not(.clock-active) .sidebar-icons .sidebar-item {
-        animation: none;
-    }
+	.sea-container:not(.clock-active) .sidebar-icons .sidebar-item {
+		animation: none;
+	}
 
-    .sea-container:not(.clock-active) .bottom-right-controls {
-        animation: none;
-    }
+	.sea-container:not(.clock-active) .bottom-right-controls {
+		animation: none;
+	}
 }

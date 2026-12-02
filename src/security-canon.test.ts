@@ -16,7 +16,7 @@ import { withoutComments } from './test-support/source-text';
  */
 const ROOT = resolve(__dirname, '..');
 const appHtml = readFileSync('src/app.html', 'utf8');
-const svelteConfig = readFileSync('svelte.config.js', 'utf8');
+const svelteConfig = readFileSync('vite.config.ts', 'utf8');
 
 const HEAD_PLACEHOLDER = '%sveltekit' + '.head%';
 
@@ -103,8 +103,7 @@ describe('CSP', () => {
 	 * сторінці, зокрема впроваджений.
 	 */
 	it("script-src не містить 'unsafe-inline'", () => {
-		const values =
-			withoutComments(svelteConfig).match(/'script-src':\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+		const values = withoutComments(svelteConfig).match(/'script-src':\s*\[([\s\S]*?)\]/)?.[1] ?? '';
 		expect(values, "секцію 'script-src' не знайдено — перевіряти нема чого").not.toBe('');
 
 		expect(

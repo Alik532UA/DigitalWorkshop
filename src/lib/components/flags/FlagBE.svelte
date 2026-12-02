@@ -5,13 +5,13 @@
      (Crimean Tatar flag, Odesa's post-2022 transliteration, "Russian —
      language of the aggressor" in the DigitalWorkshop locale). -->
 <svg
-    width="100%"
-    height="100%"
-    viewBox="0 0 1200 600"
-    preserveAspectRatio="xMidYMid meet"
-    {...$$restProps}
+	width="100%"
+	height="100%"
+	viewBox="0 0 1200 600"
+	preserveAspectRatio="xMidYMid meet"
+	{...$$restProps}
 >
-    <g shape-rendering="crispEdges">
-        <path d="M0 0h1200v600H0" fill="#fff"/><path d="M0 200h1200v200H0" fill="#c00"/>
-    </g>
+	<g shape-rendering="crispEdges">
+		<path d="M0 0h1200v600H0" fill="#fff" /><path d="M0 200h1200v200H0" fill="#c00" />
+	</g>
 </svg>

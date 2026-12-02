@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { fly, fade } from 'svelte/transition';
 	import { LayoutGrid, X, Globe } from 'lucide-svelte';
-	import { t } from '$lib/i18n/LanguageState.svelte';
-	import { track } from '$lib/services/analytics';
+	import { t } from '#lib/i18n/LanguageState.svelte.ts';
+	import { track } from '#lib/services/analytics.ts';
 
 	interface Project {
 		id: string;
@@ -75,15 +75,15 @@
 			class="gallery-scroll-wrap"
 			transition:fly={{ y: 24, duration: 250 }}
 			onclick={(e) => {
-				if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('gallery-grid')) {
+				if (
+					e.target === e.currentTarget ||
+					(e.target as HTMLElement).classList.contains('gallery-grid')
+				) {
 					onClose();
 				}
 			}}
 		>
-			<div
-				class="gallery-grid"
-				data-testid="sea-gallery-list"
-			>
+			<div class="gallery-grid" data-testid="sea-gallery-list">
 				{#each projects as p (p.id)}
 					{@const data = t.portfolio.projects[p.id as keyof typeof t.portfolio.projects]}
 					<a
@@ -96,7 +96,7 @@
 						aria-label={data?.title || p.id}
 					>
 						<img
-							src="{base}/images/{p.img}"
+							src="{resolve('/[[lang=lang]]', {})}images/{p.img}"
 							alt=""
 							class="card-img img-{p.id}"
 							loading="lazy"
@@ -235,7 +235,10 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+		transition:
+			transform 0.2s ease,
+			border-color 0.2s ease,
+			box-shadow 0.2s ease;
 		-webkit-tap-highlight-color: transparent;
 	}
 	.gallery-card:hover,
@@ -259,11 +262,21 @@
 	.gallery-card:hover .card-img {
 		transform: scale(1.05);
 	}
-	.card-img.img-cv_web { object-position: center 22%; }
-	.card-img.img-teatralo4ka { object-position: center 30%; }
-	.card-img.img-and_dvergr { object-position: center 10%; }
-	.card-img.img-as5 { object-position: center 40%; }
-	.card-img.img-slovko { object-position: center 45%; }
+	.card-img.img-cv_web {
+		object-position: center 22%;
+	}
+	.card-img.img-teatralo4ka {
+		object-position: center 30%;
+	}
+	.card-img.img-and_dvergr {
+		object-position: center 10%;
+	}
+	.card-img.img-as5 {
+		object-position: center 40%;
+	}
+	.card-img.img-slovko {
+		object-position: center 45%;
+	}
 	.card-overlay {
 		position: absolute;
 		inset: 0;
@@ -272,11 +285,19 @@
 		justify-content: center;
 		padding: 0.6rem 0.75rem;
 		box-sizing: border-box;
-		background: radial-gradient(circle at center, rgba(4, 12, 24, 0.45) 0%, rgba(4, 12, 24, 0.7) 100%);
+		background: radial-gradient(
+			circle at center,
+			rgba(4, 12, 24, 0.45) 0%,
+			rgba(4, 12, 24, 0.7) 100%
+		);
 		transition: background 0.25s ease;
 	}
 	.gallery-card:hover .card-overlay {
-		background: radial-gradient(circle at center, rgba(4, 12, 24, 0.3) 0%, rgba(4, 12, 24, 0.55) 100%);
+		background: radial-gradient(
+			circle at center,
+			rgba(4, 12, 24, 0.3) 0%,
+			rgba(4, 12, 24, 0.55) 100%
+		);
 	}
 	.project-title {
 		font-size: 0.92rem;
@@ -284,7 +305,9 @@
 		line-height: 1.25;
 		color: #ffffff;
 		text-align: center;
-		text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 1);
+		text-shadow:
+			0 2px 8px rgba(0, 0, 0, 0.95),
+			0 1px 3px rgba(0, 0, 0, 1);
 		word-break: break-word;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;

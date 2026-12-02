@@ -82,7 +82,11 @@ const FILES = [
 	...walk(join(ROOT, 'src'), (n) => n.endsWith('.ts') && !/\.(test|spec)\.ts$/.test(n))
 ];
 
-const rel = (file: string) => file.split(/[\\/]/).join('/').slice(ROOT.split(/[\\/]/).join('/').length + 1);
+const rel = (file: string) =>
+	file
+		.split(/[\\/]/)
+		.join('/')
+		.slice(ROOT.split(/[\\/]/).join('/').length + 1);
 
 /**
  * Коментарі прибираються ПЕРЕД пошуком — інакше гейт червоніє на власному
@@ -105,9 +109,10 @@ const started = sources.filter(({ text }) => STARTED.test(text));
 
 describe('перевірка жива', () => {
 	it('джерела прочитано', () => {
-		expect(FILES.length, 'у src/ не знайдено жодного .svelte/.css/.ts — розбір зламався').toBeGreaterThan(
-			0
-		);
+		expect(
+			FILES.length,
+			'у src/ не знайдено жодного .svelte/.css/.ts — розбір зламався'
+		).toBeGreaterThan(0);
 	});
 
 	/*

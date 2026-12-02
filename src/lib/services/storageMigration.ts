@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 const PREFIX = 'digitalworkshop_';
 const MIGRATION_KEY = 'migrated_to_v5';

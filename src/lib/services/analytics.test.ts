@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 let mockDev = true;
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	browser: true,
 	get dev() {
 		return mockDev;
@@ -18,7 +18,11 @@ describe('DigitalWorkshop analytics guards (ANALYTICS-v9 § 5.1)', () => {
 		mockDataLayer = [];
 
 		vi.stubGlobal('window', {
-			location: { hostname: 'localhost', origin: 'http://localhost:5599', pathname: '/DigitalWorkshop/' },
+			location: {
+				hostname: 'localhost',
+				origin: 'http://localhost:5599',
+				pathname: '/DigitalWorkshop/'
+			},
 			get dataLayer() {
 				return mockDataLayer;
 			},
@@ -52,7 +56,11 @@ describe('DigitalWorkshop analytics guards (ANALYTICS-v9 § 5.1)', () => {
 	it('мовчить на localhost навіть при dev: false (preview/локальні тести)', async () => {
 		mockDev = false;
 		vi.stubGlobal('window', {
-			location: { hostname: 'localhost', origin: 'http://localhost:5599', pathname: '/DigitalWorkshop/' },
+			location: {
+				hostname: 'localhost',
+				origin: 'http://localhost:5599',
+				pathname: '/DigitalWorkshop/'
+			},
 			dataLayer: mockDataLayer
 		});
 
@@ -67,7 +75,11 @@ describe('DigitalWorkshop analytics guards (ANALYTICS-v9 § 5.1)', () => {
 	it('мовчить при navigator.webdriver: true навіть на робочому домені', async () => {
 		mockDev = false;
 		vi.stubGlobal('window', {
-			location: { hostname: 'alik532ua.github.io', origin: 'https://alik532ua.github.io', pathname: '/DigitalWorkshop/' },
+			location: {
+				hostname: 'alik532ua.github.io',
+				origin: 'https://alik532ua.github.io',
+				pathname: '/DigitalWorkshop/'
+			},
 			dataLayer: mockDataLayer
 		});
 		vi.stubGlobal('navigator', {
@@ -85,7 +97,11 @@ describe('DigitalWorkshop analytics guards (ANALYTICS-v9 § 5.1)', () => {
 	it('працює у продакшені (не dev, не localhost, не webdriver)', async () => {
 		mockDev = false;
 		vi.stubGlobal('window', {
-			location: { hostname: 'alik532ua.github.io', origin: 'https://alik532ua.github.io', pathname: '/DigitalWorkshop/' },
+			location: {
+				hostname: 'alik532ua.github.io',
+				origin: 'https://alik532ua.github.io',
+				pathname: '/DigitalWorkshop/'
+			},
 			get dataLayer() {
 				return mockDataLayer;
 			},

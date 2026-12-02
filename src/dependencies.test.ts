@@ -44,7 +44,10 @@ describe('залежності', () => {
 		const locks = ['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lockb'].filter((f) =>
 			existsSync(join(ROOT, f))
 		);
-		expect(locks, `знайдено кілька lockfile — це дві різні збірки: ${locks.join(', ')}`).toHaveLength(1);
+		expect(
+			locks,
+			`знайдено кілька lockfile — це дві різні збірки: ${locks.join(', ')}`
+		).toHaveLength(1);
 	});
 
 	it('інструменти збірки не в dependencies (§ 2.2)', () => {
@@ -68,7 +71,12 @@ describe('залежності', () => {
 		expect(declared, 'engines.node не вказано').toBeTruthy();
 
 		const workflow = readFileSync(join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
-		const ciNode = workflow.match(/node-version:\s*'?(\d+)/)?.[1];
+		const explicitNode = workflow.match(/node-version:\s*'?(\d+)/)?.[1];
+		const usesNvmrc = /node-version-file:\s*\.nvmrc/.test(workflow);
+		const nvmrcNode = existsSync(join(ROOT, '.nvmrc'))
+			? readFileSync(join(ROOT, '.nvmrc'), 'utf8').trim().match(/(\d+)/)?.[1]
+			: undefined;
+		const ciNode = explicitNode ?? (usesNvmrc ? nvmrcNode : undefined);
 		expect(ciNode, 'у workflow не знайдено node-version').toBeTruthy();
 
 		const minimum = declared!.match(/(\d+)/)?.[1];
@@ -84,8 +92,8 @@ describe('залежності', () => {
 	 * вже виправлена вище за течією.
 	 */
 	it('оновлення відстежуються автоматично (§ 3.1)', () => {
-		const config = ['.github/dependabot.yml', '.github/dependabot.yaml', 'renovate.json'].find((f) =>
-			existsSync(join(ROOT, f))
+		const config = ['.github/dependabot.yml', '.github/dependabot.yaml', 'renovate.json'].find(
+			(f) => existsSync(join(ROOT, f))
 		);
 		expect(config, 'немає ні dependabot.yml, ні renovate.json').toBeTruthy();
 	});
@@ -104,7 +112,6 @@ describe('залежності', () => {
 			// залежність невживаною одразу після появи гейта axe: помилка не в
 			// залежності, а в тому, що перевірка не дивилася туди, де живе код.
 			...walk(join(ROOT, 'tests'), (n) => /\.(ts|js)$/.test(n)),
-			join(ROOT, 'svelte.config.js'),
 			join(ROOT, 'vite.config.ts'),
 			join(ROOT, 'playwright.config.ts'),
 			join(ROOT, 'eslint.config.js'),

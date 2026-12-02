@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { educationData } from './education';
 import { experienceData } from './experience';
 import { skillsData } from './skills';
-import { en } from '$lib/i18n/locales/en';
+import { en } from '#lib/i18n/locales/en.ts';
 
 /**
  * Реєстри резюме ↔ словник: посилання ведуть у наявні ключі

@@ -7,15 +7,14 @@
      документі, тож слово в коментарі перехопить підстановку, а справжній
      атрибут лишиться з плейсхолдером. Один раз так уже сталося. -->
 <html lang="%lang%">
-
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="color-scheme" content="light dark" />
-	<meta name="theme-color" content="#242424" />
-	<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
-	%sveltekit.head%
-	<!-- Скрипт першого кадру стоїть ПІСЛЯ %sveltekit.head% навмисно, і це не
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#242424" />
+		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon.png" />
+		%sveltekit.head%
+		<!-- Скрипт першого кадру стоїть ПІСЛЯ %sveltekit.head% навмисно, і це не
 	     стиль (SECURITY-v8 § 6.3). На статичному хостингу політика приїжджає
 	     `<meta http-equiv>`, а мета-політика діє лише на те, що йде ПІСЛЯ неї.
 	     Доти цей скрипт стояв вище — тобто CSP його не покривала взагалі, і
@@ -28,30 +27,29 @@
 
 	     Затримка нульова: до цього місця в `<head>` кілька мета-тегів і
 	     згенерований SvelteKit блок. -->
-	<script>
-		(function () {
-			try {
-				const PREFIX = 'digitalworkshop_';
-				// Список, а не будь-який рядок: у сховищі може лежати сміття,
-				// записане з ?theme= до того, як параметр почали перевіряти.
-				// Тоді на першому кадрі ставився неіснуючий data-theme, під який
-				// немає жодного правила — сторінка малювалася без теми взагалі.
-				const THEMES = ['dark', 'light', 'colorful'];
-				const saved = localStorage.getItem(PREFIX + 'theme');
-				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-				const theme = THEMES.indexOf(saved) !== -1 ? saved : (prefersDark ? 'dark' : 'light');
-				document.documentElement.setAttribute('data-theme', theme);
-				const meta = document.querySelector('meta[name="color-scheme"]');
-				// `only light`, а не `light dark`: мета-тег мусить збігатися зі звуженням у
-				// CSS, інакше сторінка оголошує себе світлою-без-темної й Android Chrome
-				// перемальовує її своєю Auto Dark Theme (UI-UX-v9 `UIUX-ONLY-LIGHT`).
-				if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
-			} catch (e) { }
-		})();
-	</script>
-</head>
-<body data-sveltekit-preload-data="hover">
-	<div style="display: contents">%sveltekit.body%</div>
-</body>
-
+		<script>
+			(function () {
+				try {
+					const PREFIX = 'digitalworkshop_';
+					// Список, а не будь-який рядок: у сховищі може лежати сміття,
+					// записане з ?theme= до того, як параметр почали перевіряти.
+					// Тоді на першому кадрі ставився неіснуючий data-theme, під який
+					// немає жодного правила — сторінка малювалася без теми взагалі.
+					const THEMES = ['dark', 'light', 'colorful'];
+					const saved = localStorage.getItem(PREFIX + 'theme');
+					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+					const theme = THEMES.indexOf(saved) !== -1 ? saved : prefersDark ? 'dark' : 'light';
+					document.documentElement.setAttribute('data-theme', theme);
+					const meta = document.querySelector('meta[name="color-scheme"]');
+					// `only light`, а не `light dark`: мета-тег мусить збігатися зі звуженням у
+					// CSS, інакше сторінка оголошує себе світлою-без-темної й Android Chrome
+					// перемальовує її своєю Auto Dark Theme (UI-UX-v9 `UIUX-ONLY-LIGHT`).
+					if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
+				} catch (e) {}
+			})();
+		</script>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
 </html>

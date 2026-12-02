@@ -57,7 +57,10 @@ const scripts = pkg.scripts ?? {};
 
 describe('перевірка жива', () => {
 	it('workflow знайдено', () => {
-		expect(files.length, 'у .github/workflows немає жодного yml — перевіряти нема що').toBeGreaterThan(0);
+		expect(
+			files.length,
+			'у .github/workflows немає жодного yml — перевіряти нема що'
+		).toBeGreaterThan(0);
 	});
 });
 
@@ -67,9 +70,7 @@ describe('CI', () => {
 	});
 
 	it('використовується npm ci, а не npm install', () => {
-		expect(/run:\s*npm install\b/.test(all), 'npm install робить білд невідтворюваним').toBe(
-			false
-		);
+		expect(/run:\s*npm install\b/.test(all), 'npm install робить білд невідтворюваним').toBe(false);
 	});
 
 	it('Playwright має крок встановлення браузерів (§ 1.3)', () => {
@@ -386,10 +387,9 @@ describe('гейти не ховають один одного (CI-CD-AND-TOOLS-
 				offenders.push(`${gate.file} → ${gate.job} → «${gate.name}»`);
 			}
 		}
-		expect(
-			offenders,
-			`післязбірковий гейт без умови на збірку:\n${offenders.join('\n')}`
-		).toEqual([]);
+		expect(offenders, `післязбірковий гейт без умови на збірку:\n${offenders.join('\n')}`).toEqual(
+			[]
+		);
 	});
 
 	it('`continue-on-error` не стоїть на гейтах', () => {
@@ -554,20 +554,20 @@ describe('версія Node узгоджена в трьох місцях (§ 2.
 		const enginesMajor = majorOfRange(engines as string);
 		expect(enginesMajor, `engines.node="${engines}" не у формі ">=X"`).not.toBeNull();
 
-		expect(
-			existsSync('.nvmrc'),
-			'немає .nvmrc — локальна версія ні з чим не звіряється'
-		).toBe(true);
+		expect(existsSync('.nvmrc'), 'немає .nvmrc — локальна версія ні з чим не звіряється').toBe(
+			true
+		);
 		const nvmrcMajor = Number(
 			readFileSync('.nvmrc', 'utf8').trim().replace(/^v/, '').split('.')[0]
 		);
 		expect(nvmrcMajor, '.nvmrc не містить номера версії').not.toBeNaN();
 
-		const ciMajors = files
-			.flatMap((file) => [
-				...readWorkflow(file).matchAll(/node-version:\s*["']?v?(\d+)/g)
-			])
-			.map((m) => Number(m[1]));
+		const ciMajors = files.flatMap((file) => {
+			const wf = readWorkflow(file);
+			const explicit = [...wf.matchAll(/node-version:\s*["']?v?(\d+)/g)].map((m) => Number(m[1]));
+			const fromNvmrc = /node-version-file:\s*\.nvmrc/.test(wf) ? [nvmrcMajor] : [];
+			return [...explicit, ...fromNvmrc];
+		});
 		expect(
 			ciMajors.length,
 			'у workflow не знайдено node-version — перевірка мертва'

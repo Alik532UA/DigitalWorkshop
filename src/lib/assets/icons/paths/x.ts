@@ -1,1 +1,1 @@
-export const xPath = "M18 6 6 18 M6 6l12 12";
+export const xPath = 'M18 6 6 18 M6 6l12 12';

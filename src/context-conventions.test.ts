@@ -152,9 +152,9 @@ describe('контекст (SVELTE-CORE-v8 § 3.3)', () => {
 				// винятку перевірка червоніла на власному `fromContext(key: symbol)`.
 				if (new RegExp(`\\b${key}\\s*:\\s*symbol\\b`).test(text)) continue;
 
-				const declared = new RegExp(
-					`(?:const|let|var)\\s+${key}\\b[^=]*=\\s*Symbol\\s*\\(`
-				).test(text);
+				const declared = new RegExp(`(?:const|let|var)\\s+${key}\\b[^=]*=\\s*Symbol\\s*\\(`).test(
+					text
+				);
 				if (!declared) bad.push(`${file}: ${key} — ключ контексту не з Symbol()`);
 			}
 		}

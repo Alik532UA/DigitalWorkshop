@@ -32,7 +32,7 @@ const withoutComments = (source: string) =>
 		.replace(/(^|[^:])\/\/.*$/gm, '$1');
 
 const appHtml = read('src/app.html');
-const svelteConfig = read('svelte.config.js');
+const svelteConfig = read('vite.config.ts');
 
 describe('безпека — джерела', () => {
 	it('перевірка жива: джерела знайдено', () => {
@@ -65,7 +65,10 @@ describe('безпека — джерела', () => {
 			for (const m of text.matchAll(/<a\b[^>]*>/gs)) {
 				const tag = m[0];
 				if (/target=["']_blank["']/.test(tag)) {
-					if (!/rel=/.test(tag) || (!tag.includes('noopener') && !tag.includes('noreferrer') && !/rel=\{/.test(tag))) {
+					if (
+						!/rel=/.test(tag) ||
+						(!tag.includes('noopener') && !tag.includes('noreferrer') && !/rel=\{/.test(tag))
+					) {
 						bad.push(`${file}: ${tag.slice(0, 60)}`);
 					}
 				}
@@ -79,14 +82,20 @@ describe('безпека — CSP (SECURITY-v10 § 6)', () => {
 	it("script-src не має 'unsafe-inline' (SECURITY-v10 § 6.1)", () => {
 		const scriptSrc = /'script-src':\s*\[([^\]]*)\]/.exec(withoutComments(svelteConfig))?.[1] ?? '';
 		expect(scriptSrc, 'директиву script-src не знайдено').not.toBe('');
-		expect(scriptSrc.includes('unsafe-inline'), "'unsafe-inline' заборонений у script-src").toBe(false);
+		expect(scriptSrc.includes('unsafe-inline'), "'unsafe-inline' заборонений у script-src").toBe(
+			false
+		);
 	});
 
 	it('власні інлайн-скрипти стоять ПІСЛЯ %sveltekit.head% (§ 6.3)', () => {
 		const head = appHtml.indexOf('%sveltekit.head%');
 		expect(head, '%sveltekit.head% не знайдено').toBeGreaterThan(-1);
 
-		const early = [...appHtml.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/(?:ld\+)?json["'])[^>]*>/g)]
+		const early = [
+			...appHtml.matchAll(
+				/<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/(?:ld\+)?json["'])[^>]*>/g
+			)
+		]
 			.map((m) => m.index ?? -1)
 			.filter((index) => index < head);
 

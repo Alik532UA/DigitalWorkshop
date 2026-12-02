@@ -2,17 +2,17 @@
 	import { onDestroy, onMount } from 'svelte';
 	import QRCode from 'qrcode';
 	import { X } from 'lucide-svelte';
-	import { config } from '$lib/config';
-	import { getLanguage } from '$lib/i18n/LanguageState.svelte';
-	import { getQrStrings } from '$lib/data/qrStrings';
-	import { buildQrTargetUrl } from '$lib/services/qrUrl';
-	import { standMode } from '$lib/services/standMode.svelte';
-	import { focusTrap } from '$lib/utils/focusTrap';
+	import { config } from '#lib/config.ts';
+	import { getLanguage } from '#lib/i18n/LanguageState.svelte.ts';
+	import { getQrStrings } from '#lib/data/qrStrings.ts';
+	import { buildQrTargetUrl } from '#lib/services/qrUrl.ts';
+	import { standMode } from '#lib/services/standMode.svelte.ts';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
 	import StandModeSegmented from './StandModeSegmented.svelte';
-	import telegramIcon from '$lib/assets/social/message_telegram_512.svg';
-	import viberIcon from '$lib/assets/social/message_viber_512.svg';
-	import whatsappIcon from '$lib/assets/social/message_whatsapp_512.svg';
-	import linkedinIcon from '$lib/assets/social/message_linkedin_512.svg';
+	import telegramIcon from '#lib/assets/social/message_telegram_512.svg';
+	import viberIcon from '#lib/assets/social/message_viber_512.svg';
+	import whatsappIcon from '#lib/assets/social/message_whatsapp_512.svg';
+	import linkedinIcon from '#lib/assets/social/message_linkedin_512.svg';
 
 	/** Тривалість утримання (мс) на QR-коді для відкриття/закриття прихованого меню режиму. */
 	const LONG_PRESS_MS = 750;
@@ -130,22 +130,47 @@
 		<div class="qr-messengers">
 			<span class="qr-messengers-label">{qrStrings.messengersLabel}</span>
 			<div class="qr-messengers-row">
-				<a href={config.telegramUrl} target="_blank" rel="noopener noreferrer" class="qr-social-link" aria-label="Telegram">
+				<a
+					href={config.telegramUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="qr-social-link"
+					aria-label="Telegram"
+				>
 					<img src={telegramIcon} alt="Telegram" loading="eager" decoding="async" />
 				</a>
-				<a href={config.viberUrl} target="_blank" rel="noopener noreferrer" class="qr-social-link" aria-label="Viber">
+				<a
+					href={config.viberUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="qr-social-link"
+					aria-label="Viber"
+				>
 					<img src={viberIcon} alt="Viber" loading="eager" decoding="async" />
 				</a>
-				<a href={config.whatsappUrl} target="_blank" rel="noopener noreferrer" class="qr-social-link" aria-label="WhatsApp">
+				<a
+					href={config.whatsappUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="qr-social-link"
+					aria-label="WhatsApp"
+				>
 					<img src={whatsappIcon} alt="WhatsApp" loading="eager" decoding="async" />
 				</a>
-				<a href={config.linkedinUrl} target="_blank" rel="noopener noreferrer" class="qr-social-link" aria-label="LinkedIn">
+				<a
+					href={config.linkedinUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="qr-social-link"
+					aria-label="LinkedIn"
+				>
 					<img src={linkedinIcon} alt="LinkedIn" loading="eager" decoding="async" />
 				</a>
 			</div>
 		</div>
 	</div>
 </div>
+
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style>

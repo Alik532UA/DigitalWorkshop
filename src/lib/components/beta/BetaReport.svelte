@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { BETA_UI, type Localized } from '$lib/data/betaChecklist';
-	import type { BetaChecklistState } from '$lib/controllers/BetaChecklistState.svelte';
+	import { BETA_UI, type Localized } from '#lib/data/betaChecklist.ts';
+	import type { BetaChecklistState } from '#lib/controllers/BetaChecklistState.svelte.ts';
 
 	/**
 	 * Кінець роботи тестувальника: зібрати звіт і (рідше) стерти позначки.

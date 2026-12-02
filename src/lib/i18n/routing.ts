@@ -1,5 +1,5 @@
-import { base } from "$app/paths";
-import type { Language } from "$lib/i18n/LanguageState.svelte";
+import { resolve } from '$app/paths';
+import type { Language } from '#lib/i18n/LanguageState.svelte.ts';
 
 /**
  * Ukrainian is this site's default and lives at the bare path — it sells web
@@ -7,13 +7,13 @@ import type { Language } from "$lib/i18n/LanguageState.svelte";
  * an explicit address, but it points its canonical at the bare path so the two
  * are treated as one page rather than duplicates.
  */
-export const DEFAULT_LANGUAGE: Language = "uk";
+export const DEFAULT_LANGUAGE: Language = 'uk';
 
 /**
  * Єдиний маршрут, що несе мову в адресі. Архів /2026-04/ її не несе, тож там не
  * можна переписувати адресу під мову — інакше відвідувача викидає з архіву.
  */
-export const LANGUAGE_ROUTE_ID = "/[[lang=lang]]";
+export const LANGUAGE_ROUTE_ID = '/[[lang=lang]]';
 
 /**
  * Only these get hreflang and are allowed into the index. The rest are machine
@@ -24,7 +24,7 @@ export const LANGUAGE_ROUTE_ID = "/[[lang=lang]]";
  *
  * Promoting a language is a one-line change here once someone has read it over.
  */
-export const INDEXED_LANGUAGES: readonly Language[] = ["uk", "en", "en-us"];
+export const INDEXED_LANGUAGES: readonly Language[] = ['uk', 'en', 'en-us'];
 
 /**
  * Маршрути, які існують і працюють, але яких немає для пошуковика
@@ -45,7 +45,7 @@ export const INDEXED_LANGUAGES: readonly Language[] = ["uk", "en", "en-us"];
  * б адресу, яка виглядає правильною й не працює: у шляху вона percent-кодується,
  * посилання й `robots.txt` розходяться, а в diff різниці не видно.
  */
-export const HIDDEN_ROUTES: readonly string[] = ["beta-test-checklists"];
+export const HIDDEN_ROUTES: readonly string[] = ['beta-test-checklists'];
 
 /**
  * Чи веде шлях на приховану сторінку.
@@ -85,7 +85,7 @@ export function bcp47(lang: Language): string {
 
 /** Path for a language, with the trailing slash this site serves. */
 export function langPath(lang: Language): string {
-	return lang === DEFAULT_LANGUAGE ? `${base}/` : `${base}/${lang}/`;
+	return lang === DEFAULT_LANGUAGE ? resolve(`/`.slice(1)) : resolve(`/${lang}/`.slice(1));
 }
 
 /** Absolute form, for canonical and hreflang tags. */

@@ -41,7 +41,7 @@ export default defineConfig({
 		 * `@media (prefers-reduced-motion: reduce)`, тобто перевіряється реальний
 		 * шлях реального відвідувача.
 		 */
-		reducedMotion: 'reduce'
+		contextOptions: { reducedMotion: 'reduce' }
 	},
 	/*
 	 * Перевірка ідентичності — окремий проєкт-залежність, а не `globalSetup`.

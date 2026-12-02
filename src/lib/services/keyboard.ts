@@ -57,9 +57,8 @@ export function isTypingTarget(target: EventTarget | null | undefined): boolean 
 	const element = target as HTMLElement | null | undefined;
 	if (!element || typeof element.closest !== 'function') return false;
 	return (
-		element.closest(
-			'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
-		) !== null
+		element.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') !==
+		null
 	);
 }
 

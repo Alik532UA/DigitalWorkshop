@@ -80,14 +80,17 @@ describe('маршрути заявлені вкладками (§ 5.1)', () => 
 
 	it('виняток не переживає свого маршруту', () => {
 		const stale = BETA_UNCOVERED_ROUTES.filter((route) => !routeDirs.includes(route));
-		expect(stale, `у переліку «не потребує вкладки» маршрут, якого немає: ${stale.join(', ')}`).toEqual(
-			[]
-		);
+		expect(
+			stale,
+			`у переліку «не потребує вкладки» маршрут, якого немає: ${stale.join(', ')}`
+		).toEqual([]);
 	});
 
 	it('вкладка не заявляє маршруту, якого немає', () => {
 		const ghosts = BETA_TABS.flatMap((tab) =>
-			tab.routes.filter((route) => !routeDirs.includes(route)).map((route) => `${tab.id} → ${route}`)
+			tab.routes
+				.filter((route) => !routeDirs.includes(route))
+				.map((route) => `${tab.id} → ${route}`)
 		);
 		expect(ghosts, `вкладка перевіряє неіснуючий маршрут: ${ghosts.join(', ')}`).toEqual([]);
 	});
@@ -192,9 +195,10 @@ describe('«натисніть» вимагає локатора (§ 5.3)', () =
 
 	it('локатори з джерел зібрано', () => {
 		expect(literals.size, 'жодного літерального локатора — збирання зламане').toBeGreaterThan(10);
-		expect(patterns.length, 'жодного шаблонного локатора — розкриття не перевіряється').toBeGreaterThan(
-			0
-		);
+		expect(
+			patterns.length,
+			'жодного шаблонного локатора — розкриття не перевіряється'
+		).toBeGreaterThan(0);
 	});
 
 	it('розкриття шаблону працює', () => {
@@ -227,14 +231,18 @@ describe('форма пункта (§ 5.4)', () => {
 	it('id унікальні', () => {
 		const seen = new Set<string>();
 		const dupes = ids.filter((id) => (seen.has(id) ? true : (seen.add(id), false)));
-		expect(dupes, `у цьому id лежить прогрес людини, і він мусить бути один: ${dupes.join(', ')}`).toEqual(
-			[]
-		);
+		expect(
+			dupes,
+			`у цьому id лежить прогрес людини, і він мусить бути один: ${dupes.join(', ')}`
+		).toEqual([]);
 	});
 
 	it('id має форму {вкладка}_{номер}, і вкладка існує', () => {
 		const bad = BETA_CHECKS.filter((c) => !/^[a-z]+_\d+$/.test(c.id) || !tabIds.includes(tabOf(c)));
-		expect(bad.map((c) => c.id), 'id не розбирається на вкладку й номер').toEqual([]);
+		expect(
+			bad.map((c) => c.id),
+			'id не розбирається на вкладку й номер'
+		).toEqual([]);
 	});
 
 	it('тексти й категорії непорожні двома мовами', () => {
@@ -267,7 +275,9 @@ describe('форма пункта (§ 5.4)', () => {
 	it('у кожної вкладки є пункт-межа (§ 2.3)', () => {
 		// Найдорожчі дефекти тихі: ліміт, який перестав діяти, виглядає точно так
 		// само, як ліміт, що діє, — тому «не мусить» треба питати окремо.
-		const without = tabIds.filter((tab) => !BETA_CHECKS.some((c) => tabOf(c) === tab && c.negative));
+		const without = tabIds.filter(
+			(tab) => !BETA_CHECKS.some((c) => tabOf(c) === tab && c.negative)
+		);
 		expect(without, `вкладка без жодного «не мусить»: ${without.join(', ')}`).toEqual([]);
 	});
 
@@ -293,7 +303,9 @@ describe('форма пункта (§ 5.4)', () => {
 	});
 
 	it('текст не починається з номера — номер малює сторінка з позиції (§ 2.2)', () => {
-		const numbered = BETA_CHECKS.filter((c) => /^\s*\d/.test(c.text.uk) || /^\s*\d/.test(c.text.en));
+		const numbered = BETA_CHECKS.filter(
+			(c) => /^\s*\d/.test(c.text.uk) || /^\s*\d/.test(c.text.en)
+		);
 		expect(numbered.map((c) => c.id)).toEqual([]);
 	});
 
@@ -303,7 +315,10 @@ describe('форма пункта (§ 5.4)', () => {
 		const vague = BETA_CHECKS.filter((c) =>
 			/адекватн|коректн|нормальн|правильно працює|як слід/i.test(c.text.uk)
 		);
-		expect(vague.map((c) => c.id), 'замініть на видимий чи чутний вияв').toEqual([]);
+		expect(
+			vague.map((c) => c.id),
+			'замініть на видимий чи чутний вияв'
+		).toEqual([]);
 	});
 
 	it('у тексті немає внутрішніх назв (§ 2.1, LOW)', () => {
@@ -314,16 +329,20 @@ describe('форма пункта (§ 5.4)', () => {
 				`${c.text.uk} ${c.text.en}`
 			)
 		);
-		expect(internal.map((c) => c.id), 'текст для гравця, не для розробника').toEqual([]);
+		expect(
+			internal.map((c) => c.id),
+			'текст для гравця, не для розробника'
+		).toEqual([]);
 	});
 
 	it('в українському тексті один вид апострофа', () => {
 		// Два різні апострофи ламають пошук по чеклисту — а шукати в ньому
 		// доводиться щоразу, коли зі звіту треба знайти пункт за словом.
 		const stray = BETA_CHECKS.filter((c) => /[’ʼ‘]/.test(c.text.uk + c.category.uk));
-		expect(stray.map((c) => c.id), `лишіть лише U+0027: ${stray.map((c) => c.id).join(', ')}`).toEqual(
-			[]
-		);
+		expect(
+			stray.map((c) => c.id),
+			`лишіть лише U+0027: ${stray.map((c) => c.id).join(', ')}`
+		).toEqual([]);
 	});
 });
 
@@ -365,16 +384,19 @@ describe('прихована сторінка (§ 4)', () => {
 		.filter(Boolean);
 
 	it('перелік прихованих маршрутів прочитано з routing.ts', () => {
-		expect(hidden.length, 'HIDDEN_ROUTES не знайдено — політика адрес десь інде').toBeGreaterThan(0);
+		expect(hidden.length, 'HIDDEN_ROUTES не знайдено — політика адрес десь інде').toBeGreaterThan(
+			0
+		);
 	});
 
 	it('сторінка існує під тією назвою, яку оголошує політика', () => {
 		const missing = hidden.filter(
 			(route) => !existsSync(join(ROOT, 'src/routes', route, '+page.svelte'))
 		);
-		expect(missing, `маршрут оголошений прихованим, а сторінки немає: ${missing.join(', ')}`).toEqual(
-			[]
-		);
+		expect(
+			missing,
+			`маршрут оголошений прихованим, а сторінки немає: ${missing.join(', ')}`
+		).toEqual([]);
 	});
 
 	it('слаг — лише ASCII (§ 4.2)', () => {
@@ -426,7 +448,9 @@ describe('прихована сторінка (§ 4)', () => {
 			.filter((file) => !file.endsWith('/routing.ts'))
 			.filter((file) => {
 				const text = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-				return hidden.some((route) => text.includes(`href="${route}`) || text.includes(`/${route}/"`));
+				return hidden.some(
+					(route) => text.includes(`href="${route}`) || text.includes(`/${route}/"`)
+				);
 			});
 
 		expect(linking, `на службову сторінку веде посилання: ${linking.join(', ')}`).toEqual([]);
@@ -442,7 +466,7 @@ describe('прихована сторінка (§ 4)', () => {
 	 */
 	it('мов інтерфейсу більше двох — на сторінці є власна кнопка мови (§ 8.3)', () => {
 		const langs = [
-			...(readFileSync('src/lib/i18n/LanguageState.svelte.ts', 'utf8')
+			...(readFileSync('src/lib/i18n/languages.ts', 'utf8')
 				.match(/SUPPORTED_LANGUAGES[^=]*=\s*\[([^\]]*)\]/)?.[1]
 				.matchAll(/'([^']+)'/g) ?? [])
 		];

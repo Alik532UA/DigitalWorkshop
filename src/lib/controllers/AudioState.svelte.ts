@@ -1,4 +1,4 @@
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 export class AudioState {
 	isPlaying = $state(false);
@@ -14,7 +14,10 @@ export class AudioState {
 	bindAudio(ref: HTMLAudioElement, isMobileParam: boolean) {
 		if (this.audioRef || !ref) return;
 		this.audioRef = ref;
-		const isMobile = typeof window !== 'undefined' ? window.matchMedia('(max-width: 768px)').matches : isMobileParam;
+		const isMobile =
+			typeof window !== 'undefined'
+				? window.matchMedia('(max-width: 768px)').matches
+				: isMobileParam;
 		this.initAutoplay(isMobile);
 
 		// Svelte action contract: without this the document-level gesture
@@ -132,7 +135,9 @@ export class AudioState {
 		// the element sits paused. Every click then called pause() on an already
 		// paused element, no `pause` event fired, and the button looked dead.
 		if (this.audioRef.paused) {
-			this.audioRef.play().catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
+			this.audioRef
+				.play()
+				.catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
 		} else {
 			this.audioRef.pause();
 		}
@@ -157,14 +162,18 @@ export class AudioState {
 		this.volume = Math.max(0, Math.min(1, newVol));
 
 		if (this.volume > 0 && this.audioRef?.paused) {
-			this.audioRef.play().catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
+			this.audioRef
+				.play()
+				.catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
 		}
 	}
 
 	/** Handle volume slider input */
 	onSliderInput() {
 		if (this.volume > 0 && this.audioRef?.paused) {
-			this.audioRef.play().catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
+			this.audioRef
+				.play()
+				.catch((err: unknown) => logService.error('ui', 'Audio playback failed', err));
 		}
 	}
 }

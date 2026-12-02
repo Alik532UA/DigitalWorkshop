@@ -16,17 +16,17 @@ npm run dev     # http://localhost:5173/DigitalWorkshop
 
 ## Команди
 
-| Команда | Що робить |
-|---------|-----------|
-| `npm run dev` | dev-сервер |
-| `npm run build` | статична збірка у `build/` |
-| `npm run preview` | подивитися саме зібране |
-| `npm run check` | `svelte-check` — типи й діагностика Svelte |
-| `npm run lint` | eslint |
-| `npm run format` | prettier |
-| `npm run test:unit` | юніт-тести (одноразовий прогін) |
-| `npm run test:watch` | ті самі тести у watch-режимі |
-| `npm run bump` | підняти patch-версію |
+| Команда              | Що робить                                  |
+| -------------------- | ------------------------------------------ |
+| `npm run dev`        | dev-сервер                                 |
+| `npm run build`      | статична збірка у `build/`                 |
+| `npm run preview`    | подивитися саме зібране                    |
+| `npm run check`      | `svelte-check` — типи й діагностика Svelte |
+| `npm run lint`       | eslint                                     |
+| `npm run format`     | prettier                                   |
+| `npm run test:unit`  | юніт-тести (одноразовий прогін)            |
+| `npm run test:watch` | ті самі тести у watch-режимі               |
+| `npm run bump`       | підняти patch-версію                       |
 
 Ті самі кроки, що й у CI: `check` -> `lint` -> `test:unit` -> `build`
 (`.github/workflows/deploy.yml`). Локальний прогін цих чотирьох команд означає,
@@ -54,7 +54,7 @@ src/
 пропси. Застарілі стори (`writable`, `readable`) не використовуються.
 
 **До `localStorage` не звертаються напряму.** Тільки через
-`$lib/services/storage` — фасад додає префікс `digitalworkshop_`. Це не
+`#lib/services/storage` — фасад додає префікс `digitalworkshop_`. Це не
 косметика: сайт живе на `github.io` разом із рештою проєктів, і ключ без
 префікса означає колізію з чужими даними.
 

@@ -1,6 +1,6 @@
-import { browser } from '$app/environment';
-import { storage } from '$lib/services/storage';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 import {
 	BETA_CHECKS,
 	BETA_TABS,
@@ -8,7 +8,7 @@ import {
 	type Coverage,
 	type Mark,
 	type Vote
-} from '$lib/data/betaChecklist';
+} from '#lib/data/betaChecklist.ts';
 
 /**
  * Стан чеклиста бета-тестування (BETA-CHECKLIST-v8 § 3, § 6).
@@ -302,7 +302,7 @@ export class BetaChecklistState {
 	 * БРАУЗЕРА, і на сайті з 42 мовами 03.08 чи 08.03 нічим не розрізнити.
 	 */
 	buildReport(language: string): string {
-		const theme = browser ? document.documentElement.dataset.theme ?? 'unknown' : 'unknown';
+		const theme = browser ? (document.documentElement.dataset.theme ?? 'unknown') : 'unknown';
 
 		const header = [
 			'--- BETA CHECKLIST REPORT ---',
@@ -331,7 +331,8 @@ export class BetaChecklistState {
 		const lines = marked.map((check) => {
 			const mark = this.marks[check.id];
 			const tab = BETA_TABS.find((t) => t.id === tabOf(check));
-			const stale = mark.version === CURRENT_VERSION ? '' : ` [позначено на версії ${mark.version}]`;
+			const stale =
+				mark.version === CURRENT_VERSION ? '' : ` [позначено на версії ${mark.version}]`;
 
 			const block = [
 				`[${VOTE_LABEL[mark.vote]}] ${check.id} (${tab?.title.uk ?? tabOf(check)})${stale}`,
@@ -381,7 +382,11 @@ export class BetaChecklistState {
 		} catch (error) {
 			// `warn`, не `error`: відсутній буфер обміну — стан середовища, а не збій
 			// застосунку (DEBUGGING-v8 § 1.3).
-			logService.warn('ui', 'Clipboard write for the beta report failed; showing text instead', error);
+			logService.warn(
+				'ui',
+				'Clipboard write for the beta report failed; showing text instead',
+				error
+			);
 			this.fallbackReport = report;
 		}
 	}

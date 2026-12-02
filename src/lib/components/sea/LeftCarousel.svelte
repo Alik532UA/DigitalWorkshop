@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { fade } from 'svelte/transition';
 	import { ExternalLink } from 'lucide-svelte';
-	import { t } from '$lib/i18n/LanguageState.svelte';
-	import { track } from '$lib/services/analytics';
+	import { t } from '#lib/i18n/LanguageState.svelte.ts';
+	import { track } from '#lib/services/analytics.ts';
 
 	interface Project {
 		id: string;
@@ -80,7 +80,7 @@
 				     анти-патерни). `.off-tab` лишає їх видимими — приховує лише
 				     прокрутка, і саме її `lazy` і враховує. -->
 				<img
-					src="{base}/images/{p.img}"
+					src="{resolve('/[[lang=lang]]', {})}images/{p.img}"
 					alt={p.id}
 					class="carousel-img"
 					loading="lazy"
@@ -123,8 +123,7 @@
 <!-- Hover Tooltip -->
 {#if hoveredCarouselProject}
 	{@const p = projects.find((proj) => proj.id === hoveredCarouselProject)!}
-	{@const data =
-		t.portfolio.projects[hoveredCarouselProject as keyof typeof t.portfolio.projects]}
+	{@const data = t.portfolio.projects[hoveredCarouselProject as keyof typeof t.portfolio.projects]}
 	{@const Icon = p.icon}
 	<div
 		class="carousel-tooltip slide-project"
@@ -139,7 +138,10 @@
 			<div class="title-row">
 				<Icon size={32} class="accent-icon" />
 				<h3>{data.title}</h3>
-				<span class="tech-badge" style="position: relative; top: auto; right: auto; margin-left: auto;">
+				<span
+					class="tech-badge"
+					style="position: relative; top: auto; right: auto; margin-left: auto;"
+				>
 					{data.tech}
 				</span>
 			</div>

@@ -28,11 +28,11 @@ describe('тексти сторінки помилки', () => {
 		// 'yap' навмисно не має власного запису: перевіряємо саме запасний шлях.
 		// Якщо колись з'явиться — тест поламається, і це правильно: тоді треба
 		// взяти для перевірки іншу невичитану мову.
-		const untranslated = SUPPORTED_LANGUAGES.filter(
-			(l) => !translatedErrorLanguages().includes(l)
-		);
-		expect(untranslated.length, 'вичитано вже всі мови — перевірка запасного шляху мертва').
-			toBeGreaterThan(0);
+		const untranslated = SUPPORTED_LANGUAGES.filter((l) => !translatedErrorLanguages().includes(l));
+		expect(
+			untranslated.length,
+			'вичитано вже всі мови — перевірка запасного шляху мертва'
+		).toBeGreaterThan(0);
 
 		const fallback = errorMessages('en');
 		for (const language of untranslated) {

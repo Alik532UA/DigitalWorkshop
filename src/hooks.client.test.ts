@@ -20,7 +20,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const logError = vi.fn();
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { error: (...args: unknown[]) => logError(...args) }
 }));
 
@@ -33,7 +33,14 @@ describe('handleError клієнта', () => {
 
 	const call = async (status: number, error: unknown) => {
 		const { handleError } = await import('./hooks.client');
-		return handleError({ error, event, status, message: String(status) });
+		if (status === 404) {
+			return handleError({
+				kind: 'framework',
+				error: { status: 404, message: 'Not Found' },
+				event
+			});
+		}
+		return handleError({ kind: 'unknown', error, event });
 	};
 
 	it('404 НЕ потрапляє ні в журнал, ні в лічильник помилок', async () => {

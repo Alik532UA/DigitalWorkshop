@@ -22,7 +22,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { asBrowserSees } from '../svelte.config.js';
+const asBrowserSees = (text) => text.replace(/\r\n?/g, '\n');
 import { findLightDarkCalls, nonColorLightDark } from './light-dark.mjs';
 import { checkGeo } from './check-geo.mjs';
 
@@ -66,13 +66,13 @@ function readSource(file, re, what) {
 const ROUTING = 'src/lib/i18n/routing.ts';
 const SEO_COMPONENT = 'src/lib/components/layout/SEO.svelte';
 
-const SITE_ORIGIN = readSource(SEO_COMPONENT, /const SITE_ORIGIN = "([^"]+)"/, 'SITE_ORIGIN');
-const BASE = readSource('svelte.config.js', /base:\s*['"]([^'"]*)['"]/, 'paths.base');
+const SITE_ORIGIN = readSource(SEO_COMPONENT, /const SITE_ORIGIN = ['"]([^'"]+)['"]/, 'SITE_ORIGIN');
+const BASE = readSource('vite.config.ts', /base:\s*['"]([^'"]*)['"]/, 'paths.base');
 const SITE_ROOT = `${SITE_ORIGIN}${BASE}`;
 
 const DEFAULT_LANGUAGE = readSource(
 	ROUTING,
-	/DEFAULT_LANGUAGE: Language = "([^"]+)"/,
+	/DEFAULT_LANGUAGE: Language = ['"]([^'"]+)['"]/,
 	'DEFAULT_LANGUAGE'
 );
 const INDEXED_LANGUAGES = readSource(
@@ -81,7 +81,7 @@ const INDEXED_LANGUAGES = readSource(
 	'INDEXED_LANGUAGES'
 )
 	.split(',')
-	.map((s) => s.trim().replace(/^"|"$/g, ''))
+	.map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
 	.filter(Boolean);
 
 /** Мови беруться зі словників на диску — той самий список, що збирає застосунок. */

@@ -1,5 +1,5 @@
-import type { Language } from '$lib/i18n/LanguageState.svelte';
-import type { ContactMode } from '$lib/services/standMode.svelte';
+import type { Language } from '#lib/i18n/LanguageState.svelte.ts';
+import type { ContactMode } from '#lib/services/standMode.svelte.ts';
 
 export interface QrStrings {
 	title: string;
@@ -14,7 +14,8 @@ export interface QrStrings {
 
 const uk: QrStrings = {
 	title: 'Відкрити на іншому пристрої',
-	subtitle: 'Відскануйте QR-код камерою іншого пристрою, щоб відкрити сайт і написати нам у зручному месенджері',
+	subtitle:
+		'Відскануйте QR-код камерою іншого пристрою, щоб відкрити сайт і написати нам у зручному месенджері',
 	messengersLabel: 'Або напишіть із цього пристрою',
 	close: 'Закрити',
 	modeLabel: 'Режим кнопки «Написати»',
@@ -33,7 +34,8 @@ const uk: QrStrings = {
 
 const en: QrStrings = {
 	title: 'Open on another device',
-	subtitle: 'Scan the QR code with another device’s camera to open the site and message us in your preferred app',
+	subtitle:
+		'Scan the QR code with another device’s camera to open the site and message us in your preferred app',
 	messengersLabel: 'Or message from this device',
 	close: 'Close',
 	modeLabel: '«Contact» button mode',

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
-	import squircleUrl from '$lib/assets/squircle.svg';
+	import squircleUrl from '#lib/assets/squircle.svg';
 	import { onMount } from 'svelte';
 
-	import type { ClockState } from '$lib/controllers/ClockState.svelte';
+	import type { ClockState } from '#lib/controllers/ClockState.svelte.ts';
 
 	interface Props {
 		clockState: ClockState;

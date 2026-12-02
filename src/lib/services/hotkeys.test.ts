@@ -105,9 +105,7 @@ describe('вимикач скорочень (HOTKEYS-v8 § 3, WCAG SC 2.1.4)', (
 	it('перевірка жива: типово скорочення увімкнені й проходять', () => {
 		expect(mod.hotkeys.enabled, 'без збереженого вибору скорочення мають працювати').toBe(true);
 		for (const code of CHARACTER_KEYS) {
-			expect(mod.acceptsPageShortcut(press(code)), `${code} не пройшов при увімкнених`).toBe(
-				true
-			);
+			expect(mod.acceptsPageShortcut(press(code)), `${code} не пройшов при увімкнених`).toBe(true);
 		}
 	});
 
@@ -134,10 +132,9 @@ describe('вимикач скорочень (HOTKEYS-v8 § 3, WCAG SC 2.1.4)', (
 
 	it('вибір переживає перезавантаження', async () => {
 		const { mod: restarted } = await load({ [PREFIXED_KEY]: '0' });
-		expect(
-			restarted.hotkeys.enabled,
-			'вимикач, який доводиться ставити щоразу, — не вимикач'
-		).toBe(false);
+		expect(restarted.hotkeys.enabled, 'вимикач, який доводиться ставити щоразу, — не вимикач').toBe(
+			false
+		);
 		expect(restarted.acceptsPageShortcut(press('KeyT'))).toBe(false);
 	});
 

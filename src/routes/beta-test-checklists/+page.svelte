@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { resolve } from '$app/paths';
-	import type { Pathname } from '$app/types';
-	import { getLanguage } from '$lib/i18n/LanguageState.svelte';
-	import { BETA_TABS, BETA_UI, type BetaCheck, type Localized } from '$lib/data/betaChecklist';
-	import { BetaChecklistState, COVERAGE_ORDER } from '$lib/controllers/BetaChecklistState.svelte';
-	import BetaCheckItem from '$lib/components/beta/BetaCheckItem.svelte';
-	import BetaReport from '$lib/components/beta/BetaReport.svelte';
+	import type { Path } from '$app/types';
+	import { getLanguage } from '#lib/i18n/LanguageState.svelte.ts';
+	import { BETA_TABS, BETA_UI, type BetaCheck, type Localized } from '#lib/data/betaChecklist.ts';
+	import {
+		BetaChecklistState,
+		COVERAGE_ORDER
+	} from '#lib/controllers/BetaChecklistState.svelte.ts';
+	import BetaCheckItem from '#lib/components/beta/BetaCheckItem.svelte';
+	import BetaReport from '#lib/components/beta/BetaReport.svelte';
 
 	/**
 	 * Сторінка чеклиста бета-тестування (BETA-CHECKLIST-v8).
@@ -23,7 +26,7 @@
 	 * згодився допомогти.
 	 *
 	 * У розмітці немає жодного українського рядка, і це не випадково: увесь текст
-	 * приходить із `$lib/data/betaChecklist`. Так вимагає `src/i18n-canon.test.ts`
+	 * приходить із `#lib/data/betaChecklist`. Так вимагає `src/i18n-canon.test.ts`
 	 * — у маршруті зашитий рядок означав би 41 мову без перекладу.
 	 */
 	const state = new BetaChecklistState();
@@ -67,8 +70,8 @@
 	const isUk = $derived(
 		state.checklistLanguage ? state.checklistLanguage === 'uk' : language.current === 'uk'
 	);
-	const pick = (text: Localized) => (isUk ? text.uk : text.en);
 
+	const pick = (text: Localized) => (isUk ? text.uk : text.en);
 	const activeChecks = $derived(state.checksOf(state.activeTab));
 	const activeTabTitle = $derived(
 		BETA_TABS.find((tab) => tab.id === state.activeTab)?.title ?? { uk: '', en: '' }
@@ -155,7 +158,8 @@
 			</button>
 
 			<span class="beta-progress" data-testid="beta-progress-value">
-				{pick(BETA_UI.marked)} {state.progress.done} / {state.progress.total}
+				{pick(BETA_UI.marked)}
+				{state.progress.done} / {state.progress.total}
 			</span>
 		</div>
 	</header>
@@ -212,7 +216,7 @@
 				-->
 				<a
 					class="beta-screen"
-					href={screen.isRoot ? HOME : resolve(`/${screen.route}` as Pathname)}
+					href={screen.isRoot ? HOME : resolve(`/${screen.route}` as Path)}
 					data-testid="beta-screen-{screen.slug}-link"
 				>
 					{screen.label}
@@ -453,7 +457,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-
 	.beta-level-note {
 		margin: 0.35rem 0 0;
 		font-size: 0.9rem;
@@ -468,29 +471,6 @@
 		flex-direction: column;
 		gap: 1rem;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	/*
 	 * Кільце фокуса — `--focus-ring`, а не `--accent-primary`: акцент ставить

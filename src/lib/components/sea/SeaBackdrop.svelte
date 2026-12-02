@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { asset } from '$app/paths';
 </script>
 
 <!--
@@ -23,9 +23,18 @@
 	навіть для muted-відео, тож без нього замість моря лишається заливка
 	`background-color` — рівний сірий на весь екран.
 -->
-<video autoplay loop muted playsinline poster="{base}/images/sea-poster.jpg" class="background-video">
-	<source src="{base}/video/sea_4_av1.webm" type="video/webm; codecs=av01.0.08M.08" />
-	<source src="{base}/video/sea_4_h264.mp4" type="video/mp4; codecs=avc1.640028" />
+
+<video
+	autoplay
+	loop
+	muted
+	playsinline
+	poster={asset('images/sea-poster.jpg')}
+	class="background-video"
+>
+	<source src={asset('video/sea_4_av1.webm')} type="video/webm; codecs=av01.0.08M.08" />
+
+	<source src={asset('video/sea_4_h264.mp4')} type="video/mp4; codecs=avc1.640028" />
 </video>
 
 <style>

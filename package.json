@@ -1,7 +1,7 @@
 {
 	"name": "digital-workshop-svelte",
 	"private": true,
-	"version": "0.0.343",
+	"version": "0.0.344",
 	"type": "module",
 	"engines": {
 		"node": ">=24"
@@ -28,9 +28,9 @@
 		"@axe-core/playwright": "^4.13.0",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.62.1",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.49.1",
-		"@sveltejs/vite-plugin-svelte": "^6.2.1",
+		"@sveltejs/adapter-static": "^4.0.0",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@types/node": "^25.6.0",
 		"@types/qrcode": "^1.5.6",
 		"eslint": "^10.2.1",
@@ -40,18 +40,19 @@
 		"jsdom": "^29.1.0",
 		"prettier": "^3.8.3",
 		"prettier-plugin-svelte": "^3.5.1",
-		"svelte": "^5.45.6",
-		"svelte-check": "^4.3.4",
-		"typescript": "^5.9.3",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.5",
+		"typescript": "^6.0.0",
 		"typescript-eslint": "^8.59.1",
-		"vite": "^7.2.6",
+		"vite": "^8.0.12",
 		"vitest": "^4.1.11"
 	},
 	"dependencies": {
 		"lucide-svelte": "^0.562.0",
 		"qrcode": "^1.5.4"
 	},
-	"overrides": {
-		"cookie": "^0.7.2"
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

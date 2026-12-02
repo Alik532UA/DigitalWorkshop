@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { acceptsShortcut } from './keyboard';
 import { storage } from './storage';
 

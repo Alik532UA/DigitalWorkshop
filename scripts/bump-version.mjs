@@ -28,5 +28,8 @@ pkg.version = versionParts.join('.');
 
 writeFileSync(pkgPath, JSON.stringify(pkg, null, '\t') + '\n');
 
-writeFileSync(resolve('static/app-version.json'), JSON.stringify({ version: pkg.version }, null, 2) + '\n');
+writeFileSync(
+	resolve('static/app-version.json'),
+	JSON.stringify({ version: pkg.version }, null, 2) + '\n'
+);
 console.log(`Version bumped to ${pkg.version}`);

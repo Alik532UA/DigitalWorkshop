@@ -1,5 +1,5 @@
 import { goto } from '$app/navigation';
-import { bcp47, DEFAULT_LANGUAGE, langPath } from '$lib/i18n/routing';
+import { bcp47, DEFAULT_LANGUAGE, langPath } from '#lib/i18n/routing.ts';
 import { en } from './locales/en';
 import { enUS } from './locales/en-us';
 import { uk } from './locales/uk';
@@ -42,34 +42,14 @@ import { chk } from './locales/chk';
 import { pon } from './locales/pon';
 import { kos } from './locales/kos';
 import { yap } from './locales/yap';
-import { browser } from '$app/environment';
-import { storage } from '$lib/services/storage';
-import { track } from '$lib/services/analytics';
+import { browser } from '$app/env';
+import { storage } from '#lib/services/storage.ts';
+import { track } from '#lib/services/analytics.ts';
 import { getContext, setContext } from 'svelte';
 import type { MenuState } from '../controllers/UiState.svelte';
+import { isLanguage, SUPPORTED_LANGUAGES, type Language } from './languages.ts';
 
-/**
- * 'en' is British English and 'en-us' American. The region subtag is lowercase
- * because this doubles as the URL segment, and /DigitalWorkshop/en-us/ has to
- * resolve on case-sensitive static hosting — `bcp47()` in i18n/routing spells it
- * back the canonical way for `lang` and `hreflang` attributes.
- */
-export type Language =
-	| 'en' | 'en-us' | 'uk' | 'ja' | 'es' | 'fr' | 'pt' | 'it' | 'de' | 'nl' | 'be'
-	| 'pl' | 'cs' | 'sk' | 'bg' | 'hr' | 'sl' | 'mk' | 'ro' | 'sv' | 'no' | 'da' | 'is'
-	| 'ca' | 'fi' | 'el' | 'ga' | 'cy' | 'et' | 'lv' | 'lt' | 'crh' | 'ka' | 'sq' | 'ko' | 'tr' | 'he' | 'mt'
-	| 'chk' | 'pon' | 'kos' | 'yap';
-
-export const SUPPORTED_LANGUAGES: readonly Language[] = [
-	'en', 'en-us', 'uk', 'ja', 'es', 'fr', 'pt', 'it', 'de', 'nl', 'be',
-	'pl', 'cs', 'sk', 'bg', 'hr', 'sl', 'mk', 'ro', 'sv', 'no', 'da', 'is',
-	'ca', 'fi', 'el', 'ga', 'cy', 'et', 'lv', 'lt', 'crh', 'ka', 'sq', 'ko', 'tr', 'he', 'mt',
-	'chk', 'pon', 'kos', 'yap'
-];
-
-export function isLanguage(value: string | null | undefined): value is Language {
-	return !!value && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
-}
+export { isLanguage, SUPPORTED_LANGUAGES, type Language };
 
 export class LanguageState {
 	current = $state<Language>('uk');
@@ -85,7 +65,7 @@ export class LanguageState {
 	 */
 	onLanguageRoute = true;
 
-	constructor() { }
+	constructor() {}
 
 	/**
 	 * @param routeLanguage the /[[lang]]/ segment, or undefined at the bare path.
@@ -143,13 +123,16 @@ export class LanguageState {
 				if (this.onLanguageRoute && asked !== DEFAULT_LANGUAGE) {
 					params.delete('lang');
 					const rest = params.toString();
-					goto(`${langPath(asked)}${rest ? `?${rest}` : ''}`, { replaceState: true, noScroll: true, keepFocus: true });
+					goto(`${langPath(asked)}${rest ? `?${rest}` : ''}`, {
+						replace: true,
+						reset: false
+					});
 				}
 			} else {
 				const saved = storage.get('lang');
 				if (isLanguage(saved)) {
 					this.current = saved;
-					if (this.onLanguageRoute) goto(langPath(saved), { replaceState: true, noScroll: true, keepFocus: true });
+					if (this.onLanguageRoute) goto(langPath(saved), { replace: true, reset: false });
 				}
 			}
 		}
@@ -173,7 +156,7 @@ export class LanguageState {
 				// Same route id with only the parameter changing, so
 				// SvelteKit updates in place instead of remounting — the
 				// switch stays as seamless as it was with ?lang=.
-				if (this.onLanguageRoute) goto(langPath(lang), { noScroll: true, keepFocus: true });
+				if (this.onLanguageRoute) goto(langPath(lang), { reset: false });
 			}
 			return;
 		}
@@ -188,7 +171,7 @@ export class LanguageState {
 				// Same route id with only the parameter changing, so
 				// SvelteKit updates in place instead of remounting — the
 				// switch stays as seamless as it was with ?lang=.
-				if (this.onLanguageRoute) goto(langPath(lang), { noScroll: true, keepFocus: true });
+				if (this.onLanguageRoute) goto(langPath(lang), { reset: false });
 			}
 			setTimeout(() => {
 				this.isChanging = false;
@@ -224,8 +207,8 @@ export function getLanguage(): LanguageState {
 	if (state === undefined) {
 		throw new Error(
 			'getLanguage(): language context is missing. setLanguageState() runs in ' +
-			'+layout.svelte — this component is rendered outside it. Screens shown after a ' +
-			'failure must use languageFromDocument() instead.'
+				'+layout.svelte — this component is rendered outside it. Screens shown after a ' +
+				'failure must use languageFromDocument() instead.'
 		);
 	}
 	return state;
@@ -343,12 +326,7 @@ export type Translations = {
 			cta: string;
 		};
 	};
-	pdf_modal: {
-		title: string;
-		ats: string;
-		dark: string;
-		light: string;
-	};
+	pdf_modal: { title: string; ats: string; dark: string; light: string };
 	education: {
 		title: string;
 		institutions: Record<string, string>;
@@ -401,26 +379,94 @@ export type Translations = {
 };
 
 export const translations: Record<Language, Translations> = {
-	en, 'en-us': enUS, uk, ja, es, fr, pt, it, de, nl, be,
-	pl, cs, sk, bg, hr, sl, mk, ro, sv, no, da, is,
-	ca, fi, el, ga, cy, et, lv, lt, crh, ka, sq, ko, tr, he, mt,
-	chk, pon, kos, yap
+	en,
+	'en-us': enUS,
+	uk,
+	ja,
+	es,
+	fr,
+	pt,
+	it,
+	de,
+	nl,
+	be,
+	pl,
+	cs,
+	sk,
+	bg,
+	hr,
+	sl,
+	mk,
+	ro,
+	sv,
+	no,
+	da,
+	is,
+	ca,
+	fi,
+	el,
+	ga,
+	cy,
+	et,
+	lv,
+	lt,
+	crh,
+	ka,
+	sq,
+	ko,
+	tr,
+	he,
+	mt,
+	chk,
+	pon,
+	kos,
+	yap
 };
 
 export const t = {
-	get current() { return getLanguage(); },
-	get lastUpdate() { return translations[this.current.current].lastUpdate; },
-	get title() { return translations[this.current.current].title; },
-	get title_mobile() { return translations[this.current.current].title_mobile; },
-	get nav() { return translations[this.current.current].nav; },
-	get hero() { return translations[this.current.current].hero; },
-	get portfolio() { return translations[this.current.current].portfolio; },
-	get tabs() { return translations[this.current.current].tabs; },
-	get pdf_modal() { return translations[this.current.current].pdf_modal; },
-	get education() { return translations[this.current.current].education; },
-	get experience() { return translations[this.current.current].experience; },
-	get skills() { return translations[this.current.current].skills; },
-	get other() { return translations[this.current.current].other; },
-	get about() { return translations[this.current.current].about; },
-	get footer() { return translations[this.current.current].footer; }
+	get current() {
+		return getLanguage();
+	},
+	get lastUpdate() {
+		return translations[this.current.current].lastUpdate;
+	},
+	get title() {
+		return translations[this.current.current].title;
+	},
+	get title_mobile() {
+		return translations[this.current.current].title_mobile;
+	},
+	get nav() {
+		return translations[this.current.current].nav;
+	},
+	get hero() {
+		return translations[this.current.current].hero;
+	},
+	get portfolio() {
+		return translations[this.current.current].portfolio;
+	},
+	get tabs() {
+		return translations[this.current.current].tabs;
+	},
+	get pdf_modal() {
+		return translations[this.current.current].pdf_modal;
+	},
+	get education() {
+		return translations[this.current.current].education;
+	},
+	get experience() {
+		return translations[this.current.current].experience;
+	},
+	get skills() {
+		return translations[this.current.current].skills;
+	},
+	get other() {
+		return translations[this.current.current].other;
+	},
+	get about() {
+		return translations[this.current.current].about;
+	},
+	get footer() {
+		return translations[this.current.current].footer;
+	}
 };

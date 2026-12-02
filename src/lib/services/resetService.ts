@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 import { PREFIX, sessionStorage as sessionStore, storage } from './storage';
 
 /**
@@ -119,7 +119,8 @@ async function unregisterOwnWorkers(): Promise<void> {
 	if (!('serviceWorker' in navigator)) return;
 	try {
 		const registrations = await navigator.serviceWorker.getRegistrations();
-		const scopePrefix = new URL(`${base || ''}/`, window.location.origin).href;
+		const scopePrefix = new URL(resolve('/[[lang=lang]]', {}), window.location.origin).href;
+
 		await Promise.all(
 			registrations
 				.filter((registration) => registration.scope.startsWith(scopePrefix))
@@ -138,7 +139,7 @@ async function unregisterOwnWorkers(): Promise<void> {
  * `/DigitalWorkshop`, у dev — порожньо.
  */
 function clearOwnCookies(): void {
-	const path = base || '/';
+	const path = resolve('/[[lang=lang]]', {});
 	for (const raw of document.cookie.split(';')) {
 		const name = raw.split('=')[0]?.trim();
 		if (!name) continue;

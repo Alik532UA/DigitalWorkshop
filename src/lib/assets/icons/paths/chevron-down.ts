@@ -1,1 +1,1 @@
-export const chevronDownPath = "m6 9 6 6 6-6";
+export const chevronDownPath = 'm6 9 6 6 6-6';

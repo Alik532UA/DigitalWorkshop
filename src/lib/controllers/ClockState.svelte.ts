@@ -1,4 +1,4 @@
-import { storage } from '$lib/services/storage';
+import { storage } from '#lib/services/storage.ts';
 
 export class ClockState {
 	isActive = $state(false);
@@ -20,7 +20,7 @@ export class ClockState {
 					h: String(this.is24h ? hours : hours % 12 || 12).padStart(this.is24h ? 2 : 1, '0'),
 					m: String(now.getMinutes()).padStart(2, '0'),
 					s: String(now.getSeconds()).padStart(2, '0'),
-					ampm: this.is24h ? '' : (hours >= 12 ? ' PM' : ' AM')
+					ampm: this.is24h ? '' : hours >= 12 ? ' PM' : ' AM'
 				};
 			};
 
@@ -47,7 +47,7 @@ export class ClockState {
 			h: String(this.is24h ? hours : hours % 12 || 12).padStart(this.is24h ? 2 : 1, '0'),
 			m: String(now.getMinutes()).padStart(2, '0'),
 			s: String(now.getSeconds()).padStart(2, '0'),
-			ampm: this.is24h ? '' : (hours >= 12 ? ' PM' : ' AM')
+			ampm: this.is24h ? '' : hours >= 12 ? ' PM' : ' AM'
 		};
 	}
 }

@@ -25,11 +25,12 @@ import { DEFAULT_LANGUAGE, langUrl } from './i18n/routing';
  */
 
 const ROW = SIBLINGS.digitalworkshop;
+const LANGUAGES_SOURCE = readFileSync('src/lib/i18n/languages.ts', 'utf8');
 const STATE = readFileSync('src/lib/i18n/LanguageState.svelte.ts', 'utf8');
 
 /** Мови з оголошення `SUPPORTED_LANGUAGES`, а не переписані сюди руками. */
 function declaredLanguages(): string[] {
-	const block = /SUPPORTED_LANGUAGES: readonly Language\[\] = \[([\s\S]*?)\];/.exec(STATE);
+	const block = /SUPPORTED_LANGUAGES: readonly Language\[\] = \[([\s\S]*?)\];/.exec(LANGUAGES_SOURCE);
 	if (!block) return [];
 	return [...block[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]).sort();
 }

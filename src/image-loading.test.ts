@@ -76,12 +76,15 @@ describe('завантаження зображень', () => {
 	it('зображення з високою пріоритетністю не позначене lazy', () => {
 		const conflicts = sources.flatMap((file) =>
 			imageTags(readFileSync(file, 'utf8'))
-				.filter((tag) => /fetchpriority\s*=\s*["']high/.test(tag) && /loading\s*=\s*["']lazy/.test(tag))
+				.filter(
+					(tag) => /fetchpriority\s*=\s*["']high/.test(tag) && /loading\s*=\s*["']lazy/.test(tag)
+				)
 				.map((tag) => `${toPosix(file).replace(`${toPosix(ROOT)}/`, '')}: ${tag.slice(0, 90)}`)
 		);
 
-		expect(conflicts, `fetchpriority="high" разом із loading="lazy" — вимоги протилежні:\n${conflicts.join('\n')}`).toEqual(
-			[]
-		);
+		expect(
+			conflicts,
+			`fetchpriority="high" разом із loading="lazy" — вимоги протилежні:\n${conflicts.join('\n')}`
+		).toEqual([]);
 	});
 });

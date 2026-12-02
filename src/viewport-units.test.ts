@@ -71,10 +71,8 @@ const VH_LEDGER: Readonly<Record<string, string>> = {
 		'.app-wrapper і .main-content — те саме, плюс архівний маршрут /2026-04/',
 	'src/lib/components/sections/HeroSection.svelte':
 		'calc(100vh - 340px) — оформлення архівного маршруту, перевіряється лише очима',
-	'src/lib/components/ui/arcs/LeftSideArc.svelte':
-		'фіксована декоративна дуга архівного маршруту',
-	'src/lib/components/ui/arcs/RightSideArc.svelte':
-		'фіксована декоративна дуга архівного маршруту',
+	'src/lib/components/ui/arcs/LeftSideArc.svelte': 'фіксована декоративна дуга архівного маршруту',
+	'src/lib/components/ui/arcs/RightSideArc.svelte': 'фіксована декоративна дуга архівного маршруту',
 	'src/routes/2026-04/+page.svelte':
 		'сам архівний маршрут — файл не редагується без окремого прохання'
 };
@@ -107,7 +105,7 @@ describe('перевірка жива', () => {
 });
 
 describe('vh у вікнах і оверлеях (FLUID-SIZING-v8 § 2)', () => {
-	it('новий vh не з\'являється без запису в леджері', () => {
+	it("новий vh не з'являється без запису в леджері", () => {
 		const undocumented = withVh.filter((file) => !(file in VH_LEDGER));
 		expect(
 			undocumented,
@@ -130,9 +128,8 @@ describe('vh у вікнах і оверлеях (FLUID-SIZING-v8 § 2)', () => 
 		const empty = Object.entries(VH_LEDGER)
 			.filter(([, reason]) => reason.trim().length < 20)
 			.map(([file]) => file);
-		expect(
-			empty,
-			`запис без причини нічим не кращий за відсутній:\n${empty.join('\n')}`
-		).toEqual([]);
+		expect(empty, `запис без причини нічим не кращий за відсутній:\n${empty.join('\n')}`).toEqual(
+			[]
+		);
 	});
 });

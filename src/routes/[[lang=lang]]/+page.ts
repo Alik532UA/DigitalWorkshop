@@ -1,6 +1,6 @@
-import { SUPPORTED_LANGUAGES, isLanguage } from "$lib/i18n/LanguageState.svelte";
-import { DEFAULT_LANGUAGE } from "$lib/i18n/routing";
-import type { PageLoad } from "./$types";
+import { SUPPORTED_LANGUAGES, isLanguage } from '#lib/i18n/LanguageState.svelte.ts';
+import { DEFAULT_LANGUAGE } from '#lib/i18n/routing.ts';
+import type { PageLoad } from './$types';
 
 /**
  * One prerendered page per language, plus the bare path for the default.
@@ -13,10 +13,7 @@ import type { PageLoad } from "./$types";
  * URL.
  */
 export function entries() {
-	return [
-		{ lang: undefined as string | undefined },
-		...SUPPORTED_LANGUAGES.map((lang) => ({ lang: lang as string }))
-	];
+	return [{ lang: undefined }, ...SUPPORTED_LANGUAGES.map((lang) => ({ lang }))];
 }
 
 export const load: PageLoad = ({ params }) => {

@@ -1,86 +1,77 @@
 <script lang="ts">
-    import Particles from "../backgrounds/Particles.svelte";
-    import Waves from "../backgrounds/Waves.svelte";
-    import FloatingShapes from "../backgrounds/FloatingShapes.svelte";
-    import { fade } from "svelte/transition";
-    import { onMount } from "svelte";
-    import { getTabs } from "$lib/controllers/UiState.svelte";
+	import Particles from '../backgrounds/Particles.svelte';
+	import Waves from '../backgrounds/Waves.svelte';
+	import FloatingShapes from '../backgrounds/FloatingShapes.svelte';
+	import { fade } from 'svelte/transition';
+	import { onMount } from 'svelte';
+	import { getTabs } from '#lib/controllers/UiState.svelte.ts';
 
-    const tabs = getTabs();
+	const tabs = getTabs();
 
-    let { backgroundType = 1, theme = "dark" } = $props<{
-        backgroundType?: 0 | 1 | 2 | 3;
-        theme?: string;
-    }>();
+	let {
+		backgroundType = 1,
+		theme = 'dark'
+	}: {
+		backgroundType?: 0 | 1 | 2 | 3;
+		theme?: string;
+	} = $props();
 
-    let fixedHeight = $state("100vh");
-    let lastWidth = 0;
+	let fixedHeight = $state('100vh');
+	let lastWidth = 0;
 
-    onMount(() => {
-        // Function to calculate height with buffer for mobile
-        const updateHeight = () => {
-            const isMobile = window.innerWidth <= 1024; // Covers tablets/mobiles
-            const buffer = isMobile ? 300 : 0; // Extra space for hiding URL bars
-            fixedHeight = window.innerHeight + buffer + "px";
-            lastWidth = window.innerWidth;
-        };
+	onMount(() => {
+		// Function to calculate height with buffer for mobile
+		const updateHeight = () => {
+			const isMobile = window.innerWidth <= 1024; // Covers tablets/mobiles
+			const buffer = isMobile ? 300 : 0; // Extra space for hiding URL bars
+			fixedHeight = window.innerHeight + buffer + 'px';
+			lastWidth = window.innerWidth;
+		};
 
-        // Initial set
-        updateHeight();
+		// Initial set
+		updateHeight();
 
-        const handleResize = () => {
-            // Ignore vertical resize (mobile scroll) if width is stable
-            if (window.innerWidth === lastWidth) return;
+		const handleResize = () => {
+			// Ignore vertical resize (mobile scroll) if width is stable
+			if (window.innerWidth === lastWidth) return;
 
-            updateHeight();
-        };
+			updateHeight();
+		};
 
-        window.addEventListener("resize", handleResize);
+		window.addEventListener('resize', handleResize);
 
-        return () => {
-            if (typeof window !== "undefined") {
-                window.removeEventListener("resize", handleResize);
-            }
-        };
-    });
-    // Reactive color based on current tab
-    let currentColor = $derived(tabs.currentColor);
+		return () => {
+			if (typeof window !== 'undefined') {
+				window.removeEventListener('resize', handleResize);
+			}
+		};
+	});
+	// Reactive color based on current tab
+	let currentColor = $derived(tabs.currentColor);
 </script>
 
 {#if backgroundType === 1}
-    <div
-        class="bg-transition"
-        style="height: {fixedHeight}"
-        transition:fade={{ duration: 800 }}
-    >
-        <Particles {theme} color={currentColor} />
-    </div>
+	<div class="bg-transition" style="height: {fixedHeight}" transition:fade={{ duration: 800 }}>
+		<Particles {theme} color={currentColor} />
+	</div>
 {:else if backgroundType === 2}
-    <div
-        class="bg-transition"
-        style="height: {fixedHeight}"
-        transition:fade={{ duration: 800 }}
-    >
-        <Waves {theme} color={currentColor} />
-    </div>
+	<div class="bg-transition" style="height: {fixedHeight}" transition:fade={{ duration: 800 }}>
+		<Waves {theme} color={currentColor} />
+	</div>
 {:else if backgroundType === 3}
-    <div
-        class="bg-transition"
-        style="height: {fixedHeight}"
-        transition:fade={{ duration: 800 }}
-    >
-        <FloatingShapes {theme} color={currentColor} />
-    </div>
+	<div class="bg-transition" style="height: {fixedHeight}" transition:fade={{ duration: 800 }}>
+		<FloatingShapes {theme} color={currentColor} />
+	</div>
 {/if}
 
 <style>
-    .bg-transition {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        /* Height is set via inline style for mobile stability */
-        z-index: -1;
-        pointer-events: none;
-    }
+	.bg-transition {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		/* Height is set via inline style for mobile stability */
+		z-index: -1;
+		pointer-events: none;
+	}
 </style>

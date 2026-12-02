@@ -14,12 +14,12 @@ import { withoutComments } from './test-support/source-text';
  * поїхали в інший ресурс.
  */
 const analytics = readFileSync('src/lib/services/analytics.ts', 'utf8');
-const svelteConfig = readFileSync('svelte.config.js', 'utf8');
+const svelteConfig = readFileSync('vite.config.ts', 'utf8');
 
 const source = withoutComments(analytics);
 
-const GA_ID = source.match(/const GA_ID: string = "([^"]+)"/)?.[1];
-const PLACEHOLDER = source.match(/const PLACEHOLDER: string = "([^"]+)"/)?.[1];
+const GA_ID = source.match(/const GA_ID: string = ['"]([^'"]+)['"]/)?.[1];
+const PLACEHOLDER = source.match(/const PLACEHOLDER: string = ['"]([^'"]+)['"]/)?.[1];
 
 describe('перевірка жива', () => {
 	it('джерела прочитано і в них є що перевіряти', () => {
@@ -30,7 +30,10 @@ describe('перевірка жива', () => {
 
 describe('ідентифікатор ресурсу', () => {
 	it('плейсхолдер оголошений названою константою (§ 2.2)', () => {
-		expect(PLACEHOLDER, 'плейсхолдер ніде не названий — «замініть на плейсхолдер» нема на що').toBeTruthy();
+		expect(
+			PLACEHOLDER,
+			'плейсхолдер ніде не названий — «замініть на плейсхолдер» нема на що'
+		).toBeTruthy();
 	});
 
 	it('порівняння з плейсхолдером точне, а не по підрядку (§ 2.2)', () => {
@@ -175,8 +178,9 @@ describe('CSP покриває аналітику (§ 2.3)', () => {
 
 		expect(scriptSrc).toContain('googletagmanager.com');
 		expect(connectSrc).toContain('googletagmanager.com');
-		expect(connectSrc, 'маячки йдуть на google-analytics.com, і його теж треба дозволити').toContain(
-			'google-analytics.com'
-		);
+		expect(
+			connectSrc,
+			'маячки йдуть на google-analytics.com, і його теж треба дозволити'
+		).toContain('google-analytics.com');
 	});
 });

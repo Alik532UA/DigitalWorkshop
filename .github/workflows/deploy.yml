@@ -8,7 +8,6 @@ on:
   pull_request:
     branches: [main]
 
-
 # `cancel-in-progress: false` — і це не оптимізація, а умова того, що гейти
 # взагалі виконуються (CI-CD-AND-TOOLS-v8 § 1.3, AI-AGENT-PITFALLS-v8 § 1.4).
 # При `true` пуш пачкою комітів скасовує всі проміжні прогони й лишає останній:

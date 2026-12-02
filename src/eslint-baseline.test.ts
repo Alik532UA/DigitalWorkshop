@@ -112,7 +112,7 @@ describe('базовий набір ESLint (CODE-QUALITY-v8 § 6.4.1)', () => {
  * Повернуто 15 — зелена.
  */
 const DEBT: Readonly<Record<string, number>> = {
-	'svelte/no-navigation-without-resolve': 22,
+	'svelte/no-navigation-without-resolve': 0,
 	// 16 → 15: у `education.ts` зник невикористаний `type EducationItem` разом
 	// із рантайм-схемами реєстрів (SVELTEKIT-DATA-v9 § 7.3 `SKD-SATISFIES`).
 	// 15 → 14: `TranslationSchema` — саме той випадок, який це правило й
@@ -162,9 +162,7 @@ describe('борг ESLint — число, що лише спадає (CODE-QUALI
 		 * падає на звичайному рості й скороченні дерева, але порожнечу називає.
 		 * Взято з `adoptananimal` (`bfaa531`), де цей клас і знайшли.
 		 */
-		expect(linted, 'ESLint не взяв жодного файлу — гейт міряє порожнечу').toBeGreaterThan(
-			100
-		);
+		expect(linted, 'ESLint не взяв жодного файлу — гейт міряє порожнечу').toBeGreaterThan(100);
 	});
 
 	it('помилок немає — борг це попередження, а не поламана збірка', () => {

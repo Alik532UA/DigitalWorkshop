@@ -1,15 +1,15 @@
-import { t } from '$lib/i18n/LanguageState.svelte';
-import { acceptsPageShortcut } from '$lib/services/hotkeys.svelte';
-import { logService } from '$lib/services/logService.svelte';
+import { t } from '#lib/i18n/LanguageState.svelte.ts';
+import { acceptsPageShortcut } from '#lib/services/hotkeys.svelte.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { Spring } from 'svelte/motion';
-import { PROJECTS } from '$lib/data/projects';
-import { siblingUrl } from '$lib/siblings';
+import { PROJECTS } from '#lib/data/projects.ts';
+import { siblingUrl } from '#lib/siblings.ts';
 
-import iconAnchor from '$lib/assets/tabler/anchor.svg?raw';
-import iconWorld from '$lib/assets/tabler/world-www.svg?raw';
-import iconMobile from '$lib/assets/tabler/device-mobile.svg?raw';
-import iconGamepad from '$lib/assets/tabler/device-gamepad-2.svg?raw';
-import iconHeart from '$lib/assets/tabler/heart-handshake.svg?raw';
+import iconAnchor from '#lib/assets/tabler/anchor.svg?raw';
+import iconWorld from '#lib/assets/tabler/world-www.svg?raw';
+import iconMobile from '#lib/assets/tabler/device-mobile.svg?raw';
+import iconGamepad from '#lib/assets/tabler/device-gamepad-2.svg?raw';
+import iconHeart from '#lib/assets/tabler/heart-handshake.svg?raw';
 
 const ALL_TABS = [
 	{ id: 'anchor', icon: iconAnchor },
@@ -262,7 +262,12 @@ export class SeaPageState {
 			this.mouseX = (e as MouseEvent).clientX;
 		}
 
-		if (this.isSwiping && e && !this.isMobile && this.touchStartX <= this.windowWidth * this.LEFT_PANEL_SCROLL_RATIO) {
+		if (
+			this.isSwiping &&
+			e &&
+			!this.isMobile &&
+			this.touchStartX <= this.windowWidth * this.LEFT_PANEL_SCROLL_RATIO
+		) {
 			let currentY = 0;
 			let currentX = 0;
 			if ('touches' in e) {
@@ -382,7 +387,7 @@ export class SeaPageState {
 
 		if (!this.isMobile && this.mouseX <= this.windowWidth * this.LEFT_PANEL_SCROLL_RATIO) {
 			const scrollDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-			
+
 			const currentVal = this.manualCarouselOffset.current;
 			let newOffset = currentVal - scrollDelta;
 			let hardJump = false;
@@ -470,7 +475,16 @@ export class SeaPageState {
 	 * мови вела через дві чужі сторінки. Тепер це те саме, що в `CV`: відкривається
 	 * список із пошуком, і людина набирає назву.
 	 */
-	handleKeyDown(e: KeyboardEvent, callbacks: { toggleAudio: () => void, toggleClock: () => void, toggleLanguageMenu: () => void, toggleTheme: () => void, openTelegram: () => void }) {
+	handleKeyDown(
+		e: KeyboardEvent,
+		callbacks: {
+			toggleAudio: () => void;
+			toggleClock: () => void;
+			toggleLanguageMenu: () => void;
+			toggleTheme: () => void;
+			openTelegram: () => void;
+		}
+	) {
 		if (!acceptsPageShortcut(e)) return;
 
 		/*
@@ -490,8 +504,16 @@ export class SeaPageState {
 	}
 
 	/** @returns чи клавіша щось зробила. Від цього залежить `preventDefault` вище. */
-	private dispatchShortcut(e: KeyboardEvent, callbacks: { toggleAudio: () => void, toggleClock: () => void, toggleLanguageMenu: () => void, toggleTheme: () => void, openTelegram: () => void }): boolean {
-
+	private dispatchShortcut(
+		e: KeyboardEvent,
+		callbacks: {
+			toggleAudio: () => void;
+			toggleClock: () => void;
+			toggleLanguageMenu: () => void;
+			toggleTheme: () => void;
+			openTelegram: () => void;
+		}
+	): boolean {
 		/*
 		 * `Escape` закриває панель мов — і це не додаткова зручність, а єдиний вихід.
 		 *

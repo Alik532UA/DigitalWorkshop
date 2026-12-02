@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { base } from '$app/paths';
-	import { errorMessages } from '$lib/i18n/errorMessages';
-	import { languageFromDocument } from '$lib/i18n/documentLanguage';
+	import { resolve } from '$app/paths';
+	import { errorMessages } from '#lib/i18n/errorMessages.ts';
+	import { languageFromDocument } from '#lib/i18n/documentLanguage.ts';
 
 	/**
 	 * ERROR-HANDLING-v8 § 2.2: `+error.svelte` — мінімум, який має бути завжди.
@@ -48,7 +48,7 @@
 			<p class="error-detail">{detail}</p>
 		{/if}
 
-		<a class="error-home" href="{base}/">{text.home}</a>
+		<a class="error-home" href={resolve('/[[lang=lang]]', {})}>{text.home}</a>
 	</div>
 </main>
 

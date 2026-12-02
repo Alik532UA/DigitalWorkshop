@@ -1,7 +1,7 @@
-import type { Handle } from "@sveltejs/kit";
-import { base } from "$app/paths";
-import { isLanguage, type Language } from "$lib/i18n/LanguageState.svelte";
-import { bcp47, DEFAULT_LANGUAGE } from "$lib/i18n/routing";
+import type { Handle } from '@sveltejs/kit/hooks';
+import { resolve } from '$app/paths';
+import { isLanguage, type Language } from '#lib/i18n/LanguageState.svelte.ts';
+import { bcp47, DEFAULT_LANGUAGE } from '#lib/i18n/routing.ts';
 
 /**
  * Ставить `lang` на `<html>` у ЗІБРАНОМУ HTML кожної сторінки.
@@ -30,8 +30,9 @@ import { bcp47, DEFAULT_LANGUAGE } from "$lib/i18n/routing";
  * теж український.
  */
 function languageFromPath(pathname: string): Language {
+	const base = resolve('/[[lang=lang]]', {}).replace(/\/$/, '');
 	const withoutBase = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-	const segment = withoutBase.split("/").filter(Boolean)[0];
+	const segment = withoutBase.split('/').filter(Boolean)[0];
 	return isLanguage(segment) ? segment : DEFAULT_LANGUAGE;
 }
 
@@ -42,6 +43,6 @@ export const handle: Handle = ({ event, resolve }) => {
 		// Плейсхолдер, а не regex по всьому документу: заміна `lang="uk"` наосліп
 		// зачепила б і `hreflang="uk"` у тегах alternate, яких тут по одному на
 		// кожну індексовану мову.
-		transformPageChunk: ({ html }) => html.replace("%lang%", lang)
+		transformPageChunk: ({ html }) => html.replace('%lang%', lang)
 	});
 };

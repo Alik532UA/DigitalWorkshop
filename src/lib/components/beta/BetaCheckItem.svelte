@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { BETA_UI, VOTE_ORDER, type BetaCheck, type Localized } from '$lib/data/betaChecklist';
-	import { BetaChecklistState, tidOf } from '$lib/controllers/BetaChecklistState.svelte';
+	import { BETA_UI, VOTE_ORDER, type BetaCheck, type Localized } from '#lib/data/betaChecklist.ts';
+	import { BetaChecklistState, tidOf } from '#lib/controllers/BetaChecklistState.svelte.ts';
 
 	/**
 	 * Один рядок чеклиста: категорія, текст, три кнопки відповіді.
@@ -105,10 +105,18 @@
 		border-width: 2px;
 	}
 
-	.beta-item.beta-item--ok { border-color: var(--vote-ok); }
-	.beta-item.beta-item--fail { border-color: var(--vote-fail); }
-	.beta-item.beta-item--unclear { border-color: var(--vote-unclear); }
-	.beta-item.beta-item--skip { border-color: var(--vote-skip); }
+	.beta-item.beta-item--ok {
+		border-color: var(--vote-ok);
+	}
+	.beta-item.beta-item--fail {
+		border-color: var(--vote-fail);
+	}
+	.beta-item.beta-item--unclear {
+		border-color: var(--vote-unclear);
+	}
+	.beta-item.beta-item--skip {
+		border-color: var(--vote-skip);
+	}
 
 	.beta-item-head {
 		display: flex;

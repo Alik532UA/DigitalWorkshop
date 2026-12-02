@@ -1,31 +1,31 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { untrack, onMount } from 'svelte';
-	import { browser } from '$app/environment';
-	import squircleUrl from '$lib/assets/squircle.svg';
-	import { t } from '$lib/i18n/LanguageState.svelte';
+	import { browser } from '$app/env';
+	import squircleUrl from '#lib/assets/squircle.svg';
+	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { fly, fade } from 'svelte/transition';
 	import { cubicOut, backIn } from 'svelte/easing';
 	import { ExternalLink } from 'lucide-svelte';
-	import { config } from '$lib/config';
-	import ContactDropdown from '$lib/components/ui/ContactDropdown.svelte';
+	import { config } from '#lib/config.ts';
+	import ContactDropdown from '#lib/components/ui/ContactDropdown.svelte';
 
-	import { SeaPageState } from '$lib/controllers/SeaPageState.svelte';
-	import { getTheme } from '$lib/controllers/UiState.svelte';
-	import { AudioState } from '$lib/controllers/AudioState.svelte';
-	import { ClockState } from '$lib/controllers/ClockState.svelte';
+	import { SeaPageState } from '#lib/controllers/SeaPageState.svelte.ts';
+	import { getTheme } from '#lib/controllers/UiState.svelte.ts';
+	import { AudioState } from '#lib/controllers/AudioState.svelte.ts';
+	import { ClockState } from '#lib/controllers/ClockState.svelte.ts';
 
-	import TopControls from '$lib/components/sea/TopControls.svelte';
-	import HeroIdentity from '$lib/components/sea/HeroIdentity.svelte';
-	import LeftCarousel from '$lib/components/sea/LeftCarousel.svelte';
-	import MobileProjectsGallery from '$lib/components/sea/MobileProjectsGallery.svelte';
-	import SeaBackdrop from '$lib/components/sea/SeaBackdrop.svelte';
+	import TopControls from '#lib/components/sea/TopControls.svelte';
+	import HeroIdentity from '#lib/components/sea/HeroIdentity.svelte';
+	import LeftCarousel from '#lib/components/sea/LeftCarousel.svelte';
+	import MobileProjectsGallery from '#lib/components/sea/MobileProjectsGallery.svelte';
+	import SeaBackdrop from '#lib/components/sea/SeaBackdrop.svelte';
 
-	import iconMessage from '$lib/assets/tabler/message.svg?raw';
-	import iconArrowUp from '$lib/assets/tabler/arrow-big-up.svg?raw';
-	import iconArrowDown from '$lib/assets/tabler/arrow-big-down.svg?raw';
-	import { sanitizeSvg, sanitizeHtml } from '$lib/security/sanitize';
+	import iconMessage from '#lib/assets/tabler/message.svg?raw';
+	import iconArrowUp from '#lib/assets/tabler/arrow-big-up.svg?raw';
+	import iconArrowDown from '#lib/assets/tabler/arrow-big-down.svg?raw';
+	import { sanitizeSvg, sanitizeHtml } from '#lib/security/sanitize.ts';
 
 	const state = new SeaPageState();
 	const slot1Label = $derived(state.currentIndex > 0 ? 'Previous slide' : 'Previous tab');
@@ -95,7 +95,7 @@
 			else url.searchParams.delete('clock');
 			if (gallery) url.searchParams.set('gallery', '1');
 			else url.searchParams.delete('gallery');
-			goto(url.toString(), { replaceState: true, keepFocus: true, noScroll: true });
+			goto(url.toString(), { replace: true, reset: false });
 		});
 	});
 
@@ -123,12 +123,15 @@
 
 		const mediaQuery = window.matchMedia('(max-width: 768px)');
 		state.isMobile = mediaQuery.matches;
-		const handler = (e: MediaQueryListEvent) => { state.isMobile = e.matches; };
+		const handler = (e: MediaQueryListEvent) => {
+			state.isMobile = e.matches;
+		};
 		mediaQuery.addEventListener('change', handler);
 
 		const onPopState = () => {
 			const p = new URLSearchParams(window.location.search);
-			state.isGalleryOpen = (p.get('gallery') === '1' || p.get('gallery') === 'true') && state.isMobile;
+			state.isGalleryOpen =
+				(p.get('gallery') === '1' || p.get('gallery') === 'true') && state.isMobile;
 		};
 		window.addEventListener('popstate', onPopState);
 
@@ -148,9 +151,14 @@
 
 	function fitCard(node: HTMLElement, _dep?: unknown) {
 		const check = () => {
-			if (!state.isMobile && window.innerWidth > 768) { node.style.removeProperty('--card-scale'); return; }
+			if (!state.isMobile && window.innerWidth > 768) {
+				node.style.removeProperty('--card-scale');
+				return;
+			}
 			node.style.setProperty('--card-scale', '1');
-			const h = node.offsetHeight, winH = window.innerHeight, max = Math.min(winH * 0.85, winH - 160);
+			const h = node.offsetHeight,
+				winH = window.innerHeight,
+				max = Math.min(winH * 0.85, winH - 160);
 			if (h > max && h > 0) {
 				let s = Math.max(0.65, Math.min(1, max / h));
 				node.style.setProperty('--card-scale', s.toFixed(3));
@@ -163,7 +171,14 @@
 		requestAnimationFrame(check);
 		window.addEventListener('resize', check, { passive: true });
 		if (document.fonts) document.fonts.ready.then(check);
-		return { update() { requestAnimationFrame(check); }, destroy() { window.removeEventListener('resize', check); } };
+		return {
+			update() {
+				requestAnimationFrame(check);
+			},
+			destroy() {
+				window.removeEventListener('resize', check);
+			}
+		};
 	}
 </script>
 
@@ -187,12 +202,21 @@
 	}}
 	onmousemove={(e) => state.handleMove(e)}
 	ontouchmove={(e) => state.handleMove(e)}
-	onmousedown={(e) => { state.handleMove(e); state.handleTouchStart(e); }}
+	onmousedown={(e) => {
+		state.handleMove(e);
+		state.handleTouchStart(e);
+	}}
 	onmouseup={(e) => state.handleTouchEnd(e)}
 	onclick={(e) => state.handleMove(e)}
-	ontouchstart={(e) => { state.handleMove(e); state.handleTouchStart(e); }}
+	ontouchstart={(e) => {
+		state.handleMove(e);
+		state.handleTouchStart(e);
+	}}
 	ontouchend={(e) => state.handleTouchEnd(e)}
-	onwheel={(e) => { state.handleMove(e); state.handleWheel(e, (deltaY) => audioState.adjustVolumeByWheel(deltaY)); }}
+	onwheel={(e) => {
+		state.handleMove(e);
+		state.handleWheel(e, (deltaY) => audioState.adjustVolumeByWheel(deltaY));
+	}}
 	onmouseleave={() => (state.isMouseActive = false)}
 />
 
@@ -227,7 +251,10 @@
 			projects={state.projects}
 			onClose={() => state.closeGallery()}
 			onToggle={() => state.toggleGallery()}
-			onSelectProject={(tab) => { state.setTab(tab); state.closeGallery(); }}
+			onSelectProject={(tab) => {
+				state.setTab(tab);
+				state.closeGallery();
+			}}
 		/>
 	{/if}
 
@@ -243,8 +270,9 @@
 		onpause={() => (audioState.isPlaying = false)}
 		use:audioState.bindAudio={state.isMobile}
 	>
-		<source src="{base}/audio/sea.ogg" type="audio/ogg; codecs=vorbis" />
-		<source src="{base}/audio/sea.m4a" type="audio/mp4; codecs=mp4a.40.2" />
+		<source src={asset('audio/sea.ogg')} type="audio/ogg; codecs=vorbis" />
+
+		<source src={asset('audio/sea.m4a')} type="audio/mp4; codecs=mp4a.40.2" />
 	</audio>
 
 	<TopControls
@@ -257,22 +285,34 @@
 		isIOS={state.isIOS}
 		currentLanguage={langState.current}
 		bind:isLangOpen={state.isLangMenuOpen}
-		onToggleClock={() => clockState.toggle()} onSelectLanguage={(lang) => langState.set(lang)}
-		onToggleClockFormat={() => clockState.toggleFormat()} onToggleAudio={() => audioState.toggle()}
-		onToggleFullscreen={() => state.toggleFullscreen()} onVolumeInput={() => audioState.onSliderInput()}
+		onToggleClock={() => clockState.toggle()}
+		onSelectLanguage={(lang) => langState.set(lang)}
+		onToggleClockFormat={() => clockState.toggleFormat()}
+		onToggleAudio={() => audioState.toggle()}
+		onToggleFullscreen={() => state.toggleFullscreen()}
+		onVolumeInput={() => audioState.onSliderInput()}
 	/>
 
-	{#if clockState.isActive}{#await import('$lib/components/sea/ClockOverlay.svelte') then { default: ClockOverlay }}<ClockOverlay {clockState} />{/await}{/if}
+	{#if clockState.isActive}
+		{#await import('#lib/components/sea/ClockOverlay.svelte') then { default: ClockOverlay }}
+			<ClockOverlay {clockState} />
+		{/await}
+	{/if}
 
 	<div class="info-layout" role="presentation">
 		<!-- Navigation arrows (Vertical on desktop, in header on mobile) -->
-		<div class="slide-nav-arrows" class:gallery-open={state.isGalleryOpen} class:is-ios={state.isIOS}>
+		<div
+			class="slide-nav-arrows"
+			class:gallery-open={state.isGalleryOpen}
+			class:is-ios={state.isIOS}
+		>
 			<button
 				class="slide-nav-arrow"
 				class:arrow-up={state.currentIndex > 0}
 				class:arrow-prev-tab={state.currentIndex === 0}
 				class:inactive={!state.isMouseActive && !state.isMobile}
-				onclick={() => (state.currentIndex > 0 ? state.goToSlide(state.currentIndex - 1) : state.prevTab())}
+				onclick={() =>
+					state.currentIndex > 0 ? state.goToSlide(state.currentIndex - 1) : state.prevTab()}
 				aria-label={slot1Label}
 				data-testid="sea-slide-prev-btn"
 			>
@@ -286,11 +326,17 @@
 				class:arrow-down={state.currentIndex < state.totalSlides - 1}
 				class:arrow-next-tab={state.currentIndex === state.totalSlides - 1}
 				class:inactive={!state.isMouseActive && !state.isMobile}
-				onclick={() => (state.currentIndex < state.totalSlides - 1 ? state.goToSlide(state.currentIndex + 1) : state.nextTab())}
+				onclick={() =>
+					state.currentIndex < state.totalSlides - 1
+						? state.goToSlide(state.currentIndex + 1)
+						: state.nextTab()}
 				aria-label={slot2Label}
 				data-testid="sea-slide-next-btn"
 			>
-				<span class="slide-nav-icon" class:rotate-tab={state.currentIndex === state.totalSlides - 1}>
+				<span
+					class="slide-nav-icon"
+					class:rotate-tab={state.currentIndex === state.totalSlides - 1}
+				>
 					{@html sanitizeSvg(iconArrowDown)}
 				</span>
 			</button>
@@ -313,8 +359,15 @@
 					     одного поводження. Обґрунтування обов'язкове поруч із ignore
 					     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
 					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<div class="slide-wrapper" class:active={state.currentIndex === 0} onclick={() => state.goToSlide(0)}>
-						<div class="info-slide glass-panel info-block slide-hero" use:fitCard={langState.current}>
+					<div
+						class="slide-wrapper"
+						class:active={state.currentIndex === 0}
+						onclick={() => state.goToSlide(0)}
+					>
+						<div
+							class="info-slide glass-panel info-block slide-hero"
+							use:fitCard={langState.current}
+						>
 							<div class="photo-wrapper">
 								<!-- Найбільше зображення першого екрана, тобто кандидат на LCP:
 								     `eager` + висока пріоритетність, а не `lazy`
@@ -324,7 +377,7 @@
 								     самій фотографії в архівному `HeroSection` — тут їх просто
 								     не було. -->
 								<img
-									src="{base}/images/profile.jpg"
+									src={asset('images/profile.jpg')}
 									alt="Alik"
 									class="profile-photo"
 									width="280"
@@ -397,11 +450,20 @@
 					     одного поводження. Обґрунтування обов'язкове поруч із ignore
 					     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
 					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<div class="slide-wrapper" class:active={state.currentIndex === 0} onclick={() => state.goToSlide(0)}>
-						<div class="info-slide glass-panel info-block slide-hero" use:fitCard={langState.current}>
+					<div
+						class="slide-wrapper"
+						class:active={state.currentIndex === 0}
+						onclick={() => state.goToSlide(0)}
+					>
+						<div
+							class="info-slide glass-panel info-block slide-hero"
+							use:fitCard={langState.current}
+						>
 							<div class="hero-text">
 								<h2 class="tab-title">{tabData?.title}</h2>
-								<p class="tab-intro">{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}</p>
+								<p class="tab-intro">
+									{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}
+								</p>
 								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
 									<a
@@ -427,12 +489,18 @@
 						     одного поводження. Обґрунтування обов'язкове поруч із ignore
 						     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
 						<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-						<div class="slide-wrapper" class:active={state.currentIndex === i + 1} onclick={() => state.goToSlide(i + 1)}>
+						<div
+							class="slide-wrapper"
+							class:active={state.currentIndex === i + 1}
+							onclick={() => state.goToSlide(i + 1)}
+						>
 							<div class="chunk-content" use:fitCard={langState.current}>
 								{#each chunk as item}
 									<div class="info-slide glass-panel info-block content-item">
 										<h3 class="item-title">{item.h || item.q}</h3>
-										<div class="item-desc">{@html sanitizeHtml(state.parseMarkdown(item.p || item.a))}</div>
+										<div class="item-desc">
+											{@html sanitizeHtml(state.parseMarkdown(item.p || item.a))}
+										</div>
 									</div>
 								{/each}
 							</div>
@@ -455,14 +523,17 @@
 							class:active={state.currentIndex === state.activeChunks.length + 1 + i}
 							onclick={() => state.goToSlide(state.activeChunks.length + 1 + i)}
 						>
-							<div class="info-slide glass-panel info-block slide-project" use:fitCard={langState.current}>
+							<div
+								class="info-slide glass-panel info-block slide-project"
+								use:fitCard={langState.current}
+							>
 								<div class="project-img">
 									<!-- Слайди проєктів зсунуті за межі екрана (`translateY` на
 									     трек), тож на першому кадрі жодне з цих зображень не
 									     видно: `lazy` тут не компроміс, а точний опис
 									     (PERFORMANCE-v8, анти-патерни). -->
 									<img
-										src="{base}/images/{p.img}"
+										src="{resolve('/[[lang=lang]]', {})}images/{p.img}"
 										alt={data.title}
 										class="img-{p.id}"
 										loading="lazy"
@@ -476,8 +547,16 @@
 										<h3>{data.title}</h3>
 									</div>
 									<p class="project-desc">{data.description}</p>
-									<p class="project-feature"><strong>{t.portfolio.featureLabel}</strong> {data.feature}</p>
-									<a href={p.link} target="_blank" rel="noopener noreferrer" class="btn-primary project-btn glass">
+									<p class="project-feature">
+										<strong>{t.portfolio.featureLabel}</strong>
+										{data.feature}
+									</p>
+									<a
+										href={p.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="btn-primary project-btn glass"
+									>
 										{data.linkText}
 										<ExternalLink size={20} />
 									</a>
@@ -498,7 +577,10 @@
 						<div
 							class="slide-dots"
 							transition:fade={{ duration: 200 }}
-							style="--dot-size: {Math.max(3, 8 - state.totalSlides * 0.4)}px; --dot-gap: {Math.max(4, 10 - state.totalSlides * 0.5)}px;"
+							style="--dot-size: {Math.max(3, 8 - state.totalSlides * 0.4)}px; --dot-gap: {Math.max(
+								4,
+								10 - state.totalSlides * 0.5
+							)}px;"
 						>
 							{#each Array(state.totalSlides) as _, i}
 								<button
@@ -768,7 +850,7 @@
 		transform: translateZ(0);
 		-webkit-transform: translateZ(0);
 		will-change: transform;
-		
+
 		/* Fix for hardware acceleration 1px edge artifact */
 		outline: 1px solid transparent;
 
@@ -1052,7 +1134,10 @@
 		text-decoration: none;
 		font-size: 0.95rem; /* Було 1.1rem */
 		font-weight: 600;
-		transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+		transition:
+			transform 0.3s ease,
+			box-shadow 0.3s ease,
+			background 0.3s ease;
 		border: none;
 	}
 
@@ -1525,51 +1610,125 @@
 			padding: 17px; /* Було 20px */
 		}
 
-		.info-block { padding: calc(1.3rem * var(--card-scale, 1)); gap: calc(17px * var(--card-scale, 1)); }
-		.chunk-content { gap: calc(17px * var(--card-scale, 1)); height: auto; }
-		.content-item { gap: calc(0.5rem * var(--card-scale, 1)); }
-		.item-title { font-size: calc(1.3rem * var(--card-scale, 1)); }
-		.item-desc { font-size: calc(1rem * var(--card-scale, 1)); line-height: 1.5; }
-		.item-desc :global(ul.custom-list) { margin: calc(0.5rem * var(--card-scale, 1)) 0; padding-left: calc(1.3rem * var(--card-scale, 1)); }
-		.item-desc :global(ul.custom-list li) { margin-bottom: calc(0.25rem * var(--card-scale, 1)); }
-		.tab-title { font-size: calc(2.1rem * var(--card-scale, 1)); margin-bottom: calc(1rem * var(--card-scale, 1)); }
-		.tab-intro { font-size: calc(1rem * var(--card-scale, 1)); line-height: 1.6; }
-		.project-img { height: calc(136px * var(--card-scale, 1)); }
+		.info-block {
+			padding: calc(1.3rem * var(--card-scale, 1));
+			gap: calc(17px * var(--card-scale, 1));
+		}
+		.chunk-content {
+			gap: calc(17px * var(--card-scale, 1));
+			height: auto;
+		}
+		.content-item {
+			gap: calc(0.5rem * var(--card-scale, 1));
+		}
+		.item-title {
+			font-size: calc(1.3rem * var(--card-scale, 1));
+		}
+		.item-desc {
+			font-size: calc(1rem * var(--card-scale, 1));
+			line-height: 1.5;
+		}
+		.item-desc :global(ul.custom-list) {
+			margin: calc(0.5rem * var(--card-scale, 1)) 0;
+			padding-left: calc(1.3rem * var(--card-scale, 1));
+		}
+		.item-desc :global(ul.custom-list li) {
+			margin-bottom: calc(0.25rem * var(--card-scale, 1));
+		}
+		.tab-title {
+			font-size: calc(2.1rem * var(--card-scale, 1));
+			margin-bottom: calc(1rem * var(--card-scale, 1));
+		}
+		.tab-intro {
+			font-size: calc(1rem * var(--card-scale, 1));
+			line-height: 1.6;
+		}
+		.project-img {
+			height: calc(136px * var(--card-scale, 1));
+		}
 
 		/* Стрілки перемикання слайдів у хедері на мобільному */
 		.slide-nav-arrows {
-			position: absolute; top: 2rem; left: calc(2rem + 2.5rem); right: calc(2rem + 11.5rem); z-index: 10002;
-			display: flex; align-items: center; justify-content: center; gap: 0.35rem; pointer-events: auto;
+			position: absolute;
+			top: 2rem;
+			left: calc(2rem + 2.5rem);
+			right: calc(2rem + 11.5rem);
+			z-index: 10002;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.35rem;
+			pointer-events: auto;
 		}
-		.slide-nav-arrows.is-ios { right: calc(2rem + 8.5rem); }
-		.slide-nav-arrows.gallery-open { display: none; }
+		.slide-nav-arrows.is-ios {
+			right: calc(2rem + 8.5rem);
+		}
+		.slide-nav-arrows.gallery-open {
+			display: none;
+		}
 		.slide-nav-arrow {
-			position: static; width: 36px; height: 36px; min-width: 36px; padding: 0; opacity: 1; flex-shrink: 0;
-			display: flex; align-items: center; justify-content: center;
-			background: transparent; border: none; cursor: pointer; transform: none; animation: none;
+			position: static;
+			width: 36px;
+			height: 36px;
+			min-width: 36px;
+			padding: 0;
+			opacity: 1;
+			flex-shrink: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: transparent;
+			border: none;
+			cursor: pointer;
+			transform: none;
+			animation: none;
 		}
-		.slide-nav-arrow.arrow-up, .slide-nav-arrow.arrow-down, .slide-nav-arrow.arrow-next-tab, .slide-nav-arrow.arrow-prev-tab {
-			top: auto; bottom: auto; animation: none; transform: none;
+		.slide-nav-arrow.arrow-up,
+		.slide-nav-arrow.arrow-down,
+		.slide-nav-arrow.arrow-next-tab,
+		.slide-nav-arrow.arrow-prev-tab {
+			top: auto;
+			bottom: auto;
+			animation: none;
+			transform: none;
 		}
 		.slide-nav-arrow :global(svg) {
-			width: 1.3rem; height: 1.3rem; stroke: white !important; stroke-width: 1.5;
+			width: 1.3rem;
+			height: 1.3rem;
+			stroke: white !important;
+			stroke-width: 1.5;
 			filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
 		}
 		@media (hover: hover) and (pointer: fine) {
 			.slide-nav-arrow:hover :global(svg) {
-				stroke: white; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)); transform: scale(1.15);
+				stroke: white;
+				filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+				transform: scale(1.15);
 			}
 		}
-		.slide-nav-arrow.arrow-up:hover, .slide-nav-arrow.arrow-down:hover, .slide-nav-arrow.arrow-next-tab:hover, .slide-nav-arrow.arrow-prev-tab:hover {
+		.slide-nav-arrow.arrow-up:hover,
+		.slide-nav-arrow.arrow-down:hover,
+		.slide-nav-arrow.arrow-next-tab:hover,
+		.slide-nav-arrow.arrow-prev-tab:hover {
 			transform: none;
 		}
 		.slide-nav-arrow:focus-visible {
-			outline: 3px solid var(--focus-ring); outline-offset: 4px;
+			outline: 3px solid var(--focus-ring);
+			outline-offset: 4px;
 		}
 
-		.hero-text { font-size: calc(0.9rem * var(--card-scale, 1)); }
-		.project-content h3 { font-size: calc(1.3rem * var(--card-scale, 1)); }
-		.project-desc { font-size: calc(0.9rem * var(--card-scale, 1)); }
-		.project-feature { font-size: calc(0.95rem * var(--card-scale, 1)); padding: calc(10px * var(--card-scale, 1)); }
+		.hero-text {
+			font-size: calc(0.9rem * var(--card-scale, 1));
+		}
+		.project-content h3 {
+			font-size: calc(1.3rem * var(--card-scale, 1));
+		}
+		.project-desc {
+			font-size: calc(0.9rem * var(--card-scale, 1));
+		}
+		.project-feature {
+			font-size: calc(0.95rem * var(--card-scale, 1));
+			padding: calc(10px * var(--card-scale, 1));
+		}
 	}
 </style>

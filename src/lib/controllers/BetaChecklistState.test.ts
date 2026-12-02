@@ -109,9 +109,7 @@ describe('підпис «скопійовано» (PERFORMANCE-v8 § 6)', () => 
 	it('перевірка жива: копіювання справді ставить підпис', async () => {
 		await state.copyReport('uk');
 
-		expect(writeText, 'звіт не пішов у буфер — далі перевіряти нема чого').toHaveBeenCalledTimes(
-			1
-		);
+		expect(writeText, 'звіт не пішов у буфер — далі перевіряти нема чого').toHaveBeenCalledTimes(1);
 		expect(state.copied).toBe(true);
 	});
 

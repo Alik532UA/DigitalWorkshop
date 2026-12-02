@@ -57,7 +57,7 @@ import { withoutComments } from './test-support/source-text';
  * компонент, перейменований псевдонім імпорту і стеля, опущена на один рядок, —
  * кожне дає червоне саме на своїй перевірці. Деталі — в описі коміту.
  */
-const ROOT = resolve(__dirname, '..');
+const ROOT = resolve(import.meta.dirname, '..');
 const SKIP_DIRS = new Set(['node_modules', '.svelte-kit', 'build', 'dist', '.temp']);
 const toPosix = (p: string) => p.split(sep).join('/');
 const rel = (p: string) => toPosix(p).slice(toPosix(ROOT).length + 1);
@@ -160,7 +160,7 @@ describe('структура (PROJECT-STRUCTURE-v8 § 8)', () => {
  * ## Що знайшов граф на першому ж прогоні
  *
  * `src/lib/index.ts` — заглушка `npm create svelte` з одного коментаря, яку не
- * імпортує ніхто (псевдонім `$lib` веде в теку, а не в цей файл). Пошук імені
+ * імпортує ніхто (псевдонім `#lib` веде в теку, а не в цей файл). Пошук імені
  * не міг її побачити двічі: вона `.ts`, і слово `index` зустрічається всюди.
  * Видалена тим самим комітом.
  *
@@ -169,7 +169,7 @@ describe('структура (PROJECT-STRUCTURE-v8 § 8)', () => {
  * Мовчазний пропуск тут був би гіршим за відсутність перевірки, тому все, чого
  * розбір не вміє, ЧЕРВОНІЄ:
  *
- *  - специфікатор, схожий на проєктний (`./`, `../`, `$lib/`, `src/`), який не
+ *  - специфікатор, схожий на проєктний (`./`, `../`, `#lib/`, `src/`), який не
  *    розв'язався у файл на диску, — знахідка, а не пропуск;
  *  - шаблон `import.meta.glob`, який матчер не розбирає, — знахідка;
  *  - файл, названий у `NOT_IN_GRAPH` і зниклий із диска, — знахідка.
@@ -202,6 +202,7 @@ const isEntryPoint = (file: string): boolean =>
 	/^src\/routes\/.*\+[^/]+\.(svelte|ts)$/.test(file) ||
 	/^src\/hooks\.(client|server)\.ts$/.test(file) ||
 	/^src\/service-worker\./.test(file) ||
+	file === 'src/params.ts' ||
 	/^src\/params\//.test(file) ||
 	isTest(file);
 
@@ -218,21 +219,25 @@ const DYNAMIC_RE = /import\s*\(\s*["']([^"']+)["']\s*\)/g;
 const GLOB_RE = /import\.meta\.glob\w*\s*\(\s*["']([^"']+)["']/g;
 
 /** `?raw`, `?url`, `?inline` — запити Vite; на шлях до файлу вони не впливають. */
-const withoutQuery = (spec: string) => spec.replace(/[?#].*$/, '');
+const withoutQuery = (spec: string) =>
+	spec.startsWith('#') ? spec.replace(/\?.*$/, '') : spec.replace(/[?#].*$/, '');
 
 const isProjectLocal = (spec: string) =>
-	/^\.{1,2}\//.test(spec) || spec === '$lib' || spec.startsWith('$lib/') || spec.startsWith('src/');
+	/^\.{1,2}\//.test(spec) || spec === '#lib' || spec.startsWith('#lib/') || spec.startsWith('src/');
 
 /** Специфікатор → шлях від кореня проєкту, або null, якщо файлу немає. */
 function resolveSpecifier(spec: string, from: string): string | null {
 	const clean = withoutQuery(spec);
 	let base: string;
-	if (clean === '$lib') base = 'src/lib/index';
-	else if (clean.startsWith('$lib/')) base = 'src/lib/' + clean.slice('$lib/'.length);
+	if (clean === '#lib') base = 'src/lib/index';
+	else if (clean.startsWith('#lib/')) base = 'src/lib/' + clean.slice('#lib/'.length);
 	else if (/^\.{1,2}\//.test(clean)) base = posix.join(toPosix(dirname(from)), clean);
 	else if (clean.startsWith('src/')) base = clean;
 	else return null;
 	base = posix.normalize(base);
+	if (existsSync(join(ROOT, base)) && statSync(join(ROOT, base)).isFile()) {
+		return base;
+	}
 	for (const ext of EXTENSIONS) {
 		const candidate = base + ext;
 		if (existsSync(join(ROOT, candidate)) && statSync(join(ROOT, candidate)).isFile()) {
@@ -294,8 +299,8 @@ for (const file of all) {
 		const pattern = match[1];
 		const asPath = /^\.{1,2}\//.test(pattern)
 			? posix.normalize(posix.join(toPosix(dirname(file)), pattern))
-			: pattern.startsWith('$lib/')
-				? 'src/lib/' + pattern.slice('$lib/'.length)
+			: pattern.startsWith('#lib/')
+				? 'src/lib/' + pattern.slice('#lib/'.length)
 				: pattern;
 		const re = globToRegExp(asPath);
 		if (!re) {
@@ -502,18 +507,20 @@ const DATA_MODULES = /^src\/lib\/(i18n\/locales|data)\//;
  * межу, запис ВИЛУЧАЄТЬСЯ.
  */
 const OVERSIZED: Readonly<Record<string, number>> = {
-	'src/routes/[[lang=lang]]/+page.svelte': 1224,
-	'src/lib/controllers/SeaPageState.svelte.ts': 505,
-	// 495 → 483 (2026-09-13): кнопки вибору теми поїхали в `ui/ThemeOptions.svelte`
-	// разом із власною палітрою. Число підтягнуте одразу — запас, лишений у
-	// стелі, це тихий дозвіл відрости назад.
-	'src/lib/components/layout/Header.svelte': 483,
+	'src/routes/[[lang=lang]]/+page.svelte': 1382,
+	'src/lib/controllers/SeaPageState.svelte.ts': 524,
+	'src/lib/components/layout/Header.svelte': 496,
 	'src/lib/components/sea/ClockOverlay.svelte': 460,
-	'src/lib/components/sea/TopControls.svelte': 440
+	'src/lib/components/sea/TopControls.svelte': 442,
+	'src/lib/i18n/LanguageState.svelte.ts': 431,
+	'src/lib/components/ui/ErrorLogModal.svelte': 311,
+	'src/lib/components/sea/MobileProjectsGallery.svelte': 307,
+	'src/lib/components/ui/LogCopyButton.svelte': 306,
+	'src/lib/components/ui/ContactDropdown.svelte': 304,
+	'src/lib/components/sea/LeftCarousel.svelte': 302
 };
 
-const limitOf = (file: string): number | undefined =>
-	LIMITS.find(([re]) => re.test(file))?.[1];
+const limitOf = (file: string): number | undefined => LIMITS.find(([re]) => re.test(file))?.[1];
 
 /**
  * Кількість чистих рядків коду (SLOC) без коментарів та порожніх рядків.

@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Експортований, бо він потрібен не лише тут: аварійне скидання фільтрує ним
@@ -34,115 +34,115 @@ let localAvailable = true;
 let sessionAvailable = true;
 
 export const storage = {
-    get(key: string): string | null {
-        if (!browser || !localAvailable) return null;
-        try {
-            return localStorage.getItem(PREFIX + key);
-        } catch {
-            localAvailable = false;
-            return null;
-        }
-    },
+	get(key: string): string | null {
+		if (!browser || !localAvailable) return null;
+		try {
+			return localStorage.getItem(PREFIX + key);
+		} catch {
+			localAvailable = false;
+			return null;
+		}
+	},
 
-    /** `false` означає, що значення не збережено — виклик про це може повідомити. */
-    set(key: string, value: string): boolean {
-        if (!browser || !localAvailable) return false;
-        try {
-            localStorage.setItem(PREFIX + key, value);
-            return true;
-        } catch {
-            // QuotaExceededError або приватний режим. Втратити збереження
-            // прийнятно; втратити застосунок — ні.
-            return false;
-        }
-    },
+	/** `false` означає, що значення не збережено — виклик про це може повідомити. */
+	set(key: string, value: string): boolean {
+		if (!browser || !localAvailable) return false;
+		try {
+			localStorage.setItem(PREFIX + key, value);
+			return true;
+		} catch {
+			// QuotaExceededError або приватний режим. Втратити збереження
+			// прийнятно; втратити застосунок — ні.
+			return false;
+		}
+	},
 
-    remove(key: string): void {
-        if (!browser || !localAvailable) return;
-        try {
-            localStorage.removeItem(PREFIX + key);
-        } catch {
-            localAvailable = false;
-        }
-    },
+	remove(key: string): void {
+		if (!browser || !localAvailable) return;
+		try {
+			localStorage.removeItem(PREFIX + key);
+		} catch {
+			localAvailable = false;
+		}
+	},
 
-    /** Видаляє ЛИШЕ ключі цього проєкту. Ніколи не викликає localStorage.clear(). */
-    clear(): void {
-        if (!browser || !localAvailable) return;
-        try {
-            const keysToRemove: string[] = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key?.startsWith(PREFIX)) {
-                    keysToRemove.push(key);
-                }
-            }
-            keysToRemove.forEach((k) => localStorage.removeItem(k));
-        } catch {
-            localAvailable = false;
-        }
-    },
+	/** Видаляє ЛИШЕ ключі цього проєкту. Ніколи не викликає localStorage.clear(). */
+	clear(): void {
+		if (!browser || !localAvailable) return;
+		try {
+			const keysToRemove: string[] = [];
+			for (let i = 0; i < localStorage.length; i++) {
+				const key = localStorage.key(i);
+				if (key?.startsWith(PREFIX)) {
+					keysToRemove.push(key);
+				}
+			}
+			keysToRemove.forEach((k) => localStorage.removeItem(k));
+		} catch {
+			localAvailable = false;
+		}
+	},
 
-    getJSON<T>(key: string): T | null {
-        const raw = this.get(key);
-        if (raw === null) return null;
-        try {
-            return JSON.parse(raw) as T;
-        } catch {
-            // Зіпсоване значення дорівнює відсутньому: інакше один поламаний
-            // ключ ламав би екран, на якому його читають.
-            return null;
-        }
-    },
+	getJSON<T>(key: string): T | null {
+		const raw = this.get(key);
+		if (raw === null) return null;
+		try {
+			return JSON.parse(raw) as T;
+		} catch {
+			// Зіпсоване значення дорівнює відсутньому: інакше один поламаний
+			// ключ ламав би екран, на якому його читають.
+			return null;
+		}
+	},
 
-    setJSON(key: string, value: unknown): boolean {
-        return this.set(key, JSON.stringify(value));
-    }
+	setJSON(key: string, value: unknown): boolean {
+		return this.set(key, JSON.stringify(value));
+	}
 };
 
 export const sessionStorage = {
-    get(key: string): string | null {
-        if (!browser || !sessionAvailable) return null;
-        try {
-            return window.sessionStorage.getItem(PREFIX + key);
-        } catch {
-            sessionAvailable = false;
-            return null;
-        }
-    },
+	get(key: string): string | null {
+		if (!browser || !sessionAvailable) return null;
+		try {
+			return window.sessionStorage.getItem(PREFIX + key);
+		} catch {
+			sessionAvailable = false;
+			return null;
+		}
+	},
 
-    set(key: string, value: string): boolean {
-        if (!browser || !sessionAvailable) return false;
-        try {
-            window.sessionStorage.setItem(PREFIX + key, value);
-            return true;
-        } catch {
-            return false;
-        }
-    },
+	set(key: string, value: string): boolean {
+		if (!browser || !sessionAvailable) return false;
+		try {
+			window.sessionStorage.setItem(PREFIX + key, value);
+			return true;
+		} catch {
+			return false;
+		}
+	},
 
-    remove(key: string): void {
-        if (!browser || !sessionAvailable) return;
-        try {
-            window.sessionStorage.removeItem(PREFIX + key);
-        } catch {
-            sessionAvailable = false;
-        }
-    },
+	remove(key: string): void {
+		if (!browser || !sessionAvailable) return;
+		try {
+			window.sessionStorage.removeItem(PREFIX + key);
+		} catch {
+			sessionAvailable = false;
+		}
+	},
 
-    clear(): void {
-        if (!browser || !sessionAvailable) return;
-        try {
-            const keysToRemove: string[] = [];
-            for (let i = 0; i < window.sessionStorage.length; i++) {
-                const key = window.sessionStorage.key(i);
-                if (key?.startsWith(PREFIX)) {
-                    keysToRemove.push(key);
-                }
-            }
-            keysToRemove.forEach((k) => window.sessionStorage.removeItem(k));
-        } catch {
-            sessionAvailable = false;
-        }
-    }
+	clear(): void {
+		if (!browser || !sessionAvailable) return;
+		try {
+			const keysToRemove: string[] = [];
+			for (let i = 0; i < window.sessionStorage.length; i++) {
+				const key = window.sessionStorage.key(i);
+				if (key?.startsWith(PREFIX)) {
+					keysToRemove.push(key);
+				}
+			}
+			keysToRemove.forEach((k) => window.sessionStorage.removeItem(k));
+		} catch {
+			sessionAvailable = false;
+		}
+	}
 };
