@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ExternalLink, Rocket, Code, Globe, Gamepad2, Box, FileUser } from 'lucide-svelte';
+	import { ExternalLink, Rocket, Code, Globe, Gamepad2, Box, FileUser } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import SectionContainer from '../ui/SectionContainer.svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
@@ -66,8 +66,8 @@
 					</div>
 					<p class="project-desc">{data.description}</p>
 					<p class="project-feature"><strong>{t.portfolio.featureLabel}</strong> {data.feature}</p>
-					<a
-						href={p.link}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
+					<a href={p.link}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="btn-primary project-btn glass"

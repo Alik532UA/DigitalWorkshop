@@ -13,7 +13,7 @@
 	import DebugSettingsDropdown from '../ui/DebugSettingsDropdown.svelte';
 	import ThemeOptions from '../ui/ThemeOptions.svelte';
 	import { spring } from 'svelte/motion';
-	import { Menu, X, Settings } from 'lucide-svelte';
+	import { Menu, X, Settings } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
 

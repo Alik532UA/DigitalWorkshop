@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { getTheme, getBackground, getTabs } from '#lib/controllers/UiState.svelte.ts';
-	import { EyeOff, Sparkles, Waves, Shapes } from 'lucide-svelte';
+	import { EyeOff, Sparkles, Waves, Shapes } from '@lucide/svelte';
 	import LeftSideArcSvg from './LeftSideArcSvg.svelte';
 	import { spring } from 'svelte/motion';
 

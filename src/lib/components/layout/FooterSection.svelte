@@ -130,8 +130,8 @@
 	</div>
 
 	<div class="footer-content">
-		<a
-			href={config.telegramUrl}
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+		<a href={config.telegramUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="footer-btn"
@@ -141,8 +141,8 @@
 		>
 			{t.footer.ask}
 		</a>
-		<a
-			href={config.telegramUrl}
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+		<a href={config.telegramUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="footer-btn"

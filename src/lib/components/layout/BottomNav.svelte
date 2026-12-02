@@ -3,7 +3,7 @@
 	import { standMode } from '#lib/services/standMode.svelte.ts';
 	import { getTabs, getTheme } from '#lib/controllers/UiState.svelte.ts';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
-	import { MessageSquare, Zap } from 'lucide-svelte';
+	import { MessageSquare, Zap } from '@lucide/svelte';
 
 	const tabs = getTabs();
 	const theme = getTheme();
@@ -16,8 +16,8 @@
 
 <nav class="mobile-bottom-header" style="--glass-blur-dynamic: blur(20px);">
 	<div class="mobile-bottom-header__content">
-		<a
-			href={config.telegramUrl}
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+		<a href={config.telegramUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="bottom-btn"
@@ -27,8 +27,8 @@
 			<span>{t.footer.ask}</span>
 		</a>
 
-		<a
-			href={config.telegramUrl}
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+		<a href={config.telegramUrl}
 			target="_blank"
 			rel="noopener noreferrer"
 			class="bottom-btn cta"

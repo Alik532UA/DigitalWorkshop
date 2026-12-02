@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { fly, fade } from 'svelte/transition';
-	import { LayoutGrid, X, Globe } from 'lucide-svelte';
+	import { LayoutGrid, X, Globe } from '@lucide/svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { track } from '#lib/services/analytics.ts';
 

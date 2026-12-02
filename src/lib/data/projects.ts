@@ -1,4 +1,4 @@
-import { Globe, Gamepad2, Box, FileUser, Flame, Radio } from 'lucide-svelte';
+import { Globe, Gamepad2, Box, FileUser, Flame, Radio } from '@lucide/svelte';
 import type { SiblingId } from '#lib/siblings.ts';
 
 /**

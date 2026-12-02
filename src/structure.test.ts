@@ -516,8 +516,7 @@ const OVERSIZED: Readonly<Record<string, number>> = {
 	'src/lib/components/ui/ErrorLogModal.svelte': 311,
 	'src/lib/components/sea/MobileProjectsGallery.svelte': 307,
 	'src/lib/components/ui/LogCopyButton.svelte': 306,
-	'src/lib/components/ui/ContactDropdown.svelte': 304,
-	'src/lib/components/sea/LeftCarousel.svelte': 302
+	'src/lib/components/ui/ContactDropdown.svelte': 304
 };
 
 const limitOf = (file: string): number | undefined => LIMITS.find(([re]) => re.test(file))?.[1];

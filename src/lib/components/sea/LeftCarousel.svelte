@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { fade } from 'svelte/transition';
-	import { ExternalLink } from 'lucide-svelte';
+	import { ExternalLink } from '@lucide/svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { track } from '#lib/services/analytics.ts';
 
@@ -65,8 +65,8 @@
 {#snippet carouselItems()}
 	{#each [1, 2, 3, 4] as _}
 		{#each projects as p}
-			<a
-				href={p.link}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
+			<a href={p.link}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="carousel-item"
@@ -147,8 +147,8 @@
 			</div>
 			<p class="project-desc">{data.description}</p>
 			<p class="project-feature"><strong>{t.portfolio.featureLabel}</strong> {data.feature}</p>
-			<a
-				href={p.link}
+			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
+			<a href={p.link}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="btn-primary project-btn glass"

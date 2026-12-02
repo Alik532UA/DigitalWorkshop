@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getTheme, getBackground, getTabs } from '#lib/controllers/UiState.svelte.ts';
 	import { getLanguage } from '#lib/i18n/LanguageState.svelte.ts';
-	import { Sun, Moon, Palette } from 'lucide-svelte';
+	import { Sun, Moon, Palette } from '@lucide/svelte';
 	import RightSideArcSvg from './RightSideArcSvg.svelte';
 	import FlagUK from '#lib/components/flags/FlagUK.svelte';
 	import FlagEN from '#lib/components/flags/FlagEN.svelte';

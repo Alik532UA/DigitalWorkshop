@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { dev } from '$app/env';
-	import { RefreshCw, AlertTriangle } from 'lucide-svelte';
+	import { RefreshCw, AlertTriangle } from '@lucide/svelte';
 	import { errorMessages } from '#lib/i18n/errorMessages.ts';
 	import { languageFromDocument } from '#lib/i18n/documentLanguage.ts';
 

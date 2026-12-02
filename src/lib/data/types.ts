@@ -1,4 +1,4 @@
-import type { Icon } from 'lucide-svelte';
+import type { LucideIcon } from '@lucide/svelte';
 
 /**
  * Типи реєстрів резюме — САМІ ТИПИ, без рантайм-схеми
@@ -25,8 +25,8 @@ import type { Icon } from 'lucide-svelte';
  * тепер робить компілятор на тих самих літералах.
  */
 
-/** Іконка реєстру — той самий компонент `lucide-svelte`, що і в `projects.ts`. */
-export type IconComponent = typeof Icon;
+/** Іконка реєстру — той самий компонент `@lucide/svelte`, що і в `projects.ts`. */
+export type IconComponent = LucideIcon;
 
 export type Skill = {
 	id: string;

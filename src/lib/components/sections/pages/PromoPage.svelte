@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { config } from '#lib/config.ts';
 	import { standMode } from '#lib/services/standMode.svelte.ts';
-	import { CircleHelp, WandSparkles } from 'lucide-svelte';
+	import { CircleHelp, WandSparkles } from '@lucide/svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import SectionContainer from '../../ui/SectionContainer.svelte';
 	import { sanitizeHtml } from '#lib/security/sanitize.ts';
@@ -51,8 +51,8 @@
 				</div>
 
 				<div class="cta-section">
-					<a
-						href={config.telegramUrl}
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+					<a href={config.telegramUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="btn-primary large-btn glass"

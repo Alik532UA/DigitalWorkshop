@@ -409,6 +409,7 @@ export function setUiState() {
 
 						const timer = setTimeout(() => {
 							try {
+								// eslint-disable-next-line svelte/no-navigation-without-resolve -- повний URL із window.location.href разом із базовим шляхом
 								goto(url.toString(), { shallow: true, replace: true });
 							} catch {
 								window.history.replaceState(null, '', url.toString());

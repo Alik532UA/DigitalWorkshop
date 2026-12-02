@@ -4,7 +4,7 @@
 	import { onDestroy } from 'svelte';
 	import { debugMode } from '#lib/services/debugMode.svelte.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
-	import { Check, Copy, Eye, RotateCcw, EyeOff } from 'lucide-svelte';
+	import { Check, Copy, Eye, RotateCcw, EyeOff } from '@lucide/svelte';
 	import { fade, scale } from 'svelte/transition';
 
 	let copied = $state(false);

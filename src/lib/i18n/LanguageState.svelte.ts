@@ -123,6 +123,7 @@ export class LanguageState {
 				if (this.onLanguageRoute && asked !== DEFAULT_LANGUAGE) {
 					params.delete('lang');
 					const rest = params.toString();
+					// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 					goto(`${langPath(asked)}${rest ? `?${rest}` : ''}`, {
 						replace: true,
 						reset: false
@@ -132,6 +133,7 @@ export class LanguageState {
 				const saved = storage.get('lang');
 				if (isLanguage(saved)) {
 					this.current = saved;
+					// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 					if (this.onLanguageRoute) goto(langPath(saved), { replace: true, reset: false });
 				}
 			}
@@ -156,6 +158,7 @@ export class LanguageState {
 				// Same route id with only the parameter changing, so
 				// SvelteKit updates in place instead of remounting — the
 				// switch stays as seamless as it was with ?lang=.
+				// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 				if (this.onLanguageRoute) goto(langPath(lang), { reset: false });
 			}
 			return;
@@ -171,6 +174,7 @@ export class LanguageState {
 				// Same route id with only the parameter changing, so
 				// SvelteKit updates in place instead of remounting — the
 				// switch stays as seamless as it was with ?lang=.
+				// eslint-disable-next-line svelte/no-navigation-without-resolve -- langPath() будує шлях через resolve()
 				if (this.onLanguageRoute) goto(langPath(lang), { reset: false });
 			}
 			setTimeout(() => {

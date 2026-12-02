@@ -7,7 +7,7 @@
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { fly, fade } from 'svelte/transition';
 	import { cubicOut, backIn } from 'svelte/easing';
-	import { ExternalLink } from 'lucide-svelte';
+	import { ExternalLink } from '@lucide/svelte';
 	import { config } from '#lib/config.ts';
 	import ContactDropdown from '#lib/components/ui/ContactDropdown.svelte';
 
@@ -95,6 +95,7 @@
 			else url.searchParams.delete('clock');
 			if (gallery) url.searchParams.set('gallery', '1');
 			else url.searchParams.delete('gallery');
+			// eslint-disable-next-line svelte/no-navigation-without-resolve -- повний URL із window.location.href разом із базовим шляхом
 			goto(url.toString(), { replace: true, reset: false });
 		});
 	});
@@ -426,8 +427,8 @@
 								</p>
 								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
-									<a
-										href={config.telegramUrl}
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+									<a href={config.telegramUrl}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="btn-primary project-btn glass"
@@ -466,8 +467,8 @@
 								</p>
 								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
-									<a
-										href={config.telegramUrl}
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+									<a href={config.telegramUrl}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="btn-primary project-btn glass"
@@ -551,8 +552,8 @@
 										<strong>{t.portfolio.featureLabel}</strong>
 										{data.feature}
 									</p>
-									<a
-										href={p.link}
+									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
+									<a href={p.link}
 										target="_blank"
 										rel="noopener noreferrer"
 										class="btn-primary project-btn glass"
@@ -612,8 +613,8 @@
 		<!-- Bottom right buttons -->
 		<div class="bottom-right-controls">
 			<ContactDropdown isIconMode={true}>
-				<a
-					href={config.telegramUrl}
+				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
+				<a href={config.telegramUrl}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="glass-icon"
