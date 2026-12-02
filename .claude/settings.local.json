@@ -1,0 +1,11 @@
+{
+	"permissions": {
+		"allow": [
+			"Bash(npm run *)",
+			"Bash(node ct-temp.mjs)",
+			"Bash(rm -f ct-temp.mjs)",
+			"Bash(rm -f .claude/launch.json)",
+			"Bash(git check-ignore *)"
+		]
+	}
+}
