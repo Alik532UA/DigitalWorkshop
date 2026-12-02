@@ -73,8 +73,14 @@ export default defineConfig({
 	build: {
 		rolldownOptions: {
 			output: {
-				manualChunks(id) {
-					return id.includes('/src/lib/i18n/locales/') ? 'locales' : undefined;
+				codeSplitting: {
+					groups: [
+						{
+							name: 'locales',
+							test: /[\\/]src[\\/]lib[\\/]i18n[\\/]locales[\\/]/,
+							priority: 10
+						}
+					]
 				}
 			}
 		}

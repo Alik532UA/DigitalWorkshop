@@ -161,6 +161,7 @@ const workflows = existsSync(join(ROOT, '.github/workflows'))
  */
 const NOT_A_GATE: Readonly<Record<string, string>> = {
 	'npm ci': 'встановлення залежностей',
+	'npm ci --ignore-scripts': 'встановлення залежностей без install-скриптів',
 	'npx playwright install --with-deps chromium': 'встановлення браузера для e2e',
 	'npm run build': 'збірка; вердикт по ній дають check:build і git diff нижче'
 };
