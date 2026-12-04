@@ -96,7 +96,12 @@ export const storage = {
 	},
 
 	setJSON(key: string, value: unknown): boolean {
-		return this.set(key, JSON.stringify(value));
+		try {
+			const raw = JSON.stringify(value);
+			return typeof raw === 'string' && this.set(key, raw);
+		} catch {
+			return false;
+		}
 	}
 };
 

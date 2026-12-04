@@ -91,6 +91,19 @@ describe('storage', () => {
 		expect(storage.setJSON('k', { a: 1 })).toBe(false);
 	});
 
+	it('несеріалізовані значення не викидають виняток і не записуються', async () => {
+		const mock = makeStorage();
+		vi.stubGlobal('localStorage', mock);
+		const { storage } = await import('./storage');
+		const cyclic: { self?: unknown } = {};
+		cyclic.self = cyclic;
+
+		expect(storage.setJSON('cyclic', cyclic)).toBe(false);
+		expect(storage.setJSON('bigint', 1n)).toBe(false);
+		expect(storage.setJSON('undefined', undefined)).toBe(false);
+		expect(mock.length).toBe(0);
+	});
+
 	it('сховище, яке кидає на читанні, вимикається, а не кидає далі', async () => {
 		vi.stubGlobal(
 			'localStorage',

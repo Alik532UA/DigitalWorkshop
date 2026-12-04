@@ -59,7 +59,7 @@ describe('міграція ключів без префікса', () => {
 		expect(keysOf(mock)).toEqual(['theme']);
 	});
 
-	it('успадкований ключ переїжджає під префікс, а старий зникає', async () => {
+	it('успадковані ключі копіюються, а спільні оригінали зберігаються', async () => {
 		const mock = makeStorage();
 		vi.stubGlobal('localStorage', mock);
 		mock.setItem('theme', 'light');
@@ -69,8 +69,8 @@ describe('міграція ключів без префікса', () => {
 
 		expect(mock.getItem(`${PREFIX}theme`)).toBe('light');
 		expect(mock.getItem(`${PREFIX}lang`)).toBe('ja');
-		expect(mock.getItem('theme'), 'ключ без префікса лишився на спільному origin').toBeNull();
-		expect(mock.getItem('lang')).toBeNull();
+		expect(mock.getItem('theme')).toBe('light');
+		expect(mock.getItem('lang')).toBe('ja');
 	});
 
 	it('значення, яке вже є під префіксом, не перетирається успадкованим', async () => {
@@ -82,7 +82,7 @@ describe('міграція ключів без префікса', () => {
 		await runMigration();
 
 		expect(mock.getItem(`${PREFIX}theme`), 'новіший вибір користувача втрачено').toBe('colorful');
-		expect(mock.getItem('theme')).toBeNull();
+		expect(mock.getItem('theme')).toBe('light');
 	});
 
 	it('ключі чужих застосунків на спільному origin не чіпаються', async () => {
