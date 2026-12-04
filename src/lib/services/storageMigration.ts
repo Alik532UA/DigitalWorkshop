@@ -1,7 +1,8 @@
 import { browser } from '$app/env';
 import { logService } from '#lib/services/logService.svelte.ts';
+import { STORAGE_PREFIX } from './storagePrefix';
 
-const PREFIX = 'digitalworkshop_';
+const PREFIX = STORAGE_PREFIX;
 const MIGRATION_KEY = 'migrated_to_v5';
 
 /** Ключі, які до появи префікса лежали в кореневому просторі спільного origin. */

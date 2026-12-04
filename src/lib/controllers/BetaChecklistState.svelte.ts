@@ -98,13 +98,16 @@ export const tidOf = (id: string): string => id.replace(/_/g, '-');
  */
 const VOTES: readonly Vote[] = ['ok', 'fail', 'unclear', 'skip'];
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
 function readMarks(): Record<string, Mark> {
-	const raw = storage.getJSON<unknown>(STORAGE_KEY);
-	if (typeof raw !== 'object' || raw === null) return {};
+	const raw = storage.getJSON(STORAGE_KEY, isRecord);
+	if (!raw) return {};
 
 	const known = new Set(BETA_CHECKS.map((check) => check.id));
 	const out: Record<string, Mark> = {};
-	for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+	for (const [id, value] of Object.entries(raw)) {
 		if (!known.has(id)) continue;
 		if (typeof value === 'object' && value !== null) {
 			const m = value as Record<string, unknown>;

@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { STORAGE_PREFIX } from './storagePrefix';
 
 /**
  * Експортований, бо він потрібен не лише тут: аварійне скидання фільтрує ним
@@ -6,17 +7,17 @@ import { browser } from '$app/env';
  * джерела для однієї назви, а розходяться вони тихо — кеші просто лишилися б
  * нечищеними (STORAGE-NAMESPACE-v8 § Крок 5).
  */
-export const PREFIX = 'digitalworkshop_';
+export const PREFIX = STORAGE_PREFIX;
 
 /**
  * Фасад Web Storage (STORAGE-NAMESPACE-v8, Крок 1).
  *
  * Дві властивості, і жодна з них не косметична:
  *
- *  1. **Префікс.** Origin `alik532ua.github.io` спільний із CV, as5.odesa.ua,
- *     MindStep і Slovko. Ключ без префікса — це чужі дані, а `clear()` без
- *     нього — їх знищення. Тому `clear()` перебирає ключі й ніколи не викликає
- *     `localStorage.clear()`.
+ *  1. **Префікс.** Зараз застосунок має окремий власний origin, але префікс
+ *     зберігає ізоляцію під час локальної розробки та можливого спільного
+ *     розміщення. `clear()` перебирає лише ключі активного середовища й ніколи
+ *     не викликає `localStorage.clear()`.
  *  2. **Фасад не кидає.** До 2026-08-16 `setItem` викликався голим. У
  *     приватному режимі Safari та при вичерпаній квоті він кидає
  *     `QuotaExceededError` — і виняток летів у код, який просто зберігав тему
@@ -83,16 +84,20 @@ export const storage = {
 		}
 	},
 
-	getJSON<T>(key: string): T | null {
+	getJSON<T>(key: string, validate: (value: unknown) => value is T): T | null {
 		const raw = this.get(key);
 		if (raw === null) return null;
+
+		let value: unknown;
 		try {
-			return JSON.parse(raw) as T;
+			value = JSON.parse(raw);
 		} catch {
 			// Зіпсоване значення дорівнює відсутньому: інакше один поламаний
 			// ключ ламав би екран, на якому його читають.
 			return null;
 		}
+
+		return validate(value) ? value : null;
 	},
 
 	setJSON(key: string, value: unknown): boolean {

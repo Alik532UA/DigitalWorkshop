@@ -34,16 +34,21 @@ const quotaExceeded = () => {
 	throw new DOMException('quota', 'QuotaExceededError');
 };
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
 /** Ключі мока в порядку вставки — зручніше, ніж крутити `key(i)` в кожному тесті. */
 const keysOf = (mock: Storage) => [...Array(mock.length).keys()].map((i) => mock.key(i) as string);
 
 describe('storage', () => {
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 	});
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('перевірка жива: мок сховища працює як сховище', () => {
@@ -56,13 +61,20 @@ describe('storage', () => {
 	it('усі ключі отримують префікс проєкту', async () => {
 		const mock = makeStorage();
 		vi.stubGlobal('localStorage', mock);
-		const { storage } = await import('./storage');
+		const { storage, PREFIX } = await import('./storage');
 
 		storage.set('theme', 'dark');
 
 		expect(mock.getItem('theme'), 'ключа без префікса існувати не має').toBeNull();
-		expect(keysOf(mock)).toEqual(['digitalworkshop_theme']);
+		expect(keysOf(mock)).toEqual([`${PREFIX}theme`]);
 		expect(storage.get('theme')).toBe('dark');
+	});
+
+	it('uses an isolated namespace in a development environment', async () => {
+		vi.stubEnv('VITE_ENV', 'dev');
+		const { PREFIX } = await import('./storage');
+
+		expect(PREFIX).toBe('digitalworkshop-dev_');
 	});
 
 	it('clear() не чіпає ключі сусіднього застосунку', async () => {
@@ -126,7 +138,18 @@ describe('storage', () => {
 		const { storage } = await import('./storage');
 
 		storage.set('cfg', '{зламано');
-		expect(storage.getJSON('cfg')).toBeNull();
+		expect(storage.getJSON('cfg', isRecord)).toBeNull();
+	});
+
+	it('JSON must pass its caller-provided type guard', async () => {
+		vi.stubGlobal('localStorage', makeStorage());
+		const { storage } = await import('./storage');
+
+		storage.set('cfg', '{"a":1}');
+		expect(storage.getJSON('cfg', isRecord)).toEqual({ a: 1 });
+		expect(
+			storage.getJSON('cfg', (value): value is string => typeof value === 'string')
+		).toBeNull();
 	});
 
 	it('sessionStorage-фасад так само з префіксом і так само не кидає', async () => {
@@ -157,11 +180,13 @@ describe('storage без браузера (SSR і prerender)', () => {
 	beforeEach(() => {
 		vi.resetModules();
 		vi.doMock('$app/environment', () => ({ browser: false, dev: false }));
+		vi.stubEnv('VITE_ENV', 'prod');
 	});
 
 	afterEach(() => {
 		vi.doUnmock('$app/environment');
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('жоден метод не звертається до сховища й не кидає', async () => {
@@ -180,7 +205,7 @@ describe('storage без браузера (SSR і prerender)', () => {
 
 		expect(storage.get('theme')).toBeNull();
 		expect(storage.set('theme', 'dark')).toBe(false);
-		expect(storage.getJSON('cfg')).toBeNull();
+		expect(storage.getJSON('cfg', isRecord)).toBeNull();
 		expect(() => storage.remove('theme')).not.toThrow();
 		expect(() => storage.clear()).not.toThrow();
 	});

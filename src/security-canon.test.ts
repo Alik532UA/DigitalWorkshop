@@ -144,20 +144,16 @@ describe('скрипт першого кадру', () => {
 	});
 
 	/**
-	 * STORAGE-NAMESPACE-v8, Крок 6: скрипт не може імпортувати фасад, тож
-	 * префікс живе тут другою копією. Розійтися вони можуть лише мовчки —
-	 * тема просто перестане відновлюватися.
+	 * app.html не може імпортувати фасад, тож бере значення з meta, яке layout
+	 * формує з того самого джерела, що й storage service.
 	 */
-	it('читає ключ із тим самим префіксом, що й фасад', () => {
-		const prefix = readFileSync('src/lib/services/storage.ts', 'utf8').match(
-			/const PREFIX = '([^']+)'/
-		)?.[1];
+	it('читає префікс середовища з метаданих layout', () => {
+		const layout = readFileSync('src/routes/+layout.svelte', 'utf8');
+		const prefixModule = readFileSync('src/lib/services/storagePrefix.ts', 'utf8');
 
-		expect(prefix, 'префікса у фасаді не знайдено').toBeTruthy();
-		expect(
-			appHtml.includes(`'${prefix}'`),
-			`app.html не використовує префікс фасаду «${prefix}» — тема читалася б із чужого ключа`
-		).toBe(true);
+		expect(prefixModule).toContain("export const PROJECT_PREFIX = 'digitalworkshop_'");
+		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
+		expect(appHtml).toContain('meta[name="storage-prefix"]');
 	});
 
 	/**

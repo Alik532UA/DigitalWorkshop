@@ -30,7 +30,14 @@
 		<script>
 			(function () {
 				try {
-					const PREFIX = 'digitalworkshop_';
+					const prefixMeta = document.querySelector('meta[name="storage-prefix"]');
+					const isLocal =
+						window.location.hostname === 'localhost' ||
+						window.location.hostname === '127.0.0.1' ||
+						window.location.hostname === '[::1]';
+					const PREFIX =
+						prefixMeta?.getAttribute('content') ??
+						(isLocal ? 'digitalworkshop-dev_' : 'digitalworkshop_');
 					// Список, а не будь-який рядок: у сховищі може лежати сміття,
 					// записане з ?theme= до того, як параметр почали перевіряти.
 					// Тоді на першому кадрі ставився неіснуючий data-theme, під який

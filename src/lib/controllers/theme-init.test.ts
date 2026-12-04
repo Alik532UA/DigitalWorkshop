@@ -61,12 +61,14 @@ async function newThemeState() {
 describe('початкова тема', () => {
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 		window.history.replaceState({}, '', '/');
 		document.documentElement.removeAttribute('data-theme');
 	});
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('перевірка жива: мок matchMedia віддає задану схему й приймає підписку', () => {
@@ -151,11 +153,13 @@ describe('початкова тема', () => {
 describe('синхронізація зі схемою ОС', () => {
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 		window.history.replaceState({}, '', '/');
 	});
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('зміна схеми ОС перемикає тему, доки вибору немає', async () => {

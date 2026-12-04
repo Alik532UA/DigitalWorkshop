@@ -46,10 +46,12 @@ describe('міграція ключів без префікса', () => {
 		// відмовило» на всю сесію — без скидання модулів тест на відмову
 		// вимкнув би сховище для решти файлу.
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 	});
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('перевірка жива: мок сховища працює як сховище', () => {
@@ -172,6 +174,7 @@ describe('міграція без браузера (SSR і prerender)', () => {
 	afterEach(() => {
 		vi.doUnmock('$app/environment');
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('до сховища не звертається взагалі', async () => {

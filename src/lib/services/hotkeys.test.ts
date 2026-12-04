@@ -57,9 +57,6 @@ function makeStorage(seed: Record<string, string> = {}): Storage {
 	} as Storage;
 }
 
-/** Префікс додає фасад (STORAGE-NAMESPACE-v8): origin спільний із сусідніми сайтами. */
-const PREFIXED_KEY = 'digitalworkshop_hotkeys';
-
 const press = (code: string): KeyboardEvent =>
 	({ code, ctrlKey: false, metaKey: false, altKey: false, target: null }) as KeyboardEvent;
 
@@ -83,19 +80,22 @@ type HotkeysModule = typeof import('./hotkeys.svelte');
 async function load(seed: Record<string, string> = {}): Promise<{
 	mod: HotkeysModule;
 	mock: Storage;
+	prefixedKey: string;
 }> {
 	vi.resetModules();
 	const mock = makeStorage(seed);
 	vi.stubGlobal('localStorage', mock);
-	return { mod: await import('./hotkeys.svelte'), mock };
+	const { PREFIX } = await import('./storage');
+	return { mod: await import('./hotkeys.svelte'), mock, prefixedKey: `${PREFIX}hotkeys` };
 }
 
 describe('вимикач скорочень (HOTKEYS-v8 § 3, WCAG SC 2.1.4)', () => {
 	let mod: HotkeysModule;
 	let mock: Storage;
+	let prefixedKey: string;
 
 	beforeEach(async () => {
-		({ mod, mock } = await load());
+		({ mod, mock, prefixedKey } = await load());
 	});
 
 	afterEach(() => {
@@ -124,14 +124,14 @@ describe('вимикач скорочень (HOTKEYS-v8 § 3, WCAG SC 2.1.4)', (
 
 	it('вибір записується під ключем із префіксом проєкту', () => {
 		mod.hotkeys.set(false);
-		expect(mock.getItem(PREFIXED_KEY)).toBe('0');
+		expect(mock.getItem(prefixedKey)).toBe('0');
 
 		mod.hotkeys.set(true);
-		expect(mock.getItem(PREFIXED_KEY)).toBe('1');
+		expect(mock.getItem(prefixedKey)).toBe('1');
 	});
 
 	it('вибір переживає перезавантаження', async () => {
-		const { mod: restarted } = await load({ [PREFIXED_KEY]: '0' });
+		const { mod: restarted } = await load({ [prefixedKey]: '0' });
 		expect(restarted.hotkeys.enabled, 'вимикач, який доводиться ставити щоразу, — не вимикач').toBe(
 			false
 		);
@@ -141,7 +141,7 @@ describe('вимикач скорочень (HOTKEYS-v8 § 3, WCAG SC 2.1.4)', (
 	it('?hotkeys=off вимикає, ?hotkeys=on вмикає, інше не чіпає', () => {
 		mod.hotkeys.applyParam('off');
 		expect(mod.hotkeys.enabled).toBe(false);
-		expect(mock.getItem(PREFIXED_KEY), 'вибір з адреси мусить запам`ятатися').toBe('0');
+		expect(mock.getItem(prefixedKey), 'вибір з адреси мусить запам`ятатися').toBe('0');
 
 		mod.hotkeys.applyParam('on');
 		expect(mod.hotkeys.enabled).toBe(true);

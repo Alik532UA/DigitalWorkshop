@@ -19,7 +19,11 @@
 | base path                              | `''`                                                  |
 | Порт dev-сервера                       | 5198 (`.claude/launch.json` цього репозиторію)        |
 | Спільний origin з іншими застосунками? | **ні** (окремий домен; префікси нижче збережено)      |
-| PROJECT_PREFIX                         | `digitalworkshop_`                                    |
+| Префікс сховища                        | prod `digitalworkshop_`; dev `digitalworkshop-dev_`   |
+
+`VITE_ENV` задає назву середовища; без нього Vite використовує `dev` у dev-сервері
+та `prod` у production-збірці. Першокадровий скрипт бере той самий префікс із
+метаданих layout.
 
 ## Реєстр префіксів на спільному origin
 

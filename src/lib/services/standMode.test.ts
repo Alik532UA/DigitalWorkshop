@@ -42,6 +42,7 @@ describe('standMode service', () => {
 
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 		mockStorage = makeStorage();
 		vi.stubGlobal('localStorage', mockStorage);
 		stubViewport({ coarse: false, width: 1280 });
@@ -49,6 +50,7 @@ describe('standMode service', () => {
 
 	afterEach(() => {
 		vi.unstubAllGlobals();
+		vi.unstubAllEnvs();
 	});
 
 	it('buildQrTargetUrl зберігає вкладку й слайд, але прибирає службові параметри', async () => {

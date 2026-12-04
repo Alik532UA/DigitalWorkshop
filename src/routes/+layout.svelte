@@ -21,6 +21,7 @@
 	import { createKeySequence } from '#lib/services/keySequence.ts';
 	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '#lib/services/resetService.ts';
 	import { webVitals } from '#lib/controllers/webVitals.svelte.ts';
+	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 	import Header from '#lib/components/layout/Header.svelte';
 	import SEO from '#lib/components/layout/SEO.svelte';
 	import FooterSection from '#lib/components/layout/FooterSection.svelte';
@@ -197,6 +198,10 @@
 		resetSequence.reset();
 	});
 </script>
+
+<svelte:head>
+	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+</svelte:head>
 
 <svelte:window onkeydown={handleServiceGesture} />
 
