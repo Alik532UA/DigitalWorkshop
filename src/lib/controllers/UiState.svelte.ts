@@ -34,6 +34,16 @@ export function isTheme(value: unknown): value is ThemeType {
 	return typeof value === 'string' && themeOrder.includes(value as ThemeType);
 }
 
+export const THEME_SCHEME: Readonly<Record<ThemeType, 'only light' | 'dark'>> = {
+	dark: 'dark',
+	light: 'only light',
+	colorful: 'only light'
+};
+
+export function themeFirstFrame(storagePrefix: string) {
+	return { key: `${storagePrefix}theme`, scheme: THEME_SCHEME };
+}
+
 const tabDefaultBackgrounds: Record<TabType, 1 | 2 | 3> = {
 	website: 3, // Shapes
 	apps: 3, // Shapes

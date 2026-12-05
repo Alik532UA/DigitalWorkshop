@@ -29,30 +29,19 @@
 	     згенерований SvelteKit блок. -->
 		<script>
 			(function () {
+				var meta = document.querySelector('meta[name="theme-first-frame"]');
+				if (!meta) return;
+				var data = JSON.parse(meta.getAttribute('content'));
+				var saved = null;
 				try {
-					const prefixMeta = document.querySelector('meta[name="storage-prefix"]');
-					const isLocal =
-						window.location.hostname === 'localhost' ||
-						window.location.hostname === '127.0.0.1' ||
-						window.location.hostname === '[::1]';
-					const PREFIX =
-						prefixMeta?.getAttribute('content') ??
-						(isLocal ? 'digitalworkshop-dev_' : 'digitalworkshop_');
-					// Список, а не будь-який рядок: у сховищі може лежати сміття,
-					// записане з ?theme= до того, як параметр почали перевіряти.
-					// Тоді на першому кадрі ставився неіснуючий data-theme, під який
-					// немає жодного правила — сторінка малювалася без теми взагалі.
-					const THEMES = ['dark', 'light', 'colorful'];
-					const saved = localStorage.getItem(PREFIX + 'theme');
-					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-					const theme = THEMES.indexOf(saved) !== -1 ? saved : prefersDark ? 'dark' : 'light';
-					document.documentElement.setAttribute('data-theme', theme);
-					const meta = document.querySelector('meta[name="color-scheme"]');
-					// `only light`, а не `light dark`: мета-тег мусить збігатися зі звуженням у
-					// CSS, інакше сторінка оголошує себе світлою-без-темної й Android Chrome
-					// перемальовує її своєю Auto Dark Theme (UI-UX-v9 `UIUX-ONLY-LIGHT`).
-					if (meta) meta.setAttribute('content', theme === 'dark' ? 'dark' : 'only light');
-				} catch (e) {}
+					saved = localStorage.getItem(data.key);
+				} catch (error) {
+					// log-exempt: first-frame storage can be blocked before the app logger loads.
+				}
+				if (!Object.prototype.hasOwnProperty.call(data.scheme, saved)) return;
+				document.documentElement.setAttribute('data-theme', saved);
+				var colorScheme = document.querySelector('meta[name="color-scheme"]');
+				if (colorScheme) colorScheme.setAttribute('content', data.scheme[saved]);
 			})();
 		</script>
 	</head>

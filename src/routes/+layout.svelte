@@ -6,7 +6,8 @@
 		getTabs,
 		getTheme,
 		getBackground,
-		getMenu
+		getMenu,
+		themeFirstFrame
 	} from '#lib/controllers/UiState.svelte.ts';
 	import { setLanguageState } from '#lib/i18n/LanguageState.svelte.ts';
 	import { page, updated } from '$app/state';
@@ -80,6 +81,7 @@
 	const { tabs, theme, background, menu } = setUiState();
 
 	let { children } = $props();
+	const firstFrame = themeFirstFrame(STORAGE_PREFIX);
 
 	// Fires on the initial load too, so this covers both the first view and the
 	// client-side move between / and the archive route.
@@ -200,7 +202,7 @@
 </script>
 
 <svelte:head>
-	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+	<meta name="theme-first-frame" content={JSON.stringify(firstFrame)} />
 </svelte:head>
 
 <svelte:window onkeydown={handleServiceGesture} />

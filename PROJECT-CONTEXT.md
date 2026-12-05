@@ -22,8 +22,8 @@
 | Префікс сховища                        | prod `digitalworkshop_`; dev `digitalworkshop-dev_`   |
 
 `VITE_ENV` задає назву середовища; без нього Vite використовує `dev` у dev-сервері
-та `prod` у production-збірці. Першокадровий скрипт бере той самий префікс із
-метаданих layout.
+та `prod` у production-збірці. Скрипт першого кадру отримує повний ключ і мапу
+кольорової схеми з `theme-first-frame` метаданих layout.
 
 ## Реєстр префіксів на спільному origin
 

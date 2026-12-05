@@ -147,13 +147,15 @@ describe('скрипт першого кадру', () => {
 	 * app.html не може імпортувати фасад, тож бере значення з meta, яке layout
 	 * формує з того самого джерела, що й storage service.
 	 */
-	it('читає префікс середовища з метаданих layout', () => {
+	it('читає ключ першого кадру з метаданих layout', () => {
 		const layout = readFileSync('src/routes/+layout.svelte', 'utf8');
 		const prefixModule = readFileSync('src/lib/services/storagePrefix.ts', 'utf8');
 
 		expect(prefixModule).toContain("export const PROJECT_PREFIX = 'digitalworkshop_'");
-		expect(layout).toContain('<meta name="storage-prefix" content={STORAGE_PREFIX} />');
-		expect(appHtml).toContain('meta[name="storage-prefix"]');
+		expect(layout).toContain('themeFirstFrame(STORAGE_PREFIX)');
+		expect(layout).toContain('<meta name="theme-first-frame" content={JSON.stringify(firstFrame)} />');
+		expect(appHtml).toContain('meta[name="theme-first-frame"]');
+		expect(appHtml).toContain('localStorage.getItem(data.key)');
 	});
 
 	/**

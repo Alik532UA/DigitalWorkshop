@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { isTheme } from './UiState.svelte';
+import { isTheme, themeFirstFrame } from './UiState.svelte';
 
 /**
  * SECURITY-v8 § 1.3 — зовнішнє значення теми відкидається, а не підставляється.
@@ -36,37 +36,25 @@ describe('тема з зовнішнього джерела', () => {
 });
 
 /**
- * Інлайн-скрипт першого кадру в `app.html` — ОКРЕМИЙ шлях до того самого
- * атрибута, і `isTheme()` він не бачить: він виконується до будь-якого модуля.
- * Тому список там свій, і цей тест стежить, щоб він не розійшовся з типом.
+ * Інлайн-скрипт першого кадру працює до модулів, тому бере ключ і мапу теми
+ * з метаданих layout та не дублює перелік тем.
  */
 describe('інлайн-скрипт першого кадру (app.html)', () => {
 	const html = readFileSync('src/app.html', 'utf8');
 
-	it('звіряє збережену тему зі списком, а не бере будь-який рядок', () => {
-		expect(
-			/THEMES\s*=\s*\[[^\]]*\]/.test(html),
-			'у скрипті немає переліку тем — на першому кадрі знову ставиться будь-що'
-		).toBe(true);
-		expect(
-			/THEMES\.indexOf\(\s*saved\s*\)/.test(html),
-			'перелік є, але збережене значення з ним не звіряється'
-		).toBe(true);
+	it('читає ключ і схему теми з метаданих, не складаючи ключ у скрипті', () => {
+		expect(html).toContain('meta[name="theme-first-frame"]');
+		expect(html).toContain('localStorage.getItem(data.key)');
+		expect(html).toContain('Object.prototype.hasOwnProperty.call(data.scheme, saved)');
+		expect(html).not.toContain('const THEMES =');
 	});
 
-	it('перелік у скрипті збігається з типом ThemeType', () => {
-		const listed = (html.match(/THEMES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '')
-			.split(',')
-			.map((s) => s.trim().replace(/^['"]|['"]$/g, ''))
-			.filter(Boolean);
-
-		expect(listed.length, 'перелік порожній').toBeGreaterThan(0);
-		for (const theme of listed) {
-			expect(isTheme(theme), `«${theme}» є у скрипті, але не є валідною темою`).toBe(true);
+	it('metadata scheme matches the ThemeType guard', () => {
+		const firstFrame = themeFirstFrame('digitalworkshop-dev_');
+		expect(Object.keys(firstFrame.scheme).sort()).toEqual(['colorful', 'dark', 'light']);
+		for (const theme of Object.keys(firstFrame.scheme)) {
+			expect(isTheme(theme), `«${theme}» у схемі не є валідною темою`).toBe(true);
 		}
-		// Зворотний бік: тема, якої в скрипті немає, на першому кадрі втрачається.
-		for (const theme of ['dark', 'light', 'colorful']) {
-			expect(listed, `«${theme}» відсутня у скрипті першого кадру`).toContain(theme);
-		}
+		expect(firstFrame.key).toBe('digitalworkshop-dev_theme');
 	});
 });
