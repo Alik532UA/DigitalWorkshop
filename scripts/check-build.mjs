@@ -66,7 +66,11 @@ function readSource(file, re, what) {
 const ROUTING = 'src/lib/i18n/routing.ts';
 const SEO_COMPONENT = 'src/lib/components/layout/SEO.svelte';
 
-const SITE_ORIGIN = readSource(SEO_COMPONENT, /const SITE_ORIGIN = ['"]([^'"]+)['"]/, 'SITE_ORIGIN');
+const SITE_ORIGIN = readSource(
+	SEO_COMPONENT,
+	/const SITE_ORIGIN = ['"]([^'"]+)['"]/,
+	'SITE_ORIGIN'
+);
 const BASE = readSource('vite.config.ts', /base:\s*['"]([^'"]*)['"]/, 'paths.base');
 const SITE_ROOT = `${SITE_ORIGIN}${BASE}`;
 
@@ -104,14 +108,9 @@ const ARCHIVE = '2026-04';
  * й на `<title>`, і найслабше покритою стала б саме та сторінка, якою
  * користуються тестувальники.
  */
-const HIDDEN_ROUTES = readSource(
-	ROUTING,
-	/HIDDEN_ROUTES: readonly string\[\] = \[([^\]]+)\]/,
-	'HIDDEN_ROUTES'
-)
-	.split(',')
-	.map((s) => s.trim().replace(/^["']|["']$/g, ''))
-	.filter(Boolean);
+const HIDDEN_ROUTES = Object.values(
+	JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf8'))
+);
 
 const hiddenFile = (route) => `${BUILD}/${route}/index.html`;
 const isHiddenFile = (file) => HIDDEN_ROUTES.some((route) => file === hiddenFile(route));

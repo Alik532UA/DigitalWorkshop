@@ -292,6 +292,10 @@ export class BetaChecklistState {
 		return { done, total: BETA_CHECKS.length };
 	}
 
+	get staleCount(): number {
+		return Object.values(this.marks).filter((mark) => mark.version !== CURRENT_VERSION).length;
+	}
+
 	get version(): string {
 		return CURRENT_VERSION;
 	}

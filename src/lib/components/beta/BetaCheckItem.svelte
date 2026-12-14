@@ -20,10 +20,11 @@
 		state: BetaChecklistState;
 		/** Номер у списку — наскрізний по ВКЛАДЦІ, не по рівню (§ 2.2). */
 		number: number;
+		isUk: boolean;
 		pick: (text: Localized) => string;
 	}
 
-	let { check, state, number, pick }: Props = $props();
+	let { check, state, number, isUk, pick }: Props = $props();
 
 	const mark = $derived(state.markOf(check.id));
 
@@ -57,6 +58,19 @@
 	</div>
 
 	<p class="beta-item-text" data-testid="beta-check-{tid}-text">{pick(check.text)}</p>
+
+	{#if check.steps}
+		{@const steps = isUk ? check.steps.uk : check.steps.en}
+		<ol
+			class="beta-steps"
+			aria-label={pick(BETA_UI.stepsLabel)}
+			data-testid="beta-check-{tid}-list"
+		>
+			{#each steps as step, i (`${check.id}-step-${i}`)}
+				<li>{step}</li>
+			{/each}
+		</ol>
+	{/if}
 
 	{#if check.coverage === 'covered' && check.test}
 		<!-- Файл тесту видно на місці (§ 8.7): коли тут щось ламається, зрозуміло,
@@ -149,6 +163,17 @@
 	.beta-item-text {
 		margin: 0.6rem 0 0;
 		line-height: 1.6;
+	}
+
+	.beta-steps {
+		margin: 0.55rem 0 0;
+		padding-left: 1.25rem;
+		font-size: 0.9rem;
+		line-height: 1.5;
+		color: var(--text-secondary);
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
 	}
 
 	.beta-item-test {

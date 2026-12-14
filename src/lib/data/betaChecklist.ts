@@ -33,6 +33,11 @@ export interface Localized {
 	en: string;
 }
 
+export interface LocalizedSteps {
+	uk: readonly string[];
+	en: readonly string[];
+}
+
 /**
  * Чи може цей пункт перевірити машина.
  *
@@ -67,6 +72,7 @@ export interface BetaCheck {
 	/** Розділ у межах вкладки. Непорожній: пункт мусить кудись належати. */
 	category: Localized;
 	text: Localized;
+	steps?: LocalizedSteps;
 	coverage: Coverage;
 	/** Обов'язковий для `covered`, заборонений для решти. */
 	test?: string;
@@ -152,6 +158,18 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: "На комп'ютері наведіть курсор на кнопку теми, якою ЗАРАЗ не користуєтесь, і нічого не чіпайте. Сторінка мусить показати цю тему цілком, а щойно курсор піде — повернутися до попередньої. Самі кнопки мусять бути пофарбовані кожна під СВОЮ тему, а не всі під поточну.",
 			en: 'On a desktop, hover the button of a theme you are NOT using and touch nothing. The page must show that theme in full and return to the previous one as soon as the pointer leaves. The buttons themselves must each be coloured in THEIR OWN theme, not all in the current one.'
 		},
+		steps: {
+			uk: [
+				'Відкрийте сторінку «/2026-04/» та натисніть кнопку налаштувань (шестірня) у верхній шапці.',
+				'Зверніть увагу на три кнопки в групі «Тема»: кожна має бути пофарбована у кольори власної теми.',
+				'Наведіть курсор миші на неактивну кнопку теми без натискання і заберіть курсор, перевіряючи повернення попередньої теми.'
+			],
+			en: [
+				'Open the «/2026-04/» page and press the settings (gear) button in the top header.',
+				'Check that each of the three buttons under «Theme» is styled in its own theme colours.',
+				'Hover an inactive theme button without clicking, then move the pointer away to confirm the previous theme returns.'
+			]
+		},
 		coverage: 'manual'
 	},
 	{
@@ -161,6 +179,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: 'Перемкніть тему тричі підряд: темна, світла, кольорова. У кожній із трьох прочитайте дрібний сірий текст під заголовками — жоден напис не мусить зливатися з тлом.',
 			en: 'Switch the theme three times over: dark, light, colourful. In each one read the small grey text under the headings — no text may blend into the background.'
 		},
+		steps: {
+			uk: [
+				'На сторінці «/2026-04/» відкрийте налаштування (шестірня в шапці) й по черзі оберіть темну, світлу та кольорову теми.',
+				'У кожній темі прочитайте дрібний другорядний текст під заголовками та на картках, переконуючись у достатньому контрасті.'
+			],
+			en: [
+				'On «/2026-04/» open settings (gear icon in header) and switch across dark, light, and colourful themes.',
+				'In each theme, read the secondary muted text beneath headings and cards to ensure none blends into the background.'
+			]
+		},
 		coverage: 'manual'
 	},
 	{
@@ -169,6 +197,18 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Змініть тему в системі, поки сайт відкритий і ви ще НЕ натискали кнопку теми на сторінці. Сайт мусить перемкнутися разом із системою. Після того, як ви обрали тему на сторінці самі, він більше НЕ мусить слухати систему.',
 			en: 'Change the system theme while the site is open and you have NOT yet picked a theme on the page. The site must follow the system. Once you have picked a theme yourself, it must NOT follow the system any more.'
+		},
+		steps: {
+			uk: [
+				'У чистому приватному вікні відкрийте сайт (або очистьте сховище сторінки), не чіпаючи кнопок теми.',
+				'Змініть тему оформлення в налаштуваннях ОС і перевірте, що сайт одразу підхопив зміну.',
+				'Потім виберіть іншу тему на сторінці «/2026-04/» у налаштуваннях шапки і ще раз змініть системну тему — сайт має лишитися на ручному виборі.'
+			],
+			en: [
+				'Open the site in a fresh private window without clicking any theme control.',
+				'Toggle the OS light/dark theme and verify the site follows automatically.',
+				'Pick a theme manually via header settings on «/2026-04/», then toggle the OS theme again and verify the site ignores the OS change.'
+			]
 		},
 		coverage: 'covered',
 		test: 'src/lib/controllers/theme-init.test.ts',
@@ -191,6 +231,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: 'Кільце вибору мусить бути помітним у кожній із трьох тем — і на сторінці помилки теж (додайте до адреси /такої-сторінки-немає/).',
 			en: 'The selection ring must be visible in each of the three themes — including on the error page (append /no-such-page/ to the address).'
 		},
+		steps: {
+			uk: [
+				'Перемкніть по черзі світлу, темну та кольорову теми (у налаштуваннях шапки на «/2026-04/») і пройдіться кнопками через Tab.',
+				'Додайте до адреси сайту «/такої-сторінки-немає/» та переконайтеся клавішею Tab, що рамка фокуса помітна на кнопці повернення.'
+			],
+			en: [
+				'Switch across light, dark, and colourful themes (via header settings on «/2026-04/») and Tab through controls.',
+				'Append «/no-such-page/» to the URL and press Tab to verify the focus ring on the home link.'
+			]
+		},
 		coverage: 'covered',
 		test: 'src/focus-visible.test.ts'
 	},
@@ -210,6 +260,18 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Заборонте цьому сайту зберігати дані (у Chrome: «Файли cookie та дані сайтів» → заблокувати) і перезавантажте. Сайт мусить працювати далі: мова, тема й розділи мусять перемикатися, хоча вибір і не переживе перезавантаження.',
 			en: 'Block this site from storing data (in Chrome: cookies and site data → block) and reload. The site must keep working: language, theme and sections must still switch, even though the choice will not survive a reload.'
+		},
+		steps: {
+			uk: [
+				'У параметрах сайту в адресному рядку браузера заблокуйте збереження даних/cookie й оновіть сторінку.',
+				'На головній відкрийте меню мов у правому верхньому куті, перемкніть мову та розділ у лівій колонці (або тему на «/2026-04/»).',
+				'Переконайтеся, що перемикачі працюють без помилок і зависань.'
+			],
+			en: [
+				'Block site storage/cookies in browser site settings and reload the page.',
+				'Switch language in top-right controls and sections in the side column (plus theme on «/2026-04/»).',
+				'Confirm everything switches cleanly without errors or freezes.'
+			]
 		},
 		coverage: 'covered',
 		test: 'src/lib/services/storageMigration.test.ts'
@@ -250,6 +312,18 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: 'Виберіть тему, відмінну від початкової, потім змініть мову, а тоді поверніться кнопкою «назад» у браузері. Мова мусить повернутися на попередню, а вибрана вами тема — залишитися тією, яку ви обрали.',
 			en: 'Pick a theme other than the starting one, then change the language, then press the browser Back button. The language must return to the previous one, while the theme you picked must stay the one you picked.'
 		},
+		steps: {
+			uk: [
+				'Оберіть тему, відмінну від початкової (через налаштування на «/2026-04/» або гарячою клавішею теми).',
+				'Перейдіть на головну й через меню мов у правому верхньому куті оберіть іншу мову.',
+				'Натисніть «Назад» у браузері й переконайтеся, що повернулася попередня мова, а обрана тема збереглася.'
+			],
+			en: [
+				'Select a theme different from the default.',
+				'Open the main page and switch language via the top-right language menu.',
+				'Press the browser Back button and verify the prior language returns while the selected theme stays active.'
+			]
+		},
 		coverage: 'manual'
 	},
 	{
@@ -258,6 +332,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Виберіть мову, якої ви не знаєте — наприклад японську або гебрейську. Сторінка мусить бути цією мовою ЦІЛКОМ: жодного абзацу українською чи англійською серед неї.',
 			en: 'Pick a language you do not know — Japanese or Hebrew, say. The page must be in that language ENTIRELY: not one paragraph left in Ukrainian or English.'
+		},
+		steps: {
+			uk: [
+				'На головній натисніть іконку мови у правому верхньому куті та введіть у пошуку «ja» або «he».',
+				'Оберіть знайдену мову і прогляньте заголовки, слайди й підказки: жодного абзацу українською чи англійською лишитися не має.'
+			],
+			en: [
+				'Click the language icon in the top right on the main page and search for «ja» or «he».',
+				'Select the language and inspect headings, slides, and labels to verify zero untranslated Ukrainian or English paragraphs remain.'
+			]
 		},
 		coverage: 'covered',
 		test: 'src/i18n-canon.test.ts'
@@ -291,6 +375,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: "Натисніть по черзі всі п'ять круглих значків розділів у стовпчику. Кожен мусить змінити вміст і колір підсвітки, а тло — на власне для цього розділу.",
 			en: 'Press each of the five round section icons in the column in turn. Each must change the content and the accent colour, and the background to the one belonging to that section.'
 		},
+		steps: {
+			uk: [
+				'На головній знайдіть вертикальний стовпчик із 5 круглих значків розділів.',
+				'По черзі натисніть кожен значок і переконайтеся, що змінюються текст, колір підсвітки й фон сторінки.'
+			],
+			en: [
+				'On the main page locate the vertical column of 5 round section icons.',
+				'Click each icon in turn and confirm content, accent colour, and background update per section.'
+			]
+		},
 		coverage: 'manual',
 		testid: 'sea-tab-website-btn'
 	},
@@ -311,6 +405,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Натисніть стрілку вниз, щоб пройти всі слайди розділу до останнього. На останньому стрілка вниз мусить зникнути, а не вести в порожнє.',
 			en: 'Press the down arrow to walk all the slides of a section to the last one. On the last one the down arrow must disappear rather than lead into nothing.'
+		},
+		steps: {
+			uk: [
+				'У будь-якому розділі головної натискайте кнопку зі стрілкою вниз (або гортайте вниз), доки не дійдете до останнього слайда.',
+				'Переконайтеся, що на останньому слайді стрілка вниз зникає.'
+			],
+			en: [
+				'In any section on the main page, press the down arrow button until reaching the final slide.',
+				'Confirm the down arrow disappears on the final slide.'
+			]
 		},
 		coverage: 'manual',
 		testid: 'sea-slide-next-btn',
@@ -341,6 +445,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: "Натисніть значок звуку у верхньому правому куті. Мусить з'явитися шум моря. Наведіть на значок — мусить виїхати повзунок гучності, і він мусить справді змінювати гучність.",
 			en: 'Press the sound icon in the top right. The sea should start. Hover the icon — a volume slider must slide out, and it must actually change the volume.'
 		},
+		steps: {
+			uk: [
+				'У верхньому правому куті головної сторінки натисніть значок звуку (музична нота) і переконайтеся, що почався звук моря.',
+				'Наведіть курсор на значок звуку та пересувайте повзунок гучності — гучність повинна плавно змінюватися.'
+			],
+			en: [
+				'Click the sound icon in the top-right controls on the main page and verify sea audio starts.',
+				'Hover over the icon to reveal the volume slider and drag it to confirm actual volume change.'
+			]
+		},
 		coverage: 'manual',
 		testid: 'sea-audio-btn'
 	},
@@ -350,6 +464,18 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: 'Увімкніть звук і перейдіть в іншу вкладку браузера. Звук мусить стишитися або спинитися, а не грати з вкладки, на яку ви не дивитеся. Повернетеся — мусить продовжитися.',
 			en: 'Turn the sound on and switch to another browser tab. The sound must fade or stop rather than playing from a tab you are not looking at. On return it must resume.'
+		},
+		steps: {
+			uk: [
+				'Увімкніть шум моря кнопкою звуку у правому верхньому куті.',
+				'Перемкніться на іншу вкладку браузера — звук має стихнути або зупинитися.',
+				'Поверніться на вкладку сайту і переконайтеся, що звук відновився.'
+			],
+			en: [
+				'Turn on the sea sound using the top-right audio button.',
+				'Switch to another browser tab and confirm audio fades/pauses.',
+				'Return to the site tab and confirm audio resumes.'
+			]
 		},
 		coverage: 'manual',
 		negative: true
@@ -361,6 +487,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: 'Натисніть значок мови у верхньому правому куті. Мусить відкритися список із полем пошуку; наберіть кілька літер назви мови — список мусить звузитися до неї.',
 			en: 'Press the language icon in the top right. A list with a search field must open; type a few letters of a language name and the list must narrow to it.'
 		},
+		steps: {
+			uk: [
+				'Натисніть значок мови у панелі верхнього правого кута (поруч із годинником).',
+				'У полі пошуку «Search language...» наберіть кілька літер (наприклад, «de» або «fr») і перевірте фільтрацію списку.'
+			],
+			en: [
+				'Click the language icon in the top-right toolbar.',
+				'Type a few letters (e.g. «de» or «fr») in the «Search language...» field and verify the list narrows immediately.'
+			]
+		},
 		coverage: 'manual',
 		testid: 'sea-lang-search-input'
 	},
@@ -370,6 +506,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: "Натисніть значок годинника у верхньому правому куті. Годинник мусить з'явитися поверх сторінки; потягніть його пальцем або мишею — мусить переміщатися; прокрутіть коліщатко над ним — мусить змінювати розмір.",
 			en: 'Press the clock icon in the top right. The clock must appear over the page; drag it with a finger or mouse — it must move; scroll the wheel over it — it must change size.'
+		},
+		steps: {
+			uk: [
+				'Натисніть перший значок (годинник) у верхньому правому куті головної.',
+				'Потягніть цифри годинника мишею чи пальцем по екрану, потім прокрутіть коліщатко миші над годинником для зміни розміру.'
+			],
+			en: [
+				'Click the clock icon in the top-right toolbar on the main page.',
+				'Drag the overlay clock around the viewport, then scroll the mouse wheel over it to verify resizing.'
+			]
 		},
 		coverage: 'manual',
 		testid: 'sea-clock-btn'
@@ -381,6 +527,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: "Наведіть на кнопку контактів у правому нижньому куті. Замість неї мусять з'явитися чотири значки: Telegram, Viber, WhatsApp, LinkedIn. Кожен мусить відкривати свій застосунок або сторінку.",
 			en: 'Hover the contact button in the bottom right. Four icons must appear in its place: Telegram, Viber, WhatsApp, LinkedIn. Each must open its own app or page.'
 		},
+		steps: {
+			uk: [
+				'Наведіть курсор на кнопку контактів у правому нижньому куті екрана.',
+				'Перевірте появу чотирьох значків (Telegram, Viber, WhatsApp, LinkedIn) та відкрийте кожен для перевірки посилання.'
+			],
+			en: [
+				'Hover the contact button in the bottom-right corner.',
+				'Confirm four icons appear (Telegram, Viber, WhatsApp, LinkedIn) and check each link opens its destination.'
+			]
+		},
 		coverage: 'manual',
 		testid: 'sea-contact-btn'
 	},
@@ -390,6 +546,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 		text: {
 			uk: "Дійдіть до кнопки контактів клавішею Tab і натисніть Enter. Чотири значки мусять з'явитися, і мусить бути видно, на якому з них ви стоїте. Escape мусить закрити їх і повернути вибір на кнопку.",
 			en: 'Reach the contact button with Tab and press Enter. The four icons must appear, and it must be visible which one you are on. Escape must close them and return the selection to the button.'
+		},
+		steps: {
+			uk: [
+				'Перейдіть клавішею Tab до кнопки контактів у правому нижньому куті та натисніть Enter.',
+				'Пройдіться Tab по чотирьох значках, потім натисніть Escape і перевірте повернення фокуса на початкову кнопку.'
+			],
+			en: [
+				'Tab to the bottom-right contact button and press Enter.',
+				'Tab across the four revealed icons, then press Escape and verify focus returns to the contact trigger.'
+			]
 		},
 		coverage: 'testable',
 		testid: 'sea-contact-btn'
@@ -480,6 +646,16 @@ export const BETA_CHECKS: readonly BetaCheck[] = [
 			uk: 'Натисніть кнопку розділу «Сайти» в архіві. Мусить показатися перелік проєктів картками, і кожна картка мусить мати знімок, назву й позначку технології.',
 			en: 'Press the archive section button for websites. A list of projects as cards must show, and each card must carry a screenshot, a title and a technology badge.'
 		},
+		steps: {
+			uk: [
+				'Відкрийте сторінку «/2026-04/» та натисніть «Меню» в шапці (або оберіть розділ «Сайти» в навігації архіву).',
+				'Перевірте наявність карток проєктів зі знімком, назвою та бейджем технології.'
+			],
+			en: [
+				'Open «/2026-04/», open «Menu» in the header (or select the websites section in archive nav).',
+				'Verify project cards show a screenshot, title, and technology badge.'
+			]
+		},
 		coverage: 'manual',
 		testid: 'website-cta-btn'
 	},
@@ -527,6 +703,12 @@ export const BETA_UI = {
 	},
 	build: { uk: 'Збірка', en: 'Build' },
 	marked: { uk: 'Позначено', en: 'Marked' },
+	staleCount: { uk: 'З інших збірок: {n}', en: 'From other builds: {n}' },
+	emptyTab: {
+		uk: 'Тут поки нічого — перевірок у цьому розділі ще немає.',
+		en: 'Nothing here yet — there are no checks in this tab yet.'
+	},
+	stepsLabel: { uk: 'Кроки перевірки', en: 'Verification steps' },
 	sections: { uk: 'Розділи чеклиста', en: 'Checklist sections' },
 	boundary: { uk: 'межа', en: 'boundary' },
 	staleHint: {

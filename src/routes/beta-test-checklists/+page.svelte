@@ -145,9 +145,10 @@
 		<p class="beta-intro">{pick(BETA_UI.intro)}</p>
 
 		<div class="beta-meta">
-			<span class="beta-version" data-testid="beta-version-text"
-				>{pick(BETA_UI.build)} {state.version}</span
-			>
+			<span class="beta-version" data-testid="beta-version-text">
+				{pick(BETA_UI.build)}
+				{state.version}
+			</span>
 			<button
 				type="button"
 				class="beta-lang"
@@ -161,6 +162,11 @@
 				{pick(BETA_UI.marked)}
 				{state.progress.done} / {state.progress.total}
 			</span>
+			{#if state.staleCount > 0}
+				<span class="beta-stale" data-testid="beta-stale-count">
+					{pick(BETA_UI.staleCount).replace('{n}', String(state.staleCount))}
+				</span>
+			{/if}
 		</div>
 	</header>
 
@@ -175,9 +181,9 @@
 				data-testid="beta-tab-{tab.id}-btn"
 			>
 				{pick(tab.title)}
-				<span class="beta-tab-count" data-testid="beta-tab-{tab.id}-progress-text"
-					>{progress.done}/{progress.total}</span
-				>
+				<span class="beta-tab-count" data-testid="beta-tab-{tab.id}-progress-text">
+					{progress.done}/{progress.total}
+				</span>
 			</button>
 		{/each}
 	</nav>
@@ -225,6 +231,10 @@
 		</p>
 	{/if}
 
+	{#if byLevel.length === 0}
+		<p class="beta-empty" data-testid="beta-empty-text">{pick(BETA_UI.emptyTab)}</p>
+	{/if}
+
 	{#each byLevel as { coverage, items } (coverage)}
 		<section class="beta-level" data-testid="beta-level-{coverage}-section">
 			<h3 class="beta-level-title">
@@ -236,7 +246,7 @@
 
 			<ul class="beta-list">
 				{#each items as check (check.id)}
-					<BetaCheckItem {check} {state} {pick} number={numberOf(check)} />
+					<BetaCheckItem {check} {state} {isUk} {pick} number={numberOf(check)} />
 				{/each}
 			</ul>
 		</section>
@@ -288,7 +298,7 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 38px;
+		min-height: 44px;
 		min-width: 44px;
 		padding: 0.35rem 0.85rem;
 		border: 1px solid var(--border-color);
@@ -373,7 +383,8 @@
 	}
 
 	.beta-version,
-	.beta-progress {
+	.beta-progress,
+	.beta-stale {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -385,6 +396,12 @@
 		font-variant-numeric: tabular-nums;
 		line-height: 1.2;
 		white-space: nowrap;
+	}
+
+	.beta-empty {
+		margin: 2rem 0 0;
+		color: var(--text-secondary);
+		font-style: italic;
 	}
 
 	.beta-tabs {

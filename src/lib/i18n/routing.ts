@@ -1,5 +1,6 @@
 import { resolve } from '$app/paths';
 import type { Language } from '#lib/i18n/LanguageState.svelte.ts';
+import hiddenRoutesJson from './hidden-routes.json';
 
 /**
  * Ukrainian is this site's default and lives at the bare path — it sells web
@@ -45,7 +46,7 @@ export const INDEXED_LANGUAGES: readonly Language[] = ['uk', 'en', 'en-us'];
  * б адресу, яка виглядає правильною й не працює: у шляху вона percent-кодується,
  * посилання й `robots.txt` розходяться, а в diff різниці не видно.
  */
-export const HIDDEN_ROUTES: readonly string[] = ['beta-test-checklists'];
+export const HIDDEN_ROUTES: readonly string[] = Object.values(hiddenRoutesJson);
 
 /**
  * Чи веде шлях на приховану сторінку.

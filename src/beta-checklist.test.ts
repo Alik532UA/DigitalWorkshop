@@ -335,6 +335,26 @@ describe('форма пункта (§ 5.4)', () => {
 		).toEqual([]);
 	});
 
+	it('кроки перевірки парні двома мовами, без кирилиці в англійській і з одним апострофом', () => {
+		const stepProblems: string[] = [];
+		for (const c of BETA_CHECKS) {
+			if (!c.steps) continue;
+			if (c.steps.uk.length === 0 || c.steps.uk.length !== c.steps.en.length) {
+				stepProblems.push(`${c.id}: різна або порожня кількість кроків`);
+			}
+			for (const s of c.steps.uk) {
+				if (!s.trim() || /^\s*\d+[.)]/.test(s)) stepProblems.push(`${c.id}.steps.uk`);
+				if (/[’ʼ‘]/.test(s)) stepProblems.push(`${c.id}.steps.uk апостроф`);
+			}
+			for (const s of c.steps.en) {
+				if (!s.trim() || /^\s*\d+[.)]/.test(s) || /[Ѐ-ӿ]/.test(s)) {
+					stepProblems.push(`${c.id}.steps.en`);
+				}
+			}
+		}
+		expect(stepProblems).toEqual([]);
+	});
+
 	it('в українському тексті один вид апострофа', () => {
 		// Два різні апострофи ламають пошук по чеклисту — а шукати в ньому
 		// доводиться щоразу, коли зі звіту треба знайти пункт за словом.
@@ -377,16 +397,15 @@ describe('порядок показу (§ 3)', () => {
  */
 describe('прихована сторінка (§ 4)', () => {
 	const routing = readFileSync(join(ROOT, 'src/lib/i18n/routing.ts'), 'utf8');
+	const hiddenRoutesJson = JSON.parse(
+		readFileSync(join(ROOT, 'src/lib/i18n/hidden-routes.json'), 'utf8')
+	) as Record<string, string>;
 	const robots = readFileSync(join(ROOT, 'static/robots.txt'), 'utf8');
-	const hidden = [...routing.matchAll(/HIDDEN_ROUTES[^=]*=\s*\[([^\]]*)\]/g)]
-		.flatMap(([, body]) => body.split(','))
-		.map((s) => s.trim().replace(/^["']|["']$/g, ''))
-		.filter(Boolean);
+	const hidden = Object.values(hiddenRoutesJson);
 
-	it('перелік прихованих маршрутів прочитано з routing.ts', () => {
-		expect(hidden.length, 'HIDDEN_ROUTES не знайдено — політика адрес десь інде').toBeGreaterThan(
-			0
-		);
+	it('перелік прихованих маршрутів прочитано з hidden-routes.json і підключено у routing.ts', () => {
+		expect(hidden.length, 'hidden-routes.json порожній').toBeGreaterThan(0);
+		expect(routing).toContain("from './hidden-routes.json'");
 	});
 
 	it('сторінка існує під тією назвою, яку оголошує політика', () => {
