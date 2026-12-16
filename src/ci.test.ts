@@ -641,7 +641,7 @@ const VERIFIED_ACTION_MAJORS: Readonly<
 	// Заміряно командою з повідомлення гейта:
 	// `gh api repos/actions/github-script/contents/action.yml?ref=v8` → node24.
 	// Звірено й з v9 — там те саме, тобто підйом мажора рантайму не змінить.
-	'actions/github-script': { major: 'v8', using: 'node24', checked: '2026-09-17' }
+	'actions/github-script': { major: 'v9', using: 'node24', checked: '2026-12-16' }
 };
 
 describe('рантайм кожної дії перевірений (§ 1.9)', () => {
