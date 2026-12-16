@@ -92,7 +92,7 @@
      */
 	:global(.settings-group .options button.theme-opt) {
 		border: 1px solid currentColor;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	/* Обрана лишається СВОЇХ кольорів — інакше обрана тема єдина перестала б

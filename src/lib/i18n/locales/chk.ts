@@ -54,14 +54,14 @@ export const chk: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Game mi strategic fän brain-training ren memory me spatial imagination. Fanüfan usun eu queen, kükkün traps kewe, ika filatä 'blind' mode!",
+					"Game mi strategic fän brain-training ren memory me spatial imagination. Fanüfan usun eu queen, kükkün traps kewe, ika filatä 'blind' mode",
 				tech: 'Svelte + Playwright',
 				feature: 'Game state mi watteoch me instant response ngeni user action kewe.',
 				linkText: 'Föri Game'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interactive 3D resume lon Godot 4. Kükkün, äeäni, me küna turtle we!',
+				description: 'Interactive 3D resume lon Godot 4. Kükkün, äeäni, me küna turtle we',
 				tech: 'Godot 4 (GDExtension)',
 				feature: '3D environment mi fokkun interactive lon browser.',
 				linkText: 'Föri 3D'
@@ -78,7 +78,7 @@ export const chk: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod fän Valheim mi tongeni NPC kewe rä pwäri kapas ren AI. Iei Dvergr kewe, chon amömö, me pwaka kewe repwe fiti-o me watteoch memem ren kapas kewe mi menemenoch me dynamic!',
+					'Mod fän Valheim mi tongeni NPC kewe rä pwäri kapas ren AI. Iei Dvergr kewe, chon amömö, me pwaka kewe repwe fiti-o me watteoch memem ren kapas kewe mi menemenoch me dynamic',
 				feature: 'NPC kewe äeäni artificial intelligence ren föri dialogue lon real-time.',
 				linkText: 'Nengeni lon YouTube'
 			},
@@ -129,7 +129,7 @@ export const chk: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Game kewe mi sukul usur manman kewe. Project mi tinemi seni money mi anisi ir mi tongeni kükkün pwisin ir. A küna seni VetCrew mi watteoch!',
+					'Game kewe mi sukul usur manman kewe. Project mi tinemi seni money mi anisi ir mi tongeni kükkün pwisin ir. A küna seni VetCrew mi watteoch',
 				feature: 'Sukul mi interactive ren game mi lamalam won manman kewe.',
 				linkText: 'Föri Game'
 			}

@@ -49,7 +49,7 @@ export const sq: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Lojë strategjike stërvitjeje të trurit për kujtesën dhe imagjinatën hapësinore. Lëviz si mbretëreshë, shmang kurthet, ose provo modalitetin 'të verbër'!",
+					"Lojë strategjike stërvitjeje të trurit për kujtesën dhe imagjinatën hapësinore. Lëviz si mbretëreshë, shmang kurthet, ose provo modalitetin 'të verbër'",
 				tech: 'Svelte + Playwright',
 				feature:
 					'Gjendje komplekse loje dhe përgjigje e menjëhershme ndaj veprimeve të përdoruesit.',
@@ -57,7 +57,7 @@ export const sq: Translations = {
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'CV interaktiv 3D në Godot 4. Eksploro, ndërvepro dhe gjej breshkën!',
+				description: 'CV interaktiv 3D në Godot 4. Eksploro, ndërvepro dhe gjej breshkën',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Mjedis 3D plotësisht interaktiv në shfletues.',
 				linkText: 'Eksploro në 3D'
@@ -74,7 +74,7 @@ export const sq: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Një mod për lojën Valheim që lejon disa NPC të flasin duke përdorur AI. Tani Dvergrat, tregtarët dhe korbat mund t'ju mbajnë shoqëri dhe të ngrenë moralin tuaj me biseda të gjalla, dinamike!",
+					"Një mod për lojën Valheim që lejon disa NPC të flasin duke përdorur AI. Tani Dvergrat, tregtarët dhe korbat mund t'ju mbajnë shoqëri dhe të ngrenë moralin tuaj me biseda të gjalla, dinamike",
 				feature:
 					'NPC-të përdorin inteligjencën artificiale për të gjeneruar dialogje në kohë reale.',
 				linkText: 'Shiko në YouTube'
@@ -126,7 +126,7 @@ export const sq: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Një seri lojërash edukative për kafshët. Një projekt jofitimprurës me zemër që synon të tërheqë vëmendjen tek ata që nuk mund të mbrojnë veten. Frymëzuar nga VetCrew i mahnitshëm!',
+					'Një seri lojërash edukative për kafshët. Një projekt jofitimprurës me zemër që synon të tërheqë vëmendjen tek ata që nuk mund të mbrojnë veten. Frymëzuar nga VetCrew i mahnitshëm',
 				feature: 'Mësim interaktiv përmes lojës me fokus në mirëqenien e kafshëve.',
 				linkText: 'Luaj Lojën'
 			}

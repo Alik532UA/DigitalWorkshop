@@ -48,14 +48,14 @@ export const fr: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Jeu stratégique d'entraînement cérébral pour la mémoire et l'imagination spatiale. Déplacez-vous comme une reine, évitez les pièges ou essayez le mode « aveugle » !",
+					"Jeu stratégique d'entraînement cérébral pour la mémoire et l'imagination spatiale. Déplacez-vous comme une reine, évitez les pièges ou essayez le mode « aveugle » ",
 				tech: 'Svelte + Playwright',
 				feature: "État de jeu complexe et réponse instantanée aux actions de l'utilisateur.",
 				linkText: 'Essayer le jeu'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'CV 3D interactif dans Godot 4. Explorez, interagissez et trouvez la tortue !',
+				description: 'CV 3D interactif dans Godot 4. Explorez, interagissez et trouvez la tortue ',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Environnement 3D entièrement interactif dans le navigateur.',
 				linkText: 'Explorer en 3D'
@@ -72,7 +72,7 @@ export const fr: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Un mod pour le jeu Valheim qui permet à certains PNJ de parler grâce à l'IA. Désormais, les Dvergrs, marchands et corbeaux peuvent vous tenir compagnie et vous remonter le moral avec des conversations vivantes et dynamiques !",
+					"Un mod pour le jeu Valheim qui permet à certains PNJ de parler grâce à l'IA. Désormais, les Dvergrs, marchands et corbeaux peuvent vous tenir compagnie et vous remonter le moral avec des conversations vivantes et dynamiques ",
 				feature:
 					"Les PNJ utilisent l'intelligence artificielle pour générer des dialogues en temps réel.",
 				linkText: 'Voir sur YouTube'
@@ -124,7 +124,7 @@ export const fr: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Une série de jeux éducatifs sur les animaux. Un projet personnel à but non lucratif visant à attirer l'attention sur ceux qui ne peuvent pas se protéger eux-mêmes. Inspiré par l'incroyable VetCrew !",
+					"Une série de jeux éducatifs sur les animaux. Un projet personnel à but non lucratif visant à attirer l'attention sur ceux qui ne peuvent pas se protéger eux-mêmes. Inspiré par l'incroyable VetCrew ",
 				feature: 'Apprentissage interactif par le jeu, axé sur le bien-être animal.',
 				linkText: 'Jouer'
 			}

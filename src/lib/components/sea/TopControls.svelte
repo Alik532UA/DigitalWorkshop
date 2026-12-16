@@ -381,8 +381,8 @@
 	.lang-group-label {
 		padding: 4px 8px 2px;
 		font-size: 0.66rem;
-		font-weight: 700;
-		text-transform: uppercase;
+		font-weight: 600;
+		text-transform: none;
 		letter-spacing: 0.05em;
 		color: rgba(255, 255, 255, 0.5);
 	}

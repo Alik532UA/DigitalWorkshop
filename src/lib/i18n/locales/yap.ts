@@ -56,7 +56,7 @@ export const yap: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Reb e game strategic ni fan ko maruwel u lolugen ni fan ko lem nge falfalan' u tagil. Th'aabnag bod reb e pin ni queen, siyeg e n'en nib mo'maw', ara maruwel nga rogon 'blind'!",
+					"Reb e game strategic ni fan ko maruwel u lolugen ni fan ko lem nge falfalan' u tagil. Th'aabnag bod reb e pin ni queen, siyeg e n'en nib mo'maw', ara maruwel nga rogon 'blind'",
 				tech: 'Svelte + Playwright',
 				feature:
 					"Bay e n'en nib mo'maw' ko game ma bay e fulweg nib chuchugur ko n'en ni be rin' e chon fanay.",
@@ -64,7 +64,7 @@ export const yap: Translations = {
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interactive 3D resume u Godot 4. Gay, fanay, nge guy e turtle!',
+				description: 'Interactive 3D resume u Godot 4. Gay, fanay, nge guy e turtle',
 				tech: 'Godot 4 (GDExtension)',
 				feature: "3D nib interactive u fithik' ko browser.",
 				linkText: 'Gay u 3D'
@@ -81,7 +81,7 @@ export const yap: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Reb e mod ko Valheim ni ma pi'nag boch e NPC ni ngar non gaakur ni ma fanay e AI. Chiney e Dvergr, chon monunuw', nge yaqiy e ra yog ni ngar aningeged nge k'aringeg lem rok nib fel' ni yib nga rogon e non nib fel' nge dynamic!",
+					"Reb e mod ko Valheim ni ma pi'nag boch e NPC ni ngar non gaakur ni ma fanay e AI. Chiney e Dvergr, chon monunuw', nge yaqiy e ra yog ni ngar aningeged nge k'aringeg lem rok nib fel' ni yib nga rogon e non nib fel' nge dynamic",
 				feature: "Ma fanay e NPC e AI ni ngar yoloy e non u nap'an ni riyul'.",
 				linkText: 'Guy u YouTube'
 			},
@@ -132,7 +132,7 @@ export const yap: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Reb e ta'ay ko game ko sukul ni murung'agen e gamanman. Reb e project ni gathi fan ko salpiy ni be aw ko lem ngak e piin ni dabir yog ni ngar chuchugur i yad. Ke yib e lem rok ko VetCrew nib maay'ay'!",
+					"Reb e ta'ay ko game ko sukul ni murung'agen e gamanman. Reb e project ni gathi fan ko salpiy ni be aw ko lem ngak e piin ni dabir yog ni ngar chuchugur i yad. Ke yib e lem rok ko VetCrew nib maay'ay'",
 				feature: "Sukul nib interactive u throuh e game ni fan ko fel' rok e gamanman.",
 				linkText: "Rin'e Game"
 			}

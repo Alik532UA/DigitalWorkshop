@@ -46,7 +46,7 @@ export const cs: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategická hra na trénink mozku pro paměť a prostorovou představivost. Pohybujte se jako dáma, vyhýbejte se pastem nebo zkuste „slepý“ režim!',
+					'Strategická hra na trénink mozku pro paměť a prostorovou představivost. Pohybujte se jako dáma, vyhýbejte se pastem nebo zkuste „slepý“ režim',
 				tech: 'Svelte + Playwright',
 				feature: 'Komplexní stav hry a okamžitá reakce na akce uživatele.',
 				linkText: 'Vyzkoušet hru'
@@ -54,7 +54,7 @@ export const cs: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktivní 3D životopis v Godot 4. Prozkoumejte, interagujte a najděte želvu!',
+					'Interaktivní 3D životopis v Godot 4. Prozkoumejte, interagujte a najděte želvu',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Plně interaktivní 3D prostředí v prohlížeči.',
 				linkText: 'Prozkoumat 3D'
@@ -71,7 +71,7 @@ export const cs: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod pro hru Valheim, který umožňuje některým NPC mluvit pomocí AI. Nyní vám mohou Dvergrové, obchodníci a havrani dělat společnost a zvedat náladu živými, dynamickými rozhovory!',
+					'Mod pro hru Valheim, který umožňuje některým NPC mluvit pomocí AI. Nyní vám mohou Dvergrové, obchodníci a havrani dělat společnost a zvedat náladu živými, dynamickými rozhovory',
 				feature: 'NPC využívají umělou inteligenci ke generování dialogů v reálném čase.',
 				linkText: 'Zhlédnout na YouTube'
 			},
@@ -122,7 +122,7 @@ export const cs: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Série vzdělávacích her o zvířatech. Neziskový srdcový projekt zaměřený na upozornění na ty, kteří se nedokážou ochránit sami. Inspirováno neuvěřitelným VetCrew!',
+					'Série vzdělávacích her o zvířatech. Neziskový srdcový projekt zaměřený na upozornění na ty, kteří se nedokážou ochránit sami. Inspirováno neuvěřitelným VetCrew',
 				feature: 'Interaktivní učení hrou se zaměřením na dobré životní podmínky zvířat.',
 				linkText: 'Hrát'
 			}

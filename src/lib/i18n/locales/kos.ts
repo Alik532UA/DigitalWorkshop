@@ -55,7 +55,7 @@ export const kos: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Sie game strategic in akyokye nunak ke esamyu ac liye acn. Fahsr oana sie queen, kaingla liki traps, ku srike mode 'kun'!",
+					"Sie game strategic in akyokye nunak ke esamyu ac liye acn. Fahsr oana sie queen, kaingla liki traps, ku srike mode 'kun'",
 				tech: 'Svelte + Playwright',
 				feature: 'Sie game upa ac topuk sa nu ke ma mwet orekmakin oru.',
 				linkText: 'Srike Game'
@@ -63,7 +63,7 @@ export const kos: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Sie 3D CV ku in kupasr, orek ke Godot 4. Suk, oru kupasr, ac konauk turtle uh!',
+					'Sie 3D CV ku in kupasr, orek ke Godot 4. Suk, oru kupasr, ac konauk turtle uh',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Sie acn 3D ma ku in kupasr nufon ke browser.',
 				linkText: 'Suk in 3D'
@@ -80,7 +80,7 @@ export const kos: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Sie mod nu ke game Valheim ma oru kutu NPC in kaskas orekmakin AI. Inge Dvergr, mwet kuka, ac raven ku in wi kom ac akfululye nunak lom ke sramsram moul, ma sesuwos pacl nukewa!',
+					'Sie mod nu ke game Valheim ma oru kutu NPC in kaskas orekmakin AI. Inge Dvergr, mwet kuka, ac raven ku in wi kom ac akfululye nunak lom ke sramsram moul, ma sesuwos pacl nukewa',
 				feature: 'NPC uh orekmakin AI in orala kas ke pacl pwaye.',
 				linkText: 'Liye ke YouTube'
 			},
@@ -131,7 +131,7 @@ export const kos: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Sie u ke games in lutlut ke ma orakrak. Sie project lun inse su wangin molo, oru in akkalemye nunak nu selos su tia ku in karingin sifacna. Ipwacu sin VetCrew wolana!',
+					'Sie u ke games in lutlut ke ma orakrak. Sie project lun inse su wangin molo, oru in akkalemye nunak nu selos su tia ku in karingin sifacna. Ipwacu sin VetCrew wolana',
 				feature: 'Lutlut ku in kupasr ke game ma oru nu ke moul wo lun ma orakrak.',
 				linkText: 'Srike Game'
 			}

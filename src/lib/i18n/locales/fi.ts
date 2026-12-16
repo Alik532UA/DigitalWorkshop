@@ -49,7 +49,7 @@ export const fi: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strateginen aivoharjoituspeli muistille ja hahmottamiskyvylle. Liiku kuin kuningatar, vältä ansoja tai kokeile 'sokeaa' tilaa!",
+					"Strateginen aivoharjoituspeli muistille ja hahmottamiskyvylle. Liiku kuin kuningatar, vältä ansoja tai kokeile 'sokeaa' tilaa",
 				tech: 'Svelte + Playwright',
 				feature: 'Monimutkainen pelitila ja välitön reagointi käyttäjän toimiin.',
 				linkText: 'Kokeile peliä'
@@ -57,7 +57,7 @@ export const fi: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktiivinen 3D-ansioluettelo Godot 4:ssä. Tutki, ole vuorovaikutuksessa ja löydä kilpikonna!',
+					'Interaktiivinen 3D-ansioluettelo Godot 4:ssä. Tutki, ole vuorovaikutuksessa ja löydä kilpikonna',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Täysin interaktiivinen 3D-ympäristö selaimessa.',
 				linkText: 'Tutki 3D:ssä'
@@ -74,7 +74,7 @@ export const fi: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Modifikaatio Valheim-peliin, joka mahdollistaa tiettyjen NPC-hahmojen puhumisen tekoälyn avulla. Nyt kääpiöt, kauppiaat ja korpit voivat pitää sinulle seuraa ja piristää mieltäsi elävillä, dynaamisilla keskusteluilla!',
+					'Modifikaatio Valheim-peliin, joka mahdollistaa tiettyjen NPC-hahmojen puhumisen tekoälyn avulla. Nyt kääpiöt, kauppiaat ja korpit voivat pitää sinulle seuraa ja piristää mieltäsi elävillä, dynaamisilla keskusteluilla',
 				feature: 'NPC:t käyttävät tekoälyä luodakseen dialogeja reaaliajassa.',
 				linkText: 'Katso YouTubessa'
 			},
@@ -125,7 +125,7 @@ export const fi: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Sarja opetuspelejä eläimistä. Voittoa tavoittelematon sydämen projekti, jonka tarkoituksena on kiinnittää huomiota niihin, jotka eivät voi suojella itseään. Innoituksena uskomaton VetCrew!',
+					'Sarja opetuspelejä eläimistä. Voittoa tavoittelematon sydämen projekti, jonka tarkoituksena on kiinnittää huomiota niihin, jotka eivät voi suojella itseään. Innoituksena uskomaton VetCrew',
 				feature: 'Interaktiivista oppimista pelin kautta keskittyen eläinten hyvinvointiin.',
 				linkText: 'Pelaa peliä'
 			}

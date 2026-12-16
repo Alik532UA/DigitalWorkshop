@@ -48,7 +48,7 @@ export const ga: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Cluiche straitéiseach oiliúna inchinne don chuimhne agus don íomháineachas spásúil. Bog cosúil le banríon, seachain gaistí, nó bain triail as an modh 'dall'!",
+					"Cluiche straitéiseach oiliúna inchinne don chuimhne agus don íomháineachas spásúil. Bog cosúil le banríon, seachain gaistí, nó bain triail as an modh 'dall'",
 				tech: 'Svelte + Playwright',
 				feature: 'Stad cluiche casta agus freagra láithreach ar ghníomhartha an úsáideora.',
 				linkText: 'Bain triail as an gcluiche'
@@ -56,7 +56,7 @@ export const ga: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'CV 3D idirghníomhach i nGodot 4. Déan iniúchadh, idirghníomhaigh, agus faigh an turtar!',
+					'CV 3D idirghníomhach i nGodot 4. Déan iniúchadh, idirghníomhaigh, agus faigh an turtar',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Timpeallacht 3D atá go hiomlán idirghníomhach sa bhrabhsálaí.',
 				linkText: 'Déan iniúchadh in 3D'
@@ -73,7 +73,7 @@ export const ga: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod don chluiche Valheim a ligeann do NPCanna áirithe labhairt ag baint úsáide as AI. Anois is féidir le Dvergr, ceannaithe, agus fiacha cuideachta a choinneáil leat agus do spiorad a ardú le comhráite beo, dinimiciúla!',
+					'Mod don chluiche Valheim a ligeann do NPCanna áirithe labhairt ag baint úsáide as AI. Anois is féidir le Dvergr, ceannaithe, agus fiacha cuideachta a choinneáil leat agus do spiorad a ardú le comhráite beo, dinimiciúla',
 				feature: 'Úsáideann NPCanna intleacht shaorga chun idirphlé fíor-ama a ghiniúint.',
 				linkText: 'Féach ar YouTube'
 			},
@@ -124,7 +124,7 @@ export const ga: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Sraith cluichí oideachais faoi ainmhithe. Tionscadal grá neamhbhrabúsach atá dírithe ar aird a tharraingt orthu siúd nach féidir leo iad féin a chosaint. Spreagtha ag an VetCrew iontach!',
+					'Sraith cluichí oideachais faoi ainmhithe. Tionscadal grá neamhbhrabúsach atá dírithe ar aird a tharraingt orthu siúd nach féidir leo iad féin a chosaint. Spreagtha ag an VetCrew iontach',
 				feature: 'Foghlaim idirghníomhach trí chluiche le béim ar leas ainmhithe.',
 				linkText: 'Imir an Cluiche'
 			}

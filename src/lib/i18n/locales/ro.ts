@@ -46,7 +46,7 @@ export const ro: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Joc strategic de antrenament cerebral pentru memorie și imaginație spațială. Mișcă-te ca o regină, evită capcanele sau încearcă modul „orb”!',
+					'Joc strategic de antrenament cerebral pentru memorie și imaginație spațială. Mișcă-te ca o regină, evită capcanele sau încearcă modul „orb”',
 				tech: 'Svelte + Playwright',
 				feature: 'Stare complexă a jocului și răspuns instantaneu la acțiunile utilizatorului.',
 				linkText: 'Încearcă jocul'
@@ -54,7 +54,7 @@ export const ro: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'CV 3D interactiv în Godot 4. Explorează, interacționează și găsește țestoasa!',
+					'CV 3D interactiv în Godot 4. Explorează, interacționează și găsește țestoasa',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Mediu 3D complet interactiv în browser.',
 				linkText: 'Explorează în 3D'
@@ -71,7 +71,7 @@ export const ro: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Un mod pentru jocul Valheim care permite anumitor NPC-uri să vorbească folosind AI. Acum Dvergrii, negustorii și corbii îți pot ține companie și îți pot ridica moralul cu conversații vii și dinamice!',
+					'Un mod pentru jocul Valheim care permite anumitor NPC-uri să vorbească folosind AI. Acum Dvergrii, negustorii și corbii îți pot ține companie și îți pot ridica moralul cu conversații vii și dinamice',
 				feature:
 					'NPC-urile folosesc inteligența artificială pentru a genera dialoguri în timp real.',
 				linkText: 'Vezi pe YouTube'
@@ -123,7 +123,7 @@ export const ro: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'O serie de jocuri educative despre animale. Un proiect personal non-profit, menit să atragă atenția asupra celor care nu se pot proteja singuri. Inspirat de incredibilul VetCrew!',
+					'O serie de jocuri educative despre animale. Un proiect personal non-profit, menit să atragă atenția asupra celor care nu se pot proteja singuri. Inspirat de incredibilul VetCrew',
 				feature: 'Învățare interactivă prin joc, cu accent pe bunăstarea animalelor.',
 				linkText: 'Joacă'
 			}

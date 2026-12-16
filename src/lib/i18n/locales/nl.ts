@@ -48,14 +48,14 @@ export const nl: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strategisch breintrainingsspel voor geheugen en ruimtelijk voorstellingsvermogen. Beweeg als een koningin, ontwijk vallen of probeer de 'blinde' modus!",
+					"Strategisch breintrainingsspel voor geheugen en ruimtelijk voorstellingsvermogen. Beweeg als een koningin, ontwijk vallen of probeer de 'blinde' modus",
 				tech: 'Svelte + Playwright',
 				feature: 'Complexe spelstatus en directe reactie op acties van de gebruiker.',
 				linkText: 'Probeer het spel'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interactief 3D-cv in Godot 4. Verken, interageer en vind de schildpad!',
+				description: 'Interactief 3D-cv in Godot 4. Verken, interageer en vind de schildpad',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Volledig interactieve 3D-omgeving in de browser.',
 				linkText: 'Verken in 3D'
@@ -72,7 +72,7 @@ export const nl: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Een mod voor de game Valheim waarmee bepaalde NPC's met AI kunnen spreken. Nu kunnen Dvergrs, handelaars en raven je gezelschap houden en je humeur opkrikken met levendige, dynamische gesprekken!",
+					"Een mod voor de game Valheim waarmee bepaalde NPC's met AI kunnen spreken. Nu kunnen Dvergrs, handelaars en raven je gezelschap houden en je humeur opkrikken met levendige, dynamische gesprekken",
 				feature: "NPC's gebruiken kunstmatige intelligentie om dialogen in realtime te genereren.",
 				linkText: 'Bekijk op YouTube'
 			},
@@ -122,7 +122,7 @@ export const nl: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Een reeks educatieve games over dieren. Een non-profit passieproject gericht op het vestigen van aandacht op wie zichzelf niet kan beschermen. Geïnspireerd door de ongelooflijke VetCrew!',
+					'Een reeks educatieve games over dieren. Een non-profit passieproject gericht op het vestigen van aandacht op wie zichzelf niet kan beschermen. Geïnspireerd door de ongelooflijke VetCrew',
 				feature: 'Interactief leren door spelen, met focus op dierenwelzijn.',
 				linkText: 'Speel het spel'
 			}

@@ -48,14 +48,14 @@ export const pl: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategiczna gra na trening mózgu dla pamięci i wyobraźni przestrzennej. Poruszaj się jak hetman, unikaj pułapek lub wypróbuj tryb „ślepy”!',
+					'Strategiczna gra na trening mózgu dla pamięci i wyobraźni przestrzennej. Poruszaj się jak hetman, unikaj pułapek lub wypróbuj tryb „ślepy”',
 				tech: 'Svelte + Playwright',
 				feature: 'Złożony stan gry i natychmiastowa reakcja na działania użytkownika.',
 				linkText: 'Wypróbuj grę'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interaktywne CV 3D w Godot 4. Odkrywaj, wchodź w interakcje i znajdź żółwia!',
+				description: 'Interaktywne CV 3D w Godot 4. Odkrywaj, wchodź w interakcje i znajdź żółwia',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'W pełni interaktywne środowisko 3D w przeglądarce.',
 				linkText: 'Odkryj 3D'
@@ -72,7 +72,7 @@ export const pl: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod do gry Valheim, który pozwala niektórym NPC mówić dzięki AI. Teraz Dvergrowie, kupcy i kruki mogą dotrzymać ci towarzystwa i poprawić nastrój żywymi, dynamicznymi rozmowami!',
+					'Mod do gry Valheim, który pozwala niektórym NPC mówić dzięki AI. Teraz Dvergrowie, kupcy i kruki mogą dotrzymać ci towarzystwa i poprawić nastrój żywymi, dynamicznymi rozmowami',
 				feature:
 					'NPC wykorzystują sztuczną inteligencję do generowania dialogów w czasie rzeczywistym.',
 				linkText: 'Zobacz na YouTube'
@@ -124,7 +124,7 @@ export const pl: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Seria gier edukacyjnych o zwierzętach. Niekomercyjny projekt osobisty, którego celem jest zwrócenie uwagi na te, które nie potrafią same się obronić. Zainspirowany niesamowitym VetCrew!',
+					'Seria gier edukacyjnych o zwierzętach. Niekomercyjny projekt osobisty, którego celem jest zwrócenie uwagi na te, które nie potrafią same się obronić. Zainspirowany niesamowitym VetCrew',
 				feature: 'Interaktywna nauka poprzez zabawę, skupiona na dobrostanie zwierząt.',
 				linkText: 'Zagraj'
 			}

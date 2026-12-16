@@ -46,7 +46,7 @@ export const sk: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategická hra na trénovanie mozgu pre pamäť a priestorovú predstavivosť. Pohybujte sa ako dáma, vyhýbajte sa pasciam alebo skúste „slepý“ režim!',
+					'Strategická hra na trénovanie mozgu pre pamäť a priestorovú predstavivosť. Pohybujte sa ako dáma, vyhýbajte sa pasciam alebo skúste „slepý“ režim',
 				tech: 'Svelte + Playwright',
 				feature: 'Komplexný stav hry a okamžitá reakcia na akcie používateľa.',
 				linkText: 'Vyskúšať hru'
@@ -54,7 +54,7 @@ export const sk: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktívne 3D životopis v Godot 4. Preskúmajte, interagujte a nájdite korytnačku!',
+					'Interaktívne 3D životopis v Godot 4. Preskúmajte, interagujte a nájdite korytnačku',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Plne interaktívne 3D prostredie v prehliadači.',
 				linkText: 'Preskúmať 3D'
@@ -71,7 +71,7 @@ export const sk: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod pre hru Valheim, ktorý umožňuje niektorým NPC hovoriť pomocou AI. Teraz vám môžu Dvergrovia, obchodníci a havrany robiť spoločnosť a zlepšovať náladu živými, dynamickými rozhovormi!',
+					'Mod pre hru Valheim, ktorý umožňuje niektorým NPC hovoriť pomocou AI. Teraz vám môžu Dvergrovia, obchodníci a havrany robiť spoločnosť a zlepšovať náladu živými, dynamickými rozhovormi',
 				feature: 'NPC využívajú umelú inteligenciu na generovanie dialógov v reálnom čase.',
 				linkText: 'Pozrieť na YouTube'
 			},
@@ -122,7 +122,7 @@ export const sk: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Séria vzdelávacích hier o zvieratách. Neziskový srdcový projekt zameraný na upozornenie na tých, ktorí sa nedokážu ochrániť sami. Inšpirované neuveriteľným VetCrew!',
+					'Séria vzdelávacích hier o zvieratách. Neziskový srdcový projekt zameraný na upozornenie na tých, ktorí sa nedokážu ochrániť sami. Inšpirované neuveriteľným VetCrew',
 				feature: 'Interaktívne učenie hrou so zameraním na dobré životné podmienky zvierat.',
 				linkText: 'Hrať'
 			}

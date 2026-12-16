@@ -80,7 +80,7 @@
 	.error-status {
 		margin: 0;
 		font-size: 4rem;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1;
 		background: var(--gradient);
 		background-clip: text;

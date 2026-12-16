@@ -47,7 +47,7 @@ export const ko: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"기억력과 공간 지각력을 위한 전략적 두뇌 훈련 게임입니다. 여왕처럼 움직이고, 함정을 피하거나, '블라인드' 모드를 시도해보세요!",
+					"기억력과 공간 지각력을 위한 전략적 두뇌 훈련 게임입니다. 여왕처럼 움직이고, 함정을 피하거나, '블라인드' 모드를 시도해보세요",
 				tech: 'Svelte + Playwright',
 				feature: '복잡한 게임 상태와 사용자 행동에 대한 즉각적인 반응.',
 				linkText: '게임 플레이'
@@ -55,7 +55,7 @@ export const ko: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Godot 4로 만든 인터랙티브 3D 이력서입니다. 탐험하고, 상호작용하고, 거북이를 찾아보세요!',
+					'Godot 4로 만든 인터랙티브 3D 이력서입니다. 탐험하고, 상호작용하고, 거북이를 찾아보세요',
 				tech: 'Godot 4 (GDExtension)',
 				feature: '브라우저에서 완전히 인터랙티브한 3D 환경.',
 				linkText: '3D로 탐험하기'
@@ -72,7 +72,7 @@ export const ko: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'AI를 사용하여 특정 NPC들이 말할 수 있게 하는 Valheim 게임의 모드입니다. 이제 드베르그르, 상인, 까마귀들이 생동감 있고 역동적인 대화로 당신과 함께하고 기분을 북돋아 줄 수 있습니다!',
+					'AI를 사용하여 특정 NPC들이 말할 수 있게 하는 Valheim 게임의 모드입니다. 이제 드베르그르, 상인, 까마귀들이 생동감 있고 역동적인 대화로 당신과 함께하고 기분을 북돋아 줄 수 있습니다',
 				feature: 'NPC들이 인공지능을 사용하여 실시간 대화를 생성합니다.',
 				linkText: 'YouTube에서 보기'
 			},
@@ -123,7 +123,7 @@ export const ko: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'동물에 관한 교육용 게임 시리즈입니다. 스스로를 보호할 수 없는 동물들에게 관심을 불러일으키기 위한 비영리 열정 프로젝트입니다. 놀라운 VetCrew에서 영감을 받았습니다!',
+					'동물에 관한 교육용 게임 시리즈입니다. 스스로를 보호할 수 없는 동물들에게 관심을 불러일으키기 위한 비영리 열정 프로젝트입니다. 놀라운 VetCrew에서 영감을 받았습니다',
 				feature: '동물 복지에 초점을 맞춘 게임을 통한 인터랙티브 학습.',
 				linkText: '게임 플레이'
 			}

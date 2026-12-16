@@ -91,7 +91,7 @@
 	h3 {
 		margin: 0 0 5px 0;
 		font-size: 1.25rem;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--text-primary);
 	}
 

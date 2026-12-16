@@ -48,14 +48,14 @@ export const sv: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategiskt hjärnträningsspel för minne och rumslig föreställningsförmåga. Rör dig som en drottning, undvik fällor eller prova det „blinda“ läget!',
+					'Strategiskt hjärnträningsspel för minne och rumslig föreställningsförmåga. Rör dig som en drottning, undvik fällor eller prova det „blinda“ läget',
 				tech: 'Svelte + Playwright',
 				feature: 'Komplext spelläge och omedelbar respons på användarens handlingar.',
 				linkText: 'Prova spelet'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interaktivt 3D-CV i Godot 4. Utforska, interagera och hitta sköldpaddan!',
+				description: 'Interaktivt 3D-CV i Godot 4. Utforska, interagera och hitta sköldpaddan',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Fullt interaktiv 3D-miljö i webbläsaren.',
 				linkText: 'Utforska i 3D'
@@ -72,7 +72,7 @@ export const sv: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'En mod till spelet Valheim som gör att vissa NPC:er kan prata med hjälp av AI. Nu kan Dvergr, köpmän och korpar hålla dig sällskap och höja humöret med levande, dynamiska samtal!',
+					'En mod till spelet Valheim som gör att vissa NPC:er kan prata med hjälp av AI. Nu kan Dvergr, köpmän och korpar hålla dig sällskap och höja humöret med levande, dynamiska samtal',
 				feature: 'NPC:er använder artificiell intelligens för att skapa dialoger i realtid.',
 				linkText: 'Se på YouTube'
 			},
@@ -123,7 +123,7 @@ export const sv: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'En serie pedagogiska spel om djur. Ett ideellt hjärteprojekt som syftar till att uppmärksamma dem som inte kan skydda sig själva. Inspirerat av det otroliga VetCrew!',
+					'En serie pedagogiska spel om djur. Ett ideellt hjärteprojekt som syftar till att uppmärksamma dem som inte kan skydda sig själva. Inspirerat av det otroliga VetCrew',
 				feature: 'Interaktivt lärande genom lek med fokus på djurvälfärd.',
 				linkText: 'Spela'
 			}

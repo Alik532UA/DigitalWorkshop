@@ -48,7 +48,7 @@ export const lt: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strateginis smegenų treniruočių žaidimas atminčiai ir erdvinei vaizduotei. Judėkite kaip karalienė, venkite spąstų arba išbandykite 'aklo' režimą!",
+					"Strateginis smegenų treniruočių žaidimas atminčiai ir erdvinei vaizduotei. Judėkite kaip karalienė, venkite spąstų arba išbandykite 'aklo' režimą",
 				tech: 'Svelte + Playwright',
 				feature: 'Sudėtinga žaidimo būsena ir akimirksnio reakcija į vartotojo veiksmus.',
 				linkText: 'Išbandyti žaidimą'
@@ -56,7 +56,7 @@ export const lt: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktyvus 3D CV, sukurtas Godot 4. Tyrinėkite, sąveikaukite ir raskite vėžlį!',
+					'Interaktyvus 3D CV, sukurtas Godot 4. Tyrinėkite, sąveikaukite ir raskite vėžlį',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Visiškai interaktyvi 3D aplinka naršyklėje.',
 				linkText: 'Tyrinėti 3D'
@@ -73,7 +73,7 @@ export const lt: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Modifikacija žaidimui Valheim, leidžianti tam tikriems NPC kalbėti naudojant AI. Dabar Dvergrai, pirkliai ir varnai gali palaikyti jums draugiją ir pakelti nuotaiką gyvais, dinamiškais pokalbiais!',
+					'Modifikacija žaidimui Valheim, leidžianti tam tikriems NPC kalbėti naudojant AI. Dabar Dvergrai, pirkliai ir varnai gali palaikyti jums draugiją ir pakelti nuotaiką gyvais, dinamiškais pokalbiais',
 				feature: 'NPC naudoja dirbtinį intelektą realaus laiko dialogams generuoti.',
 				linkText: 'Žiūrėti YouTube'
 			},
@@ -124,7 +124,7 @@ export const lt: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Edukacinių žaidimų apie gyvūnus serija. Nekomercinis širdies projektas, skirtas atkreipti dėmesį į tuos, kurie negali apsiginti patys. Įkvėptas neįtikėtino VetCrew!',
+					'Edukacinių žaidimų apie gyvūnus serija. Nekomercinis širdies projektas, skirtas atkreipti dėmesį į tuos, kurie negali apsiginti patys. Įkvėptas neįtikėtino VetCrew',
 				feature: 'Interaktyvus mokymasis per žaidimą, akcentuojant gyvūnų gerovę.',
 				linkText: 'Žaisti žaidimą'
 			}

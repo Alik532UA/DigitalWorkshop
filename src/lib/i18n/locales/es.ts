@@ -47,7 +47,7 @@ export const es: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Juego estratégico de entrenamiento cerebral para la memoria y la imaginación espacial. ¡Muévete como una reina, evita las trampas o prueba el modo 'ciego'!",
+					"Juego estratégico de entrenamiento cerebral para la memoria y la imaginación espacial. ¡Muévete como una reina, evita las trampas o prueba el modo 'ciego'",
 				tech: 'Svelte + Playwright',
 				feature: 'Estado de juego complejo y respuesta instantánea a las acciones del usuario.',
 				linkText: 'Probar el juego'
@@ -55,7 +55,7 @@ export const es: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Currículum 3D interactivo en Godot 4. ¡Explora, interactúa y encuentra la tortuga!',
+					'Currículum 3D interactivo en Godot 4. ¡Explora, interactúa y encuentra la tortuga',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Entorno 3D completamente interactivo en el navegador.',
 				linkText: 'Explorar en 3D'
@@ -124,7 +124,7 @@ export const es: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Una serie de juegos educativos sobre animales. Un proyecto personal sin ánimo de lucro cuyo objetivo es llamar la atención sobre quienes no pueden protegerse a sí mismos. ¡Inspirado por el increíble VetCrew!',
+					'Una serie de juegos educativos sobre animales. Un proyecto personal sin ánimo de lucro cuyo objetivo es llamar la atención sobre quienes no pueden protegerse a sí mismos. ¡Inspirado por el increíble VetCrew',
 				feature: 'Aprendizaje interactivo a través del juego, centrado en el bienestar animal.',
 				linkText: 'Jugar'
 			}

@@ -48,7 +48,7 @@ export const tr: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Hafıza ve mekansal hayal gücü için stratejik beyin antrenmanı oyunu. Bir kraliçe gibi hareket edin, tuzaklardan kaçının veya 'kör' modu deneyin!",
+					"Hafıza ve mekansal hayal gücü için stratejik beyin antrenmanı oyunu. Bir kraliçe gibi hareket edin, tuzaklardan kaçının veya 'kör' modu deneyin",
 				tech: 'Svelte + Playwright',
 				feature: 'Karmaşık oyun durumu ve kullanıcı eylemlerine anında yanıt.',
 				linkText: 'Oyunu Dene'
@@ -56,7 +56,7 @@ export const tr: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					"Godot 4'te etkileşimli 3D özgeçmiş. Keşfedin, etkileşime girin ve kaplumbağayı bulun!",
+					"Godot 4'te etkileşimli 3D özgeçmiş. Keşfedin, etkileşime girin ve kaplumbağayı bulun",
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Tarayıcıda tamamen etkileşimli 3D ortam.',
 				linkText: "3D'de Keşfet"
@@ -72,7 +72,7 @@ export const tr: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Valheim oyunu için belirli NPC'lerin yapay zeka kullanarak konuşmasını sağlayan bir mod. Artık Dvergr'lar, tüccarlar ve kargalar canlı, dinamik konuşmalarla size eşlik edebilir ve moralinizi yükseltebilir!",
+					"Valheim oyunu için belirli NPC'lerin yapay zeka kullanarak konuşmasını sağlayan bir mod. Artık Dvergr'lar, tüccarlar ve kargalar canlı, dinamik konuşmalarla size eşlik edebilir ve moralinizi yükseltebilir",
 				feature: "NPC'ler gerçek zamanlı diyaloglar oluşturmak için yapay zeka kullanır.",
 				linkText: "YouTube'da İzle"
 			},
@@ -123,7 +123,7 @@ export const tr: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Hayvanlar hakkında bir dizi eğitici oyun. Kendilerini koruyamayanlara dikkat çekmeyi amaçlayan kar amacı gütmeyen bir gönül projesi. İnanılmaz VetCrew'dan ilham alınmıştır!",
+					"Hayvanlar hakkında bir dizi eğitici oyun. Kendilerini koruyamayanlara dikkat çekmeyi amaçlayan kar amacı gütmeyen bir gönül projesi. İnanılmaz VetCrew'dan ilham alınmıştır",
 				feature: 'Hayvan refahına odaklanan oyun yoluyla etkileşimli öğrenme.',
 				linkText: 'Oyunu Oyna'
 			}

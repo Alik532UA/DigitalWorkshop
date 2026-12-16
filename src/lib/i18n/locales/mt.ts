@@ -47,14 +47,14 @@ export const mt: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Logħba strateġika għat-taħriġ tal-moħħ għall-memorja u l-immaġinazzjoni spazjali. Iċċaqlaq bħal reġina, evita n-nases, jew ipprova l-modalità 'għamja'!",
+					"Logħba strateġika għat-taħriġ tal-moħħ għall-memorja u l-immaġinazzjoni spazjali. Iċċaqlaq bħal reġina, evita n-nases, jew ipprova l-modalità 'għamja'",
 				tech: 'Svelte + Playwright',
 				feature: 'Stat tal-logħba kumpless u rispons immedjat għall-azzjonijiet tal-utent.',
 				linkText: 'Ipprova l-Logħba'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: "CV 3D interattiv f'Godot 4. Esplora, interaġixxi, u sib il-fkieren!",
+				description: "CV 3D interattiv f'Godot 4. Esplora, interaġixxi, u sib il-fkieren",
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Ambjent 3D kompletament interattiv fil-browser.',
 				linkText: 'Esplora fi 3D'
@@ -71,7 +71,7 @@ export const mt: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Mod għal-logħba Valheim li jippermetti lil ċerti NPCs jitkellmu bl-użu tal-AI. Issa d-Dvergrs, in-negozjanti, u ċ-ċawluni jistgħu jżommulek kumpanija u jgħollulek il-burdata b'konversazzjonijiet ħajjin u dinamiċi!",
+					"Mod għal-logħba Valheim li jippermetti lil ċerti NPCs jitkellmu bl-użu tal-AI. Issa d-Dvergrs, in-negozjanti, u ċ-ċawluni jistgħu jżommulek kumpanija u jgħollulek il-burdata b'konversazzjonijiet ħajjin u dinamiċi",
 				feature: "L-NPCs jużaw l-intelliġenza artifiċjali biex jiġġeneraw djalogi f'ħin reali.",
 				linkText: 'Ara fuq YouTube'
 			},
@@ -122,7 +122,7 @@ export const mt: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Sensiela ta' logħob edukattiv dwar l-annimali. Proġett mhux għall-profitt li għandu l-għan li jiġbed l-attenzjoni lejn dawk li ma jistgħux jipproteġu lilhom infushom. Ispirat mill-inkredibbli VetCrew!",
+					"Sensiela ta' logħob edukattiv dwar l-annimali. Proġett mhux għall-profitt li għandu l-għan li jiġbed l-attenzjoni lejn dawk li ma jistgħux jipproteġu lilhom infushom. Ispirat mill-inkredibbli VetCrew",
 				feature: "Tagħlim interattiv permezz tal-logħob b'enfasi fuq il-benesseri tal-annimali.",
 				linkText: 'Ilgħab il-Logħba'
 			}

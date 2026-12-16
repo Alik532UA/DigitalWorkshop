@@ -49,7 +49,7 @@ export const lv: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Stratēģiska smadzeņu treniņu spēle atmiņai un telpiskajai iztēlei. Pārvietojieties kā karaliene, izvairieties no slazdiem vai izmēģiniet 'aklo' režīmu!",
+					"Stratēģiska smadzeņu treniņu spēle atmiņai un telpiskajai iztēlei. Pārvietojieties kā karaliene, izvairieties no slazdiem vai izmēģiniet 'aklo' režīmu",
 				tech: 'Svelte + Playwright',
 				feature: 'Sarežģīts spēles stāvoklis un tūlītēja reakcija uz lietotāja darbībām.',
 				linkText: 'Izmēģināt spēli'
@@ -57,7 +57,7 @@ export const lv: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktīvs 3D CV Godot 4. Izpētiet, mijiedarbojieties un atrodiet bruņurupuci!',
+					'Interaktīvs 3D CV Godot 4. Izpētiet, mijiedarbojieties un atrodiet bruņurupuci',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Pilnībā interaktīva 3D vide pārlūkprogrammā.',
 				linkText: 'Izpētīt 3D'
@@ -74,7 +74,7 @@ export const lv: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Modifikācija spēlei Valheim, kas ļauj noteiktiem NPC runāt, izmantojot AI. Tagad Dvergri, tirgotāji un kraukļi var jums nodrošināt sabiedrību un pacelt garastāvokli ar dzīvām, dinamiskām sarunām!',
+					'Modifikācija spēlei Valheim, kas ļauj noteiktiem NPC runāt, izmantojot AI. Tagad Dvergri, tirgotāji un kraukļi var jums nodrošināt sabiedrību un pacelt garastāvokli ar dzīvām, dinamiskām sarunām',
 				feature: 'NPC izmanto mākslīgo intelektu, lai reāllaikā ģenerētu dialogus.',
 				linkText: 'Skatīt YouTube'
 			},
@@ -125,7 +125,7 @@ export const lv: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Izglītojošu spēļu sērija par dzīvniekiem. Bezpeļņas sirdslietas projekts, kura mērķis ir pievērst uzmanību tiem, kas nespēj sevi aizsargāt. Iedvesmots no neticamā VetCrew!',
+					'Izglītojošu spēļu sērija par dzīvniekiem. Bezpeļņas sirdslietas projekts, kura mērķis ir pievērst uzmanību tiem, kas nespēj sevi aizsargāt. Iedvesmots no neticamā VetCrew',
 				feature: 'Interaktīva mācīšanās caur spēli, koncentrējoties uz dzīvnieku labklājību.',
 				linkText: 'Spēlēt spēli'
 			}

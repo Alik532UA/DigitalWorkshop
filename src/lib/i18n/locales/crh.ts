@@ -48,7 +48,7 @@ export const crh: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Hafıza ve mekân tasavvurı içün strategik miya-mesqul oyunı. Malike kibi areket etiñiz, tuzaqlardan qaçınıñız, yaki 'kör' rejimini deneñiz!",
+					"Hafıza ve mekân tasavvurı içün strategik miya-mesqul oyunı. Malike kibi areket etiñiz, tuzaqlardan qaçınıñız, yaki 'kör' rejimini deneñiz",
 				tech: 'Svelte + Playwright',
 				feature: 'Murekkep oyun ali ve qullanıcı areketlerine derhal cevap.',
 				linkText: 'Oyunnı deneñiz'
@@ -56,7 +56,7 @@ export const crh: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Godot 4-te interaktiv 3D-özgeçmiş. Keşif etiñiz, tesir etişiñiz ve tosbağanı tapıñız!',
+					'Godot 4-te interaktiv 3D-özgeçmiş. Keşif etiñiz, tesir etişiñiz ve tosbağanı tapıñız',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Brauzerde tolusınen interaktiv 3D-ortam.',
 				linkText: '3D-de keşif etiñiz'
@@ -73,7 +73,7 @@ export const crh: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Valheim oyunı içün modifikatsiya, o bazı NPC-lerge AI vastasınen laf etmege imkân bere. Şimdi Dvergrlar, tacirler ve qarğalar canlı, dinamik subhetler ile size arqadaşlıq etip, ruhuñıznı köterebilirler!',
+					'Valheim oyunı içün modifikatsiya, o bazı NPC-lerge AI vastasınen laf etmege imkân bere. Şimdi Dvergrlar, tacirler ve qarğalar canlı, dinamik subhetler ile size arqadaşlıq etip, ruhuñıznı köterebilirler',
 				feature: 'NPC-ler real vaqıtta dialoglar yaratmaq içün yapay aqılnı qullanalar.',
 				linkText: 'YouTube-ta bakıñız'
 			},
@@ -123,7 +123,7 @@ export const crh: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Hayvanlar aqqında tasil oyunları serisi. Özlerini müdafaa etamağan hayvanlarğa diqqat çekmege yönelgen ticaret-siz, yürek loyihası. Ecayip VetCrew tarafından ilham alınğan!',
+					'Hayvanlar aqqında tasil oyunları serisi. Özlerini müdafaa etamağan hayvanlarğa diqqat çekmege yönelgen ticaret-siz, yürek loyihası. Ecayip VetCrew tarafından ilham alınğan',
 				feature: "Hayvan refahına e'tibar berilgen oyun vastasınen interaktiv tasil.",
 				linkText: 'Oyunnı oynañız'
 			}

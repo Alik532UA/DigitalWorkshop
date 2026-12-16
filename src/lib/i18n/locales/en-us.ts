@@ -29,7 +29,7 @@ export const enUS: Translations = {
 			...en.portfolio.projects,
 			cv3d: {
 				...en.portfolio.projects.cv3d,
-				description: 'Interactive 3D resume in Godot 4. Explore, interact, and find the turtle!'
+				description: 'Interactive 3D resume in Godot 4. Explore, interact, and find the turtle'
 			},
 			cv_web: {
 				...en.portfolio.projects.cv_web,
@@ -57,7 +57,7 @@ export const enUS: Translations = {
 			vetcrew: {
 				...en.portfolio.projects.vetcrew,
 				description:
-					'A series of educational games about animals. A nonprofit passion project aimed at bringing attention to those who cannot protect themselves. Inspired by the incredible VetCrew!'
+					'A series of educational games about animals. A nonprofit passion project aimed at bringing attention to those who cannot protect themselves. Inspired by the incredible VetCrew'
 			}
 		}
 	},

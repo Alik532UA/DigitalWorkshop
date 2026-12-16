@@ -1438,7 +1438,7 @@
 
 	.slide-nav-arrow.arrow-up {
 		top: 8dvh; /* Зроблено ближче до центру (слайд починається на 12.5dvh) */
-		animation: bounceArrowUp 2s infinite ease-in-out;
+		animation: none;
 	}
 	.slide-nav-arrow.arrow-up:hover {
 		animation-play-state: paused;
@@ -1447,7 +1447,7 @@
 
 	.slide-nav-arrow.arrow-prev-tab {
 		top: 8dvh;
-		animation: bounceArrowLeft 2s infinite ease-in-out;
+		animation: none;
 	}
 	.slide-nav-arrow.arrow-prev-tab:hover {
 		animation-play-state: paused;
@@ -1456,7 +1456,7 @@
 
 	.slide-nav-arrow.arrow-down {
 		bottom: 8dvh;
-		animation: bounceArrowDown 2s infinite ease-in-out;
+		animation: none;
 	}
 	.slide-nav-arrow.arrow-down:hover {
 		animation-play-state: paused;
@@ -1465,7 +1465,7 @@
 
 	.slide-nav-arrow.arrow-next-tab {
 		bottom: 8dvh;
-		animation: bounceArrowRight 2s infinite ease-in-out;
+		animation: none;
 	}
 	.slide-nav-arrow.arrow-next-tab:hover {
 		animation-play-state: paused;

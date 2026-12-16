@@ -47,7 +47,7 @@ export const no: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategisk hjernetreningsspill for hukommelse og romlig forestillingsevne. Beveg deg som en dronning, unngå feller eller prøv den „blinde“ modusen!',
+					'Strategisk hjernetreningsspill for hukommelse og romlig forestillingsevne. Beveg deg som en dronning, unngå feller eller prøv den „blinde“ modusen',
 				tech: 'Svelte + Playwright',
 				feature: 'Komplekst spilltilstand og umiddelbar respons på brukerhandlinger.',
 				linkText: 'Prøv spillet'
@@ -55,7 +55,7 @@ export const no: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktiv 3D-CV i Godot 4. Utforsk, samhandle med objekter og finn skilpadden!',
+					'Interaktiv 3D-CV i Godot 4. Utforsk, samhandle med objekter og finn skilpadden',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Fullstendig interaktivt 3D-miljø i nettleseren.',
 				linkText: 'Utforsk i 3D'
@@ -72,7 +72,7 @@ export const no: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'En mod til spillet Valheim som lar visse NPC-er snakke ved hjelp av AI. Nå kan Dvergr, kjøpmenn og ravner holde deg med selskap og heve humøret med levende, dynamiske samtaler!',
+					'En mod til spillet Valheim som lar visse NPC-er snakke ved hjelp av AI. Nå kan Dvergr, kjøpmenn og ravner holde deg med selskap og heve humøret med levende, dynamiske samtaler',
 				feature: 'NPC-er bruker kunstig intelligens for å generere dialoger i sanntid.',
 				linkText: 'Se på YouTube'
 			},
@@ -123,7 +123,7 @@ export const no: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'En serie pedagogiske spill om dyr. Et ideelt hjerteprosjekt som har som mål å rette oppmerksomhet mot dem som ikke kan beskytte seg selv. Inspirert av den utrolige VetCrew!',
+					'En serie pedagogiske spill om dyr. Et ideelt hjerteprosjekt som har som mål å rette oppmerksomhet mot dem som ikke kan beskytte seg selv. Inspirert av den utrolige VetCrew',
 				feature: 'Interaktiv læring gjennom lek med fokus på dyrevelferd.',
 				linkText: 'Spill'
 			}

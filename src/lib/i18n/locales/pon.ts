@@ -56,14 +56,14 @@ export const pon: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Game en kalaimwahu mesqul en tapwi ong tamataman oh mengimengi en wasa. Mwekid duwehte lih nanmwarki, kanikeli mesuwed kan, de song wia 'maskun' mode!",
+					"Game en kalaimwahu mesqul en tapwi ong tamataman oh mengimengi en wasa. Mwekid duwehte lih nanmwarki, kanikeli mesuwed kan, de song wia 'maskun' mode",
 				tech: 'Svelte + Playwright',
 				feature: 'Irair en game me apwal oh sapwellime pasapengki wiewia en tohnpwungala pwon.',
 				linkText: 'Song e Game'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interactive 3D resume nan Godot 4. Rapahki, kapatapene, oh diarada tortoise!',
+				description: 'Interactive 3D resume nan Godot 4. Rapahki, kapatapene, oh diarada tortoise',
 				tech: 'Godot 4 (GDExtension)',
 				feature: '3D environment me unsek me interactive nan browser.',
 				linkText: 'Rapahki nan 3D'
@@ -80,7 +80,7 @@ export const pon: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod ehu ong Valheim me kin mweidohng ekei NPC en lokaia sang doadoahngki AI. Ansou wet Dvergr kan, sounnetinet kan, oh menpihr kan kak iang komwi oh kakehlada mohngiongomwi ki koasoi mour, dynamic!',
+					'Mod ehu ong Valheim me kin mweidohng ekei NPC en lokaia sang doadoahngki AI. Ansou wet Dvergr kan, sounnetinet kan, oh menpihr kan kak iang komwi oh kakehlada mohngiongomwi ki koasoi mour, dynamic',
 				feature: 'NPC kan kin doadoahngki AI pwehn wiahda koasoi ni ansou mehlel.',
 				linkText: 'Kilang nan YouTube'
 			},
@@ -131,7 +131,7 @@ export const pon: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Wasa kan en game sukuhl duwen mahn akan. Doadoahk poake me sohte kin raparapahki kepwe pwehn kasalehda nsenohki irail kan me sohte kak sinsile pein irail. Kangoange sang VetCrew kalaimwahu!',
+					'Wasa kan en game sukuhl duwen mahn akan. Doadoahk poake me sohte kin raparapahki kepwe pwehn kasalehda nsenohki irail kan me sohte kak sinsile pein irail. Kangoange sang VetCrew kalaimwahu',
 				feature: 'Sukuhl kalaimwahu ni ahnsoun kesehla mwomwohdiso ong roson en mahn akan.',
 				linkText: 'Song e Game'
 			}

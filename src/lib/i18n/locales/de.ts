@@ -48,7 +48,7 @@ export const de: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strategisches Gehirntraining-Spiel für Gedächtnis und räumliches Vorstellungsvermögen. Bewege dich wie eine Dame, weiche Fallen aus oder probiere den 'blinden' Modus!",
+					"Strategisches Gehirntraining-Spiel für Gedächtnis und räumliches Vorstellungsvermögen. Bewege dich wie eine Dame, weiche Fallen aus oder probiere den 'blinden' Modus",
 				tech: 'Svelte + Playwright',
 				feature: 'Komplexer Spielzustand und sofortige Reaktion auf Nutzeraktionen.',
 				linkText: 'Spiel ausprobieren'
@@ -56,7 +56,7 @@ export const de: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktiver 3D-Lebenslauf in Godot 4. Erkunde, interagiere und finde die Schildkröte!',
+					'Interaktiver 3D-Lebenslauf in Godot 4. Erkunde, interagiere und finde die Schildkröte',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Vollständig interaktive 3D-Umgebung im Browser.',
 				linkText: '3D erkunden'
@@ -73,7 +73,7 @@ export const de: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Eine Mod für das Spiel Valheim, die es bestimmten NPCs ermöglicht, mithilfe von KI zu sprechen. Jetzt können Dvergr, Händler und Raben dir mit lebendigen, dynamischen Gesprächen Gesellschaft leisten und die Stimmung heben!',
+					'Eine Mod für das Spiel Valheim, die es bestimmten NPCs ermöglicht, mithilfe von KI zu sprechen. Jetzt können Dvergr, Händler und Raben dir mit lebendigen, dynamischen Gesprächen Gesellschaft leisten und die Stimmung heben',
 				feature: 'NPCs nutzen künstliche Intelligenz, um Dialoge in Echtzeit zu erzeugen.',
 				linkText: 'Auf YouTube ansehen'
 			},
@@ -125,7 +125,7 @@ export const de: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Eine Reihe von Lernspielen über Tiere. Ein gemeinnütziges Herzensprojekt, das Aufmerksamkeit auf jene lenken soll, die sich selbst nicht schützen können. Inspiriert vom unglaublichen VetCrew!',
+					'Eine Reihe von Lernspielen über Tiere. Ein gemeinnütziges Herzensprojekt, das Aufmerksamkeit auf jene lenken soll, die sich selbst nicht schützen können. Inspiriert vom unglaublichen VetCrew',
 				feature: 'Interaktives Lernen durch Spielen mit Fokus auf Tierwohl.',
 				linkText: 'Spielen'
 			}

@@ -46,14 +46,14 @@ export const et: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strateegiline ajutreeningumäng mälu ja ruumilise kujutlusvõime jaoks. Liigu nagu kuninganna, väldi lõkse või proovi 'pimedat' režiimi!",
+					"Strateegiline ajutreeningumäng mälu ja ruumilise kujutlusvõime jaoks. Liigu nagu kuninganna, väldi lõkse või proovi 'pimedat' režiimi",
 				tech: 'Svelte + Playwright',
 				feature: 'Keeruline mängu olek ja kohene reageerimine kasutaja tegevustele.',
 				linkText: 'Proovi mängu'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interaktiivne 3D-CV Godot 4-s. Uuri, suhtle ja leia kilpkonn!',
+				description: 'Interaktiivne 3D-CV Godot 4-s. Uuri, suhtle ja leia kilpkonn',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Täielikult interaktiivne 3D-keskkond brauseris.',
 				linkText: 'Uuri 3D-s'
@@ -70,7 +70,7 @@ export const et: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Modifikatsioon mängule Valheim, mis võimaldab teatud NPC-del rääkida tehisintellekti abil. Nüüd saavad Dvergrid, kaupmehed ja ronga teha sulle seltskonda ja tuju tõsta elavate, dünaamiliste vestlustega!',
+					'Modifikatsioon mängule Valheim, mis võimaldab teatud NPC-del rääkida tehisintellekti abil. Nüüd saavad Dvergrid, kaupmehed ja ronga teha sulle seltskonda ja tuju tõsta elavate, dünaamiliste vestlustega',
 				feature: 'NPC-d kasutavad tehisintellekti reaalajas dialoogide loomiseks.',
 				linkText: "Vaata YouTube'is"
 			},
@@ -121,7 +121,7 @@ export const et: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Sari hariduslikke mänge loomadest. Mittetulunduslik südameprojekt, mille eesmärk on juhtida tähelepanu neile, kes ei suuda end ise kaitsta. Inspireeritud uskumatust VetCrew'st!",
+					"Sari hariduslikke mänge loomadest. Mittetulunduslik südameprojekt, mille eesmärk on juhtida tähelepanu neile, kes ei suuda end ise kaitsta. Inspireeritud uskumatust VetCrew'st",
 				feature: 'Interaktiivne õppimine mängu kaudu, keskendudes loomade heaolule.',
 				linkText: 'Mängi mängu'
 			}

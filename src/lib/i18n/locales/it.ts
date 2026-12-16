@@ -47,7 +47,7 @@ export const it: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Gioco strategico di allenamento cerebrale per memoria e immaginazione spaziale. Muoviti come una regina, evita le trappole o prova la modalità 'cieca'!",
+					"Gioco strategico di allenamento cerebrale per memoria e immaginazione spaziale. Muoviti come una regina, evita le trappole o prova la modalità 'cieca'",
 				tech: 'Svelte + Playwright',
 				feature: "Stato di gioco complesso e risposta istantanea alle azioni dell'utente.",
 				linkText: 'Prova il gioco'
@@ -55,7 +55,7 @@ export const it: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Curriculum 3D interattivo in Godot 4. Esplora, interagisci e trova la tartaruga!',
+					'Curriculum 3D interattivo in Godot 4. Esplora, interagisci e trova la tartaruga',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Ambiente 3D completamente interattivo nel browser.',
 				linkText: 'Esplora in 3D'
@@ -72,7 +72,7 @@ export const it: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Una mod per il gioco Valheim che permette ad alcuni NPC di parlare tramite l'IA. Ora Dvergr, mercanti e corvi possono farti compagnia e sollevarti il morale con conversazioni dinamiche e dal vivo!",
+					"Una mod per il gioco Valheim che permette ad alcuni NPC di parlare tramite l'IA. Ora Dvergr, mercanti e corvi possono farti compagnia e sollevarti il morale con conversazioni dinamiche e dal vivo",
 				feature: "Gli NPC usano l'intelligenza artificiale per generare dialoghi in tempo reale.",
 				linkText: 'Guarda su YouTube'
 			},
@@ -123,7 +123,7 @@ export const it: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Una serie di giochi educativi sugli animali. Un progetto personale senza scopo di lucro che mira a richiamare l'attenzione su chi non può proteggersi da solo. Ispirato dall'incredibile VetCrew!",
+					"Una serie di giochi educativi sugli animali. Un progetto personale senza scopo di lucro che mira a richiamare l'attenzione su chi non può proteggersi da solo. Ispirato dall'incredibile VetCrew",
 				feature: 'Apprendimento interattivo attraverso il gioco, con focus sul benessere animale.',
 				linkText: 'Gioca'
 			}

@@ -47,7 +47,7 @@ export const is: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Stefnumótandi heilaþjálfunarleikur fyrir minni og rýmisskilning. Færðu þig eins og drottning, forðastu gildrur eða prófaðu „blinda“ hátt!',
+					'Stefnumótandi heilaþjálfunarleikur fyrir minni og rýmisskilning. Færðu þig eins og drottning, forðastu gildrur eða prófaðu „blinda“ hátt',
 				tech: 'Svelte + Playwright',
 				feature: 'Flókið leikjaástand og tafarlaus viðbrögð við aðgerðum notandans.',
 				linkText: 'Prófa leikinn'
@@ -55,7 +55,7 @@ export const is: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Gagnvirk 3D ferilskrá í Godot 4. Kannaðu, hafðu samskipti við hluti og finndu skjaldbökuna!',
+					'Gagnvirk 3D ferilskrá í Godot 4. Kannaðu, hafðu samskipti við hluti og finndu skjaldbökuna',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Fullkomlega gagnvirkt 3D umhverfi í vafranum.',
 				linkText: 'Kanna í 3D'
@@ -72,7 +72,7 @@ export const is: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Viðbót fyrir leikinn Valheim sem gerir ákveðnum NPC-um kleift að tala með hjálp gervigreindar. Nú geta Dvergrar, kaupmenn og hrafnar haldið þér félagsskap og lyft andanum með lifandi, kvikum samtölum!',
+					'Viðbót fyrir leikinn Valheim sem gerir ákveðnum NPC-um kleift að tala með hjálp gervigreindar. Nú geta Dvergrar, kaupmenn og hrafnar haldið þér félagsskap og lyft andanum með lifandi, kvikum samtölum',
 				feature: 'NPC-ar nota gervigreind til að búa til samtöl í rauntíma.',
 				linkText: 'Sjá á YouTube'
 			},
@@ -123,7 +123,7 @@ export const is: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Röð fræðsluleikja um dýr. Sjálfboðið hjartaverkefni sem miðar að því að vekja athygli á þeim sem geta ekki varið sig sjálf. Innblásið af hinu ótrúlega VetCrew!',
+					'Röð fræðsluleikja um dýr. Sjálfboðið hjartaverkefni sem miðar að því að vekja athygli á þeim sem geta ekki varið sig sjálf. Innblásið af hinu ótrúlega VetCrew',
 				feature: 'Gagnvirkt nám í gegnum leik með áherslu á velferð dýra.',
 				linkText: 'Spila'
 			}

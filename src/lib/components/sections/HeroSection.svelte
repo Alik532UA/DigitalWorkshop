@@ -173,7 +173,7 @@
 
 	.photo-wrapper:hover {
 		transform: scale(1.05) rotate(2deg);
-		box-shadow: 0 0 40px color-mix(in srgb, var(--accent-primary), transparent 60%);
+		box-shadow: none;
 		border-color: var(--accent-primary);
 	}
 
@@ -222,7 +222,7 @@
 		cursor: pointer;
 		border-radius: 40px;
 		transition: var(--transition);
-		animation: slow-pulse 6s infinite ease-in-out;
+		animation: none;
 		animation-delay: var(--delay);
 		vertical-align: middle;
 		backdrop-filter: var(--glass-blur);
@@ -233,7 +233,7 @@
 		border-color: var(--btn-color);
 		color: var(--btn-color);
 		transform: scale(1.05);
-		box-shadow: 0 0 20px color-mix(in srgb, var(--btn-color), transparent 75%);
+		box-shadow: none;
 	}
 
 	@keyframes slow-pulse {
@@ -245,7 +245,7 @@
 		}
 		50% {
 			transform: scale(1.02);
-			box-shadow: 0 0 12px color-mix(in srgb, var(--btn-color), transparent 80%);
+			box-shadow: none;
 			border-color: color-mix(in srgb, var(--btn-color), transparent 60%);
 		}
 	}

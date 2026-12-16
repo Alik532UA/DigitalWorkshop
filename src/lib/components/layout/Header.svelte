@@ -368,7 +368,7 @@
 
 	.arc-btn.active {
 		background: var(--tab-color);
-		font-weight: 800;
+		font-weight: 600;
 		box-shadow:
 			0 0 0 4px rgba(255, 255, 255, 0.3),
 			0 8px 20px rgba(0, 0, 0, 0.2);
@@ -480,10 +480,10 @@
 
 	:global(.settings-group .label) {
 		font-size: 0.75rem;
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.05em;
 		color: var(--text-secondary);
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	:global(.settings-group .options) {
@@ -509,7 +509,7 @@
 	:global(.settings-group .options button.active) {
 		background: var(--accent-primary);
 		color: #1a1a1a;
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	/* The language row can hold 20+ two-letter codes; unlike the 3-item theme
@@ -551,7 +551,7 @@
 		height: 8px;
 		border-radius: 50%;
 		background: var(--tab-color);
-		box-shadow: 0 0 8px var(--tab-color);
+		box-shadow: none;
 	}
 
 	.mobile-nav-item.active {

@@ -49,7 +49,7 @@ export const ca: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Joc estratègic d'entrenament mental per a la memòria i la imaginació espacial. Mou-te com una reina, evita les trampes o prova el mode «a cegues»!",
+					"Joc estratègic d'entrenament mental per a la memòria i la imaginació espacial. Mou-te com una reina, evita les trampes o prova el mode «a cegues»",
 				tech: 'Svelte + Playwright',
 				feature: "Estat de joc complex i resposta immediata a les accions de l'usuari.",
 				linkText: 'Prova el joc'
@@ -57,7 +57,7 @@ export const ca: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Currículum 3D interactiu fet amb Godot 4. Explora, interactua i troba la tortuga!',
+					'Currículum 3D interactiu fet amb Godot 4. Explora, interactua i troba la tortuga',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Entorn 3D completament interactiu al navegador.',
 				linkText: 'Explora en 3D'
@@ -74,7 +74,7 @@ export const ca: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Un mod per al joc Valheim que permet que alguns NPC parlin gràcies a la IA. Ara els Dvergr, els mercaders i els corbs et poden fer companyia i animar-te amb converses vives i dinàmiques!',
+					'Un mod per al joc Valheim que permet que alguns NPC parlin gràcies a la IA. Ara els Dvergr, els mercaders i els corbs et poden fer companyia i animar-te amb converses vives i dinàmiques',
 				feature: 'Els NPC fan servir intel·ligència artificial per generar diàlegs en temps real.',
 				linkText: 'Mira-ho a YouTube'
 			},
@@ -125,7 +125,7 @@ export const ca: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Una sèrie de jocs educatius sobre animals. Un projecte sense ànim de lucre fet amb el cor per cridar l'atenció sobre els qui no es poden defensar. Inspirat en l'increïble VetCrew!",
+					"Una sèrie de jocs educatius sobre animals. Un projecte sense ànim de lucre fet amb el cor per cridar l'atenció sobre els qui no es poden defensar. Inspirat en l'increïble VetCrew",
 				feature: 'Aprenentatge interactiu a través del joc amb el focus en el benestar animal.',
 				linkText: 'Juga'
 			}

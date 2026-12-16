@@ -48,7 +48,7 @@ export const da: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strategisk hjernetræningsspil for hukommelse og rumlig forestillingsevne. Bevæg dig som en dronning, undgå fælder eller prøv den „blinde“ tilstand!',
+					'Strategisk hjernetræningsspil for hukommelse og rumlig forestillingsevne. Bevæg dig som en dronning, undgå fælder eller prøv den „blinde“ tilstand',
 				tech: 'Svelte + Playwright',
 				feature: 'Kompleks spiltilstand og øjeblikkelig reaktion på brugerhandlinger.',
 				linkText: 'Prøv spillet'
@@ -56,7 +56,7 @@ export const da: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktivt 3D-CV i Godot 4. Udforsk, interagér med objekter og find skildpadden!',
+					'Interaktivt 3D-CV i Godot 4. Udforsk, interagér med objekter og find skildpadden',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Fuldt interaktivt 3D-miljø i browseren.',
 				linkText: 'Udforsk i 3D'
@@ -73,7 +73,7 @@ export const da: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"En mod til spillet Valheim, der gør det muligt for visse NPC'er at tale ved hjælp af AI. Nu kan Dvergr, købmænd og ravne holde dig med selskab og løfte humøret med levende, dynamiske samtaler!",
+					"En mod til spillet Valheim, der gør det muligt for visse NPC'er at tale ved hjælp af AI. Nu kan Dvergr, købmænd og ravne holde dig med selskab og løfte humøret med levende, dynamiske samtaler",
 				feature: "NPC'er bruger kunstig intelligens til at generere dialoger i realtid.",
 				linkText: 'Se på YouTube'
 			},
@@ -124,7 +124,7 @@ export const da: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'En serie pædagogiske spil om dyr. Et almennyttigt hjerteprojekt, der har til formål at henlede opmærksomheden på dem, der ikke kan beskytte sig selv. Inspireret af det utrolige VetCrew!',
+					'En serie pædagogiske spil om dyr. Et almennyttigt hjerteprojekt, der har til formål at henlede opmærksomheden på dem, der ikke kan beskytte sig selv. Inspireret af det utrolige VetCrew',
 				feature: 'Interaktiv læring gennem leg med fokus på dyrevelfærd.',
 				linkText: 'Spil'
 			}

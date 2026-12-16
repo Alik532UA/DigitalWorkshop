@@ -49,7 +49,7 @@ export const cy: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Gêm hyfforddi ymennydd strategol ar gyfer cof a dychymyg gofodol. Symudwch fel brenhines, osgowch faglau, neu rhowch gynnig ar y modd 'dall'!",
+					"Gêm hyfforddi ymennydd strategol ar gyfer cof a dychymyg gofodol. Symudwch fel brenhines, osgowch faglau, neu rhowch gynnig ar y modd 'dall'",
 				tech: 'Svelte + Playwright',
 				feature: 'Cyflwr gêm cymhleth ac ymateb ar unwaith i weithredoedd y defnyddiwr.',
 				linkText: 'Rhowch gynnig ar y Gêm'
@@ -57,7 +57,7 @@ export const cy: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					"CV 3D rhyngweithiol yn Godot 4. Archwiliwch, rhyngweithiwch, a dewch o hyd i'r crwban!",
+					"CV 3D rhyngweithiol yn Godot 4. Archwiliwch, rhyngweithiwch, a dewch o hyd i'r crwban",
 				tech: 'Godot 4 (GDExtension)',
 				feature: "Amgylchedd 3D sy'n gwbl ryngweithiol yn y porwr.",
 				linkText: 'Archwilio mewn 3D'
@@ -74,7 +74,7 @@ export const cy: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					"Mod ar gyfer y gêm Valheim sy'n caniatáu i NPCau penodol siarad gan ddefnyddio AI. Nawr gall Dvergr, masnachwyr, a chigfrain gadw cwmni i chi a chodi'ch calon gyda sgyrsiau byw, deinamig!",
+					"Mod ar gyfer y gêm Valheim sy'n caniatáu i NPCau penodol siarad gan ddefnyddio AI. Nawr gall Dvergr, masnachwyr, a chigfrain gadw cwmni i chi a chodi'ch calon gyda sgyrsiau byw, deinamig",
 				feature: "Mae NPCau'n defnyddio deallusrwydd artiffisial i gynhyrchu deialogau amser real.",
 				linkText: 'Gwylio ar YouTube'
 			},
@@ -126,7 +126,7 @@ export const cy: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					"Cyfres o gemau addysgol am anifeiliaid. Prosiect cariad di-elw sy'n anelu at ddenu sylw at y rhai na allant amddiffyn eu hunain. Ysbrydolwyd gan y VetCrew anhygoel!",
+					"Cyfres o gemau addysgol am anifeiliaid. Prosiect cariad di-elw sy'n anelu at ddenu sylw at y rhai na allant amddiffyn eu hunain. Ysbrydolwyd gan y VetCrew anhygoel",
 				feature: 'Dysgu rhyngweithiol trwy chwarae gyda phwyslais ar les anifeiliaid.',
 				linkText: "Chwarae'r Gêm"
 			}

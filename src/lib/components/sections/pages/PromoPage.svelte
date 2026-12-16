@@ -130,7 +130,7 @@
 	}
 	.bullet {
 		color: var(--accent-primary);
-		font-weight: bold;
+		font-weight: 600;
 	}
 	.faq-spacer {
 		height: 10px;

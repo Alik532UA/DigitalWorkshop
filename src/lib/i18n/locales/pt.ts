@@ -47,7 +47,7 @@ export const pt: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Jogo estratégico de treino cerebral para a memória e a imaginação espacial. Mova-se como uma rainha, evite armadilhas ou experimente o modo 'cego'!",
+					"Jogo estratégico de treino cerebral para a memória e a imaginação espacial. Mova-se como uma rainha, evite armadilhas ou experimente o modo 'cego'",
 				tech: 'Svelte + Playwright',
 				feature: 'Estado de jogo complexo e resposta instantânea às ações do utilizador.',
 				linkText: 'Experimentar o jogo'
@@ -55,7 +55,7 @@ export const pt: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Currículo 3D interativo em Godot 4. Explore, interaja e encontre a tartaruga!',
+					'Currículo 3D interativo em Godot 4. Explore, interaja e encontre a tartaruga',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Ambiente 3D totalmente interativo no navegador.',
 				linkText: 'Explorar em 3D'
@@ -72,7 +72,7 @@ export const pt: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Um mod para o jogo Valheim que permite que certos NPCs falem através de IA. Agora, os Dvergr, mercadores e corvos podem fazer-lhe companhia e animar o seu dia com conversas dinâmicas e ao vivo!',
+					'Um mod para o jogo Valheim que permite que certos NPCs falem através de IA. Agora, os Dvergr, mercadores e corvos podem fazer-lhe companhia e animar o seu dia com conversas dinâmicas e ao vivo',
 				feature: 'Os NPCs usam inteligência artificial para gerar diálogos em tempo real.',
 				linkText: 'Ver no YouTube'
 			},
@@ -122,7 +122,7 @@ export const pt: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Uma série de jogos educativos sobre animais. Um projeto pessoal sem fins lucrativos, cujo objetivo é chamar a atenção para quem não se pode proteger a si próprio. Inspirado pela incrível VetCrew!',
+					'Uma série de jogos educativos sobre animais. Um projeto pessoal sem fins lucrativos, cujo objetivo é chamar a atenção para quem não se pode proteger a si próprio. Inspirado pela incrível VetCrew',
 				feature: 'Aprendizagem interativa através do jogo, com foco no bem-estar animal.',
 				linkText: 'Jogar'
 			}

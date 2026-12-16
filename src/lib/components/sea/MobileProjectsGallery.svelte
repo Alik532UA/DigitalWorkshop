@@ -301,7 +301,7 @@
 	}
 	.project-title {
 		font-size: 0.92rem;
-		font-weight: 700;
+		font-weight: 600;
 		line-height: 1.25;
 		color: #ffffff;
 		text-align: center;

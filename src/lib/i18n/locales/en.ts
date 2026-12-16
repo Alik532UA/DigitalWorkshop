@@ -53,14 +53,14 @@ export const en: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					"Strategic brain-training game for memory and spatial imagination. Move like a queen, avoid traps, or try the 'blind' mode!",
+					"Strategic brain-training game for memory and spatial imagination. Move like a queen, avoid traps, or try the 'blind' mode",
 				tech: 'Svelte + Playwright',
 				feature: 'Complex game state and instant response to user actions.',
 				linkText: 'Try Game'
 			},
 			cv3d: {
 				title: '3D CV Experience',
-				description: 'Interactive 3D CV in Godot 4. Explore, interact, and find the turtle!',
+				description: 'Interactive 3D CV in Godot 4. Explore, interact, and find the turtle',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Fully interactive 3D environment in the browser.',
 				linkText: 'Explore 3D'
@@ -77,7 +77,7 @@ export const en: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'A mod for the game Valheim that allows certain NPCs to speak using AI. Now Dvergrs, merchants, and ravens can keep you company and lift your spirits with live, dynamic conversations!',
+					'A mod for the game Valheim that allows certain NPCs to speak using AI. Now Dvergrs, merchants, and ravens can keep you company and lift your spirits with live, dynamic conversations',
 				feature: 'NPCs use artificial intelligence to generate real-time dialogues.',
 				linkText: 'Watch on YouTube'
 			},
@@ -128,7 +128,7 @@ export const en: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'A series of educational games about animals. A non-profit passion project aimed at bringing attention to those who cannot protect themselves. Inspired by the incredible VetCrew!',
+					'A series of educational games about animals. A non-profit passion project aimed at bringing attention to those who cannot protect themselves. Inspired by the incredible VetCrew',
 				feature: 'Interactive learning through play with a focus on animal welfare.',
 				linkText: 'Play the Game'
 			}

@@ -45,7 +45,7 @@ export const hr: Translations = {
 			mindstep: {
 				title: 'MindStep',
 				description:
-					'Strateška igra za trening mozga za pamćenje i prostornu maštu. Kreći se kao dama, izbjegavaj zamke ili isprobaj „slijepi“ način rada!',
+					'Strateška igra za trening mozga za pamćenje i prostornu maštu. Kreći se kao dama, izbjegavaj zamke ili isprobaj „slijepi“ način rada',
 				tech: 'Svelte + Playwright',
 				feature: 'Kompleksno stanje igre i trenutna reakcija na korisničke akcije.',
 				linkText: 'Isprobaj igru'
@@ -53,7 +53,7 @@ export const hr: Translations = {
 			cv3d: {
 				title: '3D CV Experience',
 				description:
-					'Interaktivni 3D životopis u Godotu 4. Istražuj, komuniciraj s objektima i pronađi kornjaču!',
+					'Interaktivni 3D životopis u Godotu 4. Istražuj, komuniciraj s objektima i pronađi kornjaču',
 				tech: 'Godot 4 (GDExtension)',
 				feature: 'Potpuno interaktivno 3D okruženje u pregledniku.',
 				linkText: 'Istraži u 3D-u'
@@ -70,7 +70,7 @@ export const hr: Translations = {
 				title: 'And Dvergr Shall Speak AI',
 				tech: 'C#',
 				description:
-					'Mod za igru Valheim koji omogućuje određenim NPC-jevima da govore pomoću AI-ja. Sada vam Dvergri, trgovci i gavrani mogu praviti društvo i podizati raspoloženje živim, dinamičnim razgovorima!',
+					'Mod za igru Valheim koji omogućuje određenim NPC-jevima da govore pomoću AI-ja. Sada vam Dvergri, trgovci i gavrani mogu praviti društvo i podizati raspoloženje živim, dinamičnim razgovorima',
 				feature:
 					'NPC-jevi koriste umjetnu inteligenciju za generiranje dijaloga u stvarnom vremenu.',
 				linkText: 'Pogledaj na YouTubeu'
@@ -122,7 +122,7 @@ export const hr: Translations = {
 				title: 'VetCrew Games',
 				tech: 'Svelte',
 				description:
-					'Serija edukativnih igara o životinjama. Neprofitni osobni projekt s ciljem skretanja pažnje na one koji se ne mogu sami zaštititi. Inspirirano nevjerojatnim VetCrew-om!',
+					'Serija edukativnih igara o životinjama. Neprofitni osobni projekt s ciljem skretanja pažnje na one koji se ne mogu sami zaštititi. Inspirirano nevjerojatnim VetCrew-om',
 				feature: 'Interaktivno učenje kroz igru s fokusom na dobrobit životinja.',
 				linkText: 'Igraj'
 			}
