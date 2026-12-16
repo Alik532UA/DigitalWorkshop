@@ -184,7 +184,6 @@
 		padding: 20px;
 		background: rgba(0, 0, 0, 0.55);
 		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 	}
 
 	.qr-card {

@@ -405,7 +405,6 @@
 		border: 1px solid rgba(255, 255, 255, 0.42);
 		background: rgba(255, 255, 255, 0.22);
 		backdrop-filter: blur(6px);
-		-webkit-backdrop-filter: blur(6px);
 		color: #ffffff;
 		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
 		transition:

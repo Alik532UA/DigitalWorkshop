@@ -181,7 +181,6 @@
 		height: 100%;
 		background: rgba(3, 10, 22, 0.75);
 		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
 		border: none;
 		cursor: pointer;
 		padding: 0;

@@ -190,7 +190,6 @@
 		width: 100%;
 		height: 100%;
 		backdrop-filter: var(--glass-blur);
-		-webkit-backdrop-filter: var(--glass-blur);
 		mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M -50 200 L 1050 200 L 1050 100 Q 500 -20 -50 100 Z" /></svg>');
 		mask-size: 100% 100%;
 		-webkit-mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M -50 200 L 1050 200 L 1050 100 Q 500 -20 -50 100 Z" /></svg>');

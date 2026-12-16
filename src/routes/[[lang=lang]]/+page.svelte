@@ -17,7 +17,6 @@
 	import { ClockState } from '#lib/controllers/ClockState.svelte.ts';
 
 	import TopControls from '#lib/components/sea/TopControls.svelte';
-	import HeroIdentity from '#lib/components/sea/HeroIdentity.svelte';
 	import LeftCarousel from '#lib/components/sea/LeftCarousel.svelte';
 	import MobileProjectsGallery from '#lib/components/sea/MobileProjectsGallery.svelte';
 	import SeaBackdrop from '#lib/components/sea/SeaBackdrop.svelte';
@@ -425,7 +424,6 @@
 									<span class="desktop-text">{t.hero.description_sea_desktop}</span>
 									<span class="mobile-text">{t.hero.description_sea_mobile}</span>
 								</p>
-								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
 									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
 									<a href={config.telegramUrl}
@@ -465,7 +463,6 @@
 								<p class="tab-intro">
 									{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}
 								</p>
-								<HeroIdentity />
 								<ContactDropdown customStyle="margin-top: 2rem;">
 									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
 									<a href={config.telegramUrl}
@@ -809,11 +806,9 @@
 	@keyframes blurIn {
 		0% {
 			backdrop-filter: blur(0px);
-			-webkit-backdrop-filter: blur(0px);
 		}
 		100% {
 			backdrop-filter: blur(20px);
-			-webkit-backdrop-filter: blur(20px);
 		}
 	}
 
@@ -826,7 +821,6 @@
 
 	.slide-wrapper.active .info-block::before {
 		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
 		background: rgba(0, 0, 0, 0.25);
 
 		/* Використовуємо animation замість transition для блюру, щоб воно працювало при монтуванні (зміна вкладки) */
@@ -871,7 +865,6 @@
 		/* Початковий стан: прозорий, щоб не навантажувати неактивні слайди */
 		background: rgba(0, 0, 0, 0);
 		backdrop-filter: blur(0px);
-		-webkit-backdrop-filter: blur(0px);
 		will-change: backdrop-filter;
 		transition:
 			backdrop-filter 0.3s ease,
@@ -881,7 +874,6 @@
 
 	.sea-container.clock-active .info-block::before {
 		backdrop-filter: blur(0px);
-		-webkit-backdrop-filter: blur(0px);
 		transition:
 			backdrop-filter 0.1s ease,
 			-webkit-backdrop-filter 0.1s ease;
@@ -1214,7 +1206,6 @@
 		justify-content: center;
 		background: rgba(255, 255, 255, 0.1);
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		-webkit-mask-image: var(--mask-url);
 		mask-image: var(--mask-url);
 		-webkit-mask-size: contain;

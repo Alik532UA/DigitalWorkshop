@@ -260,7 +260,6 @@
 
 		/* Glass panel styles */
 		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
 		background: rgba(0, 0, 0, 0.25);
 		box-shadow:
 			0 20px 50px rgba(0, 0, 0, 0.5),

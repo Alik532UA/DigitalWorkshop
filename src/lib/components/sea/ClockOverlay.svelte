@@ -393,7 +393,6 @@
 		border-radius: 50%;
 		background: rgba(0, 0, 0, 0.3);
 		backdrop-filter: blur(20px);
-		-webkit-backdrop-filter: blur(20px);
 
 		/* Default animation when switching clocks (no delay, smooth transition) */
 		animation: clockBlurIn 0.4s ease backwards;
@@ -512,11 +511,9 @@
 	@keyframes clockBlurIn {
 		0% {
 			backdrop-filter: blur(0px);
-			-webkit-backdrop-filter: blur(0px);
 		}
 		100% {
 			backdrop-filter: blur(20px);
-			-webkit-backdrop-filter: blur(20px);
 		}
 	}
 </style>
