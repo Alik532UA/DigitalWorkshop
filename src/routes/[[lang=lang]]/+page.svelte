@@ -226,6 +226,8 @@
 	data-hovered-tab={state.hoveredTab || ''}
 	class:lang-changing={langState.isChanging}
 >
+	<h1 class="visually-hidden">DigitalWorkshop</h1>
+
 	<SeaBackdrop />
 
 	{#if !state.isMobile}
