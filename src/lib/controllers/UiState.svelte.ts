@@ -97,6 +97,13 @@ export class ThemeState {
 	current = $state<ThemeType>('dark');
 	isChanging = $state(false);
 
+	/**
+	 * Тема взята зі схеми ОС, а не з посилання чи вибору. Така тема не йде в
+	 * адресу: інакше після перезавантаження вона читалася б як `?theme=` і
+	 * переставала їхати за системою.
+	 */
+	followsSystem = $state(false);
+
 	constructor() {}
 
 	/**
@@ -129,20 +136,22 @@ export class ThemeState {
 		const systemQuery = window.matchMedia(PREFERS_DARK);
 
 		if (isTheme(themeParam)) {
-			// Тема в адресі — вибір: посилання з `?theme=` шлють саме щоб
-			// показати її, тож вона лишається й після переходу на інші сторінки.
-			this.set(themeParam);
+			// Тема з посилання діє на цей візит, включно з переходами між
+			// сторінками, але НЕ пишеться у сховище: посилання обирав той, хто його
+			// надіслав, і збережений вибір відвідувача воно не перекреслює.
+			this.apply(themeParam);
 		} else if (isTheme(stored)) {
 			// Уже збережене повторно писати нема потреби.
 			this.apply(stored);
 		} else {
+			this.followsSystem = true;
 			this.apply(systemQuery.matches ? 'dark' : 'light');
 		}
 
 		// Системна схема змінюється поки сторінка відкрита — доти, доки
 		// користувач не зафіксував вибір сам.
 		const handler = (e: MediaQueryListEvent) => {
-			if (storage.get('theme') === null) {
+			if (this.followsSystem && storage.get('theme') === null) {
 				this.apply(e.matches ? 'dark' : 'light');
 			}
 		};
@@ -160,7 +169,12 @@ export class ThemeState {
 	}
 
 	async setWithAnimation(theme: ThemeType) {
-		if (this.current === theme) return;
+		if (this.current === theme) {
+			// Обрали те, що вже показано посиланням чи системою: міняти нема чого,
+			// але тепер це вибір самої людини, і він запам'ятовується.
+			this.set(theme);
+			return;
+		}
 
 		this.isChanging = true;
 		// Даємо час на початок анімації блюру
@@ -272,6 +286,7 @@ export class ThemeState {
 
 	set(theme: ThemeType) {
 		this.previewed = null;
+		this.followsSystem = false;
 		this.startThemeShift();
 		this.apply(theme);
 		if (browser) {
@@ -385,7 +400,7 @@ export function setUiState() {
 					}
 
 					// Theme Sync
-					if (currentTheme !== 'dark') {
+					if (currentTheme !== 'dark' && !theme.followsSystem) {
 						if (params.get('theme') !== currentTheme) {
 							params.set('theme', currentTheme);
 							changed = true;

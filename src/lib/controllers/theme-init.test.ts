@@ -124,7 +124,7 @@ describe('початкова тема', () => {
 		expect(theme.current).toBe('colorful');
 	});
 
-	it('?theme= має перевагу над збереженим і запам`ятовується', async () => {
+	it('?theme= має перевагу над збереженим, але його не змінює', async () => {
 		const store = makeStorage({ [KEY]: 'dark' });
 		vi.stubGlobal('localStorage', store);
 		stubMatchMedia(true);
@@ -134,6 +134,32 @@ describe('початкова тема', () => {
 		theme.init();
 
 		expect(theme.current).toBe('light');
+		expect(store.getItem(KEY), 'посилання переписало вибір відвідувача').toBe('dark');
+	});
+
+	it('?theme= не стає збереженим вибором і тоді, коли вибору не було', async () => {
+		const store = makeStorage();
+		vi.stubGlobal('localStorage', store);
+		stubMatchMedia(true);
+		window.history.replaceState({}, '', '/?theme=colorful');
+
+		const theme = await newThemeState();
+		theme.init();
+
+		expect(theme.current).toBe('colorful');
+		expect(store.getItem(KEY)).toBeNull();
+	});
+
+	it('вибір тієї самої теми, що прийшла з посиланням, запам`ятовується', async () => {
+		const store = makeStorage({ [KEY]: 'dark' });
+		vi.stubGlobal('localStorage', store);
+		stubMatchMedia(true);
+		window.history.replaceState({}, '', '/?theme=light');
+
+		const theme = await newThemeState();
+		theme.init();
+		await theme.setWithAnimation('light');
+
 		expect(store.getItem(KEY)).toBe('light');
 	});
 
@@ -186,6 +212,30 @@ describe('синхронізація зі схемою ОС', () => {
 		system.emit(true);
 
 		expect(theme.current, 'вибір користувача перебито системною схемою').toBe('colorful');
+	});
+
+	it('тему з посилання зміна схеми ОС не перебиває', async () => {
+		vi.stubGlobal('localStorage', makeStorage());
+		const system = stubMatchMedia(false);
+		window.history.replaceState({}, '', '/?theme=colorful');
+
+		const theme = await newThemeState();
+		theme.init();
+		system.emit(true);
+
+		expect(theme.current).toBe('colorful');
+	});
+
+	it('лише тема від системи позначена як системна — в адресу йде решта', async () => {
+		vi.stubGlobal('localStorage', makeStorage());
+		stubMatchMedia(false);
+
+		const theme = await newThemeState();
+		theme.init();
+		expect(theme.followsSystem).toBe(true);
+
+		theme.set('light');
+		expect(theme.followsSystem).toBe(false);
 	});
 
 	it('cleanup знімає підписку — інакше слухач лишається на кожен монтаж', async () => {
