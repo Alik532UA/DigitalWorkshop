@@ -15,7 +15,8 @@ export const et: Translations = {
 		language: 'Keel',
 		theme: 'Teema',
 		close: 'Sulge',
-		menu: 'Menüü'
+		menu: 'Menüü',
+		skipToContent: 'Liigu põhisisu juurde'
 	},
 	hero: {
 		greeting:

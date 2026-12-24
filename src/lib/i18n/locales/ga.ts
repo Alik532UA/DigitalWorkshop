@@ -15,7 +15,8 @@ export const ga: Translations = {
 		language: 'Teanga',
 		theme: 'Téama',
 		close: 'Dún',
-		menu: 'Roghchlár'
+		menu: 'Roghchlár',
+		skipToContent: 'Téigh go dtí an príomhábhar'
 	},
 	hero: {
 		greeting:

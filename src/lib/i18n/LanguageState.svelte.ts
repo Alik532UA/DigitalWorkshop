@@ -265,6 +265,8 @@ export type Translations = {
 		theme: string;
 		close: string;
 		menu: string;
+		/** Перше посилання сторінки, видиме лише у фокусі (A11Y-SKIP-LINK) */
+		skipToContent: string;
 	};
 	hero: {
 		greeting: string;

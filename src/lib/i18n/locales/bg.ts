@@ -15,7 +15,8 @@ export const bg: Translations = {
 		language: 'Език',
 		theme: 'Тема',
 		close: 'Затвори',
-		menu: 'Меню'
+		menu: 'Меню',
+		skipToContent: 'Към основното съдържание'
 	},
 	hero: {
 		greeting:

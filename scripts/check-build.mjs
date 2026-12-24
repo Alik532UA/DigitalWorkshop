@@ -266,6 +266,20 @@ for (const file of files) {
 
 	if (!/<title>[^<]{5,}<\/title>/.test(html)) fail(`${file}: title відсутній або надто короткий`);
 
+	// Перша зупинка Tab — «Перейти до вмісту», і її ціль приймає фокус
+	// (A11Y-SKIP-LINK). Макет і ціль живуть у різних файлах, тож розійтися вони
+	// можуть мовчки: посилання лишиться, а вести буде в нікуди.
+	const body = html.slice(html.indexOf('<body'));
+	const firstControl = body.match(/<(?:a|button|input|select|textarea)\s[^>]*>/)?.[0] ?? '';
+	const skipTarget = /data-testid="skip-link"/.test(firstControl)
+		? firstControl.match(/href="#([^"]+)"/)?.[1]
+		: undefined;
+	if (!skipTarget) {
+		fail(`${file}: перший елемент керування не skip link — ${firstControl.slice(0, 90)}`);
+	} else if (!new RegExp(`<[^>]* id="${skipTarget}"[^>]* tabindex="-1"`).test(body)) {
+		fail(`${file}: skip link веде на #${skipTarget}, а такої цілі з tabindex="-1" немає`);
+	}
+
 	// JSON-LD віддано літералом замість даних (SEO-v8 § 3.2).
 	if (/ld\+json"[^>]*>\s*\{JSON/.test(html)) {
 		fail(

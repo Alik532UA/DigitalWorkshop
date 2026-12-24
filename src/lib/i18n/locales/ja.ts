@@ -15,7 +15,8 @@ export const ja: Translations = {
 		language: '言語',
 		theme: 'テーマ',
 		close: '閉じる',
-		menu: 'メニュー'
+		menu: 'メニュー',
+		skipToContent: 'メインコンテンツへスキップ'
 	},
 	hero: {
 		greeting:

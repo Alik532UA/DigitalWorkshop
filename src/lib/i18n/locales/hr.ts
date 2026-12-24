@@ -15,7 +15,8 @@ export const hr: Translations = {
 		language: 'Jezik',
 		theme: 'Tema',
 		close: 'Zatvori',
-		menu: 'Izbornik'
+		menu: 'Izbornik',
+		skipToContent: 'Prijeđi na glavni sadržaj'
 	},
 	hero: {
 		greeting: 'Bok, ja sam Alik!\nStvaram moderne [[website]], interaktivne [[apps]] i [[games]].',

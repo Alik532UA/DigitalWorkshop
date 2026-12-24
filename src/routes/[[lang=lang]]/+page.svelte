@@ -302,7 +302,8 @@
 		{/await}
 	{/if}
 
-	<div class="info-layout" role="presentation">
+	<!-- `tabindex="-1"` — ціль посилання «Перейти до вмісту» з кореневого макета. -->
+	<div id="slides" class="info-layout" tabindex="-1">
 		<!-- Navigation arrows (Vertical on desktop, in header on mobile) -->
 		<div
 			class="slide-nav-arrows"

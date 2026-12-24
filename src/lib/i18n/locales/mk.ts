@@ -15,7 +15,8 @@ export const mk: Translations = {
 		language: 'Јазик',
 		theme: 'Тема',
 		close: 'Затвори',
-		menu: 'Мени'
+		menu: 'Мени',
+		skipToContent: 'Оди на главната содржина'
 	},
 	hero: {
 		greeting:

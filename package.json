@@ -1,7 +1,7 @@
 {
 	"name": "digital-workshop-svelte",
 	"private": true,
-	"version": "0.0.363",
+	"version": "0.0.364",
 	"type": "module",
 	"engines": {
 		"node": ">=24"

@@ -32,6 +32,7 @@
 	import DynamicBackground from '#lib/components/layout/DynamicBackground.svelte';
 	import LogCopyButton from '#lib/components/ui/LogCopyButton.svelte';
 	import ErrorFallback from '#lib/components/ui/ErrorFallback.svelte';
+	import SkipLink from '#lib/components/ui/SkipLink.svelte';
 	import { dev } from '$app/env';
 	import '../app.css';
 
@@ -209,6 +210,10 @@
 
 <SEO />
 
+<!-- Першим у розмітці, тобто першою зупинкою Tab. На головній увесь екран лежить
+     у `<main>` разом із каруселлю та кнопками, тож там ціль — самі слайди. -->
+<SkipLink target={page.route.id === LANGUAGE_ROUTE_ID ? 'slides' : 'main-content'} />
+
 {#if isArchive}
 	{#key tabs.current + theme.current}
 		<div
@@ -244,7 +249,7 @@
 		<LeftSideArc />
 	{/if}
 
-	<main class="main-content" class:archive-padding={isArchive}>
+	<main id="main-content" tabindex="-1" class="main-content" class:archive-padding={isArchive}>
 		<div class="page-scroll-area">
 			<!-- Другого виклику `console.error` тут немає навмисно: `logService`
                  у продакшні сам дублює рівень `error` у консоль, а в dev виводить

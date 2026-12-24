@@ -15,7 +15,8 @@ export const fr: Translations = {
 		language: 'Langue',
 		theme: 'Thème',
 		close: 'Fermer',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Aller au contenu principal'
 	},
 	hero: {
 		greeting:

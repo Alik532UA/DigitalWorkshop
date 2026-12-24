@@ -15,7 +15,8 @@ export const sv: Translations = {
 		language: 'Språk',
 		theme: 'Tema',
 		close: 'Stäng',
-		menu: 'Meny'
+		menu: 'Meny',
+		skipToContent: 'Hoppa till huvudinnehållet'
 	},
 	hero: {
 		greeting:

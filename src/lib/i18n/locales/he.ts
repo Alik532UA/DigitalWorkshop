@@ -18,7 +18,8 @@ export const he: Translations = {
 		language: 'שפה',
 		theme: 'ערכת נושא',
 		close: 'סגור',
-		menu: 'תפריט'
+		menu: 'תפריט',
+		skipToContent: 'דלג לתוכן הראשי'
 	},
 	hero: {
 		greeting: 'היי, אני אליק!\nאני בונה [[website]] מודרניים, [[apps]] אינטראקטיביות ו-[[games]].',

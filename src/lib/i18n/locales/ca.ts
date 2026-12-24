@@ -15,7 +15,8 @@ export const ca: Translations = {
 		language: 'Idioma',
 		theme: 'Tema',
 		close: 'Tanca',
-		menu: 'Menú'
+		menu: 'Menú',
+		skipToContent: 'Ves al contingut principal'
 	},
 	hero: {
 		greeting:

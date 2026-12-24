@@ -15,7 +15,8 @@ export const ko: Translations = {
 		language: '언어',
 		theme: '테마',
 		close: '닫기',
-		menu: '메뉴'
+		menu: '메뉴',
+		skipToContent: '본문으로 건너뛰기'
 	},
 	hero: {
 		greeting:

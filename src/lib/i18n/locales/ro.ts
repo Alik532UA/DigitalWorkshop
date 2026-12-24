@@ -15,7 +15,8 @@ export const ro: Translations = {
 		language: 'Limbă',
 		theme: 'Temă',
 		close: 'Închide',
-		menu: 'Meniu'
+		menu: 'Meniu',
+		skipToContent: 'Sari la conținutul principal'
 	},
 	hero: {
 		greeting: 'Salut, sunt Alik!\nCreez [[website]] moderne, [[apps]] interactive și [[games]].',

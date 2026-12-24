@@ -22,7 +22,8 @@ export const chk: Translations = {
 		language: 'Fos',
 		theme: 'Theme',
 		close: 'Opano',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Feilong ngeni ewe masowa lapalap'
 	},
 	hero: {
 		greeting:

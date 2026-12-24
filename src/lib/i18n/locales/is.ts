@@ -15,7 +15,8 @@ export const is: Translations = {
 		language: 'Tungumál',
 		theme: 'Þema',
 		close: 'Loka',
-		menu: 'Valmynd'
+		menu: 'Valmynd',
+		skipToContent: 'Fara í meginmál'
 	},
 	hero: {
 		greeting: 'Hæ, ég er Alik!\nÉg bý til nútímalegar [[website]], gagnvirk [[apps]] og [[games]].',

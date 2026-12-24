@@ -22,7 +22,8 @@ export const pon: Translations = {
 		language: 'Lokaia',
 		theme: 'Theme',
 		close: 'Ritidi',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Kohla ni audepe kesempwal'
 	},
 	hero: {
 		greeting:

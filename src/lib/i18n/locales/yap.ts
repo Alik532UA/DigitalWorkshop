@@ -22,7 +22,8 @@ export const yap: Translations = {
 		language: 'Thin',
 		theme: 'Theme',
 		close: 'Mith',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: "Mmarow ko n'en nib ga'ngin"
 	},
 	hero: {
 		greeting:

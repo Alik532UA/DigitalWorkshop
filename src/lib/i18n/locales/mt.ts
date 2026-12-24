@@ -15,7 +15,8 @@ export const mt: Translations = {
 		language: 'Lingwa',
 		theme: 'Tema',
 		close: 'Agħlaq',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Aqbeż għall-kontenut prinċipali'
 	},
 	hero: {
 		greeting: 'Bonġu, jien Alik!\nNibni [[website]] moderni, [[apps]] interattivi, u [[games]].',

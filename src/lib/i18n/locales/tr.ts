@@ -15,7 +15,8 @@ export const tr: Translations = {
 		language: 'Dil',
 		theme: 'Tema',
 		close: 'Kapat',
-		menu: 'Menü'
+		menu: 'Menü',
+		skipToContent: 'Ana içeriğe geç'
 	},
 	hero: {
 		greeting:

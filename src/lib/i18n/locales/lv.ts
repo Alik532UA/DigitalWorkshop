@@ -15,7 +15,8 @@ export const lv: Translations = {
 		language: 'Valoda',
 		theme: 'Tēma',
 		close: 'Aizvērt',
-		menu: 'Izvēlne'
+		menu: 'Izvēlne',
+		skipToContent: 'Pāriet uz galveno saturu'
 	},
 	hero: {
 		greeting:

@@ -15,7 +15,8 @@ export const be: Translations = {
 		language: 'Мова',
 		theme: 'Тэма',
 		close: 'Закрыць',
-		menu: 'Меню'
+		menu: 'Меню',
+		skipToContent: 'Перайсці да асноўнага зместу'
 	},
 	hero: {
 		greeting:

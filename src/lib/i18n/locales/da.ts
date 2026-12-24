@@ -15,7 +15,8 @@ export const da: Translations = {
 		language: 'Sprog',
 		theme: 'Tema',
 		close: 'Luk',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Gå til hovedindholdet'
 	},
 	hero: {
 		greeting:

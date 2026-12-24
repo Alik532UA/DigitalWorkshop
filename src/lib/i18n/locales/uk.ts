@@ -16,7 +16,8 @@ export const uk: Translations = {
 		language: 'Мова',
 		theme: 'Тема',
 		close: 'Закрити',
-		menu: 'Меню'
+		menu: 'Меню',
+		skipToContent: 'Перейти до основного вмісту'
 	},
 	hero: {
 		greeting:

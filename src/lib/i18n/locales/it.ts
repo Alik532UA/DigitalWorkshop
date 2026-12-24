@@ -15,7 +15,8 @@ export const it: Translations = {
 		language: 'Lingua',
 		theme: 'Tema',
 		close: 'Chiudi',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Vai al contenuto principale'
 	},
 	hero: {
 		greeting: 'Ciao, sono Alik!\nCreo [[website]] moderni, [[apps]] interattive e [[games]].',

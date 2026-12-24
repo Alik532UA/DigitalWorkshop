@@ -15,7 +15,8 @@ export const crh: Translations = {
 		language: 'Til',
 		theme: 'Tema',
 		close: 'Qapat',
-		menu: 'Menü'
+		menu: 'Menü',
+		skipToContent: 'Esas mündericege keç'
 	},
 	hero: {
 		greeting:

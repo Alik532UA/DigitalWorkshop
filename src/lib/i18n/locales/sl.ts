@@ -15,7 +15,8 @@ export const sl: Translations = {
 		language: 'Jezik',
 		theme: 'Tema',
 		close: 'Zapri',
-		menu: 'Meni'
+		menu: 'Meni',
+		skipToContent: 'Skoči na glavno vsebino'
 	},
 	hero: {
 		greeting:

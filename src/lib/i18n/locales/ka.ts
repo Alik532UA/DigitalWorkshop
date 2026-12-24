@@ -15,7 +15,8 @@ export const ka: Translations = {
 		language: 'ენა',
 		theme: 'თემა',
 		close: 'დახურვა',
-		menu: 'მენიუ'
+		menu: 'მენიუ',
+		skipToContent: 'ძირითად შიგთავსზე გადასვლა'
 	},
 	hero: {
 		greeting:

@@ -15,7 +15,8 @@ export const cy: Translations = {
 		language: 'Iaith',
 		theme: 'Thema',
 		close: 'Cau',
-		menu: 'Dewislen'
+		menu: 'Dewislen',
+		skipToContent: 'Neidio i’r prif gynnwys'
 	},
 	hero: {
 		greeting:

@@ -22,7 +22,8 @@ export const kos: Translations = {
 		language: 'Kas',
 		theme: 'Theme',
 		close: 'Kaeal',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Som nu ke ma yohk'
 	},
 	hero: {
 		greeting:

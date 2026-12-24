@@ -15,7 +15,8 @@ export const sk: Translations = {
 		language: 'Jazyk',
 		theme: 'Téma',
 		close: 'Zavrieť',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Prejsť na hlavný obsah'
 	},
 	hero: {
 		greeting: 'Ahoj, som Alik!\nVytváram moderné [[website]], interaktívne [[apps]] a [[games]].',

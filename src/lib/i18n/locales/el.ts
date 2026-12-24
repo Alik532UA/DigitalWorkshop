@@ -15,7 +15,8 @@ export const el: Translations = {
 		language: 'Γλώσσα',
 		theme: 'Θέμα',
 		close: 'Κλείσιμο',
-		menu: 'Μενού'
+		menu: 'Μενού',
+		skipToContent: 'Μετάβαση στο κύριο περιεχόμενο'
 	},
 	hero: {
 		greeting:

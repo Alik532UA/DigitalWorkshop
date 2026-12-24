@@ -15,7 +15,8 @@ export const sq: Translations = {
 		language: 'Gjuha',
 		theme: 'Tema',
 		close: 'Mbyll',
-		menu: 'Menyja'
+		menu: 'Menyja',
+		skipToContent: 'Kalo te përmbajtja kryesore'
 	},
 	hero: {
 		greeting:

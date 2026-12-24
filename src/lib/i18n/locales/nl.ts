@@ -15,7 +15,8 @@ export const nl: Translations = {
 		language: 'Taal',
 		theme: 'Thema',
 		close: 'Sluiten',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Ga naar de hoofdinhoud'
 	},
 	hero: {
 		greeting: 'Hoi, ik ben Alik!\nIk bouw moderne [[website]], interactieve [[apps]] en [[games]].',

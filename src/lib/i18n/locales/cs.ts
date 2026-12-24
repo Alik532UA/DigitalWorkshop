@@ -15,7 +15,8 @@ export const cs: Translations = {
 		language: 'Jazyk',
 		theme: 'Téma',
 		close: 'Zavřít',
-		menu: 'Menu'
+		menu: 'Menu',
+		skipToContent: 'Přejít na hlavní obsah'
 	},
 	hero: {
 		greeting: 'Ahoj, jsem Alik!\nTvořím moderní [[website]], interaktivní [[apps]] a [[games]].',

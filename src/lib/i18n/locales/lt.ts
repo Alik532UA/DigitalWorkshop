@@ -15,7 +15,8 @@ export const lt: Translations = {
 		language: 'Kalba',
 		theme: 'Tema',
 		close: 'Uždaryti',
-		menu: 'Meniu'
+		menu: 'Meniu',
+		skipToContent: 'Pereiti prie pagrindinio turinio'
 	},
 	hero: {
 		greeting: 'Sveiki, aš Alik!\nKuriu modernias [[website]], interaktyvias [[apps]] ir [[games]].',

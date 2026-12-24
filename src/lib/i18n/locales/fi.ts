@@ -15,7 +15,8 @@ export const fi: Translations = {
 		language: 'Kieli',
 		theme: 'Teema',
 		close: 'Sulje',
-		menu: 'Valikko'
+		menu: 'Valikko',
+		skipToContent: 'Siirry pääsisältöön'
 	},
 	hero: {
 		greeting:
