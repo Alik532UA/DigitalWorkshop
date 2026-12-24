@@ -1,7 +1,7 @@
 import { browser } from '$app/env';
 import { goto } from '$app/navigation';
 import { storage } from '#lib/services/storage.ts';
-import { getContext, setContext } from 'svelte';
+import { getContext, setContext, untrack } from 'svelte';
 
 export type TabType = 'about' | 'website' | 'apps' | 'games' | 'promo';
 export type ThemeType = 'dark' | 'light' | 'colorful';
@@ -366,7 +366,12 @@ const THEME_KEY = Symbol('theme');
 const BACKGROUND_KEY = Symbol('background');
 const MENU_KEY = Symbol('menu');
 
-export function setUiState() {
+/**
+ * @param ownsTabParam чи належить `?tab=` цій вкладці стану. На морській сторінці
+ * параметр веде `SeaPageState` зі своїм набором вкладок: доти зміна теми там
+ * повертала в адресу вкладку, з якої сторінку відкрили.
+ */
+export function setUiState(ownsTabParam: () => boolean) {
 	const tabs = new TabState();
 	const theme = new ThemeState();
 	const background = new BackgroundState();
@@ -394,7 +399,7 @@ export function setUiState() {
 					let changed = false;
 
 					// Tab Sync
-					if (params.get('tab') !== currentTab) {
+					if (untrack(ownsTabParam) && params.get('tab') !== currentTab) {
 						params.set('tab', currentTab);
 						changed = true;
 					}

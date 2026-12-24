@@ -79,7 +79,7 @@
 	// Start RUM Core Web Vitals collection (OBSERVABILITY-v8 § 2.1)
 	$effect(() => webVitals.start());
 
-	const { tabs, theme, background, menu } = setUiState();
+	const { tabs, theme, background, menu } = setUiState(() => isArchive);
 
 	let { children } = $props();
 	const firstFrame = themeFirstFrame(STORAGE_PREFIX);
