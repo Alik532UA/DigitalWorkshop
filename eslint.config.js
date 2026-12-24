@@ -157,6 +157,7 @@ export default ts.config(
 		 * неіснуючих файлів прибрано, щоб список не обіцяв більше, ніж покриває.
 		 */
 		files: [
+			'src/lib/components/sea/SeaNavControls.svelte',
 			'src/lib/components/sea/SlideNavArrows.svelte',
 			'src/lib/components/sea/TopControls.svelte',
 			'src/lib/components/sections/pages/PromoPage.svelte',

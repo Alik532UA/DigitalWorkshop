@@ -177,7 +177,7 @@ const LITERAL_LABEL_DEBT: readonly string[] = [
 	'src/lib/components/ui/arcs/RightSideArc.svelte :: "Colorful"',
 	'src/lib/components/ui/arcs/RightSideArc.svelte :: "Light"',
 	'src/lib/components/ui/LogCopyButton.svelte :: "Copy debug report — {appVersion}"',
-	'src/routes/[[lang=lang]]/+page.svelte :: "Go to slide {i + 1}"'
+	'src/lib/components/sea/SeaNavControls.svelte :: "Go to slide {i + 1}"'
 ];
 
 /** Значення атрибута містить рядковий літерал — тобто ім'я вписане, а не перекладене. */
@@ -207,9 +207,9 @@ describe('перевірка жива', () => {
 	});
 
 	it('<style> і <script> у розбір не потрапляють', () => {
-		// `.glass-icon[aria-label='website']` у <style> головної сторінки читався б
+		// `.glass-icon[aria-label='website']` у <style> навігації вкладок читався б
 		// як розмітка, якби вирізання не працювало.
-		const page = 'src/routes/[[lang=lang]]/+page.svelte';
+		const page = 'src/lib/components/sea/SeaNavControls.svelte';
 		const raw = readFileSync(join(ROOT, page), 'utf8');
 		expect(raw.includes("[aria-label='website']"), 'селектор зі <style> зник із файлу').toBe(true);
 		expect(
