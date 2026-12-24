@@ -20,6 +20,7 @@
 	import MobileProjectsGallery from '#lib/components/sea/MobileProjectsGallery.svelte';
 	import SeaNavControls from '#lib/components/sea/SeaNavControls.svelte';
 	import SeaBackdrop from '#lib/components/sea/SeaBackdrop.svelte';
+	import SeaSlide from '#lib/components/sea/SeaSlide.svelte';
 	import SlideNavArrows from '#lib/components/sea/SlideNavArrows.svelte';
 
 	import { sanitizeHtml } from '#lib/security/sanitize.ts';
@@ -311,18 +312,7 @@
 			>
 				{#if state.currentTab === 'anchor'}
 					<!-- Slide 1: Hero -->
-					<!-- Клік по слайду — ДОДАТКОВИЙ вказівниковий шлях, а не єдиний: слайди
-					     перемикаються з клавіатури на рівні вікна (`handleKeyDown`) —
-					     ArrowUp/Down, W/S, Space, а вкладки цифрами 1–5. Дублювати ту саму
-					     навігацію ще й обробником на кожному слайді означало б два джерела
-					     одного поводження. Обґрунтування обов'язкове поруч із ignore
-					     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
-					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<div
-						class="slide-wrapper"
-						class:active={state.currentIndex === 0}
-						onclick={() => state.goToSlide(0)}
-					>
+					<SeaSlide {state} index={0}>
 						<div
 							class="info-slide glass-panel info-block slide-hero"
 							use:fitCard={langState.current}
@@ -396,23 +386,12 @@
 								</ContactDropdown>
 							</div>
 						</div>
-					</div>
+					</SeaSlide>
 				{:else}
 					{@const tabData = t.tabs[state.currentTab as keyof typeof t.tabs]}
 
 					<!-- Tab intro slide -->
-					<!-- Клік по слайду — ДОДАТКОВИЙ вказівниковий шлях, а не єдиний: слайди
-					     перемикаються з клавіатури на рівні вікна (`handleKeyDown`) —
-					     ArrowUp/Down, W/S, Space, а вкладки цифрами 1–5. Дублювати ту саму
-					     навігацію ще й обробником на кожному слайді означало б два джерела
-					     одного поводження. Обґрунтування обов'язкове поруч із ignore
-					     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
-					<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-					<div
-						class="slide-wrapper"
-						class:active={state.currentIndex === 0}
-						onclick={() => state.goToSlide(0)}
-					>
+					<SeaSlide {state} index={0}>
 						<div
 							class="info-slide glass-panel info-block slide-hero"
 							use:fitCard={langState.current}
@@ -435,22 +414,11 @@
 								</ContactDropdown>
 							</div>
 						</div>
-					</div>
+					</SeaSlide>
 
 					<!-- Details slides (FAQ / Benefits) -->
 					{#each state.activeChunks as chunk, i}
-						<!-- Клік по слайду — ДОДАТКОВИЙ вказівниковий шлях, а не єдиний: слайди
-						     перемикаються з клавіатури на рівні вікна (`handleKeyDown`) —
-						     ArrowUp/Down, W/S, Space, а вкладки цифрами 1–5. Дублювати ту саму
-						     навігацію ще й обробником на кожному слайді означало б два джерела
-						     одного поводження. Обґрунтування обов'язкове поруч із ignore
-						     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
-						<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-						<div
-							class="slide-wrapper"
-							class:active={state.currentIndex === i + 1}
-							onclick={() => state.goToSlide(i + 1)}
-						>
+						<SeaSlide {state} index={i + 1}>
 							<div class="chunk-content" use:fitCard={langState.current}>
 								{#each chunk as item}
 									<div class="info-slide glass-panel info-block content-item">
@@ -461,25 +429,14 @@
 									</div>
 								{/each}
 							</div>
-						</div>
+						</SeaSlide>
 					{/each}
 
 					<!-- Project slides -->
 					{#each state.activeProjects as p, i}
 						{@const data = t.portfolio.projects[p.id as keyof typeof t.portfolio.projects]}
 						{@const Icon = p.icon}
-						<!-- Клік по слайду — ДОДАТКОВИЙ вказівниковий шлях, а не єдиний: слайди
-						     перемикаються з клавіатури на рівні вікна (`handleKeyDown`) —
-						     ArrowUp/Down, W/S, Space, а вкладки цифрами 1–5. Дублювати ту саму
-						     навігацію ще й обробником на кожному слайді означало б два джерела
-						     одного поводження. Обґрунтування обов'язкове поруч із ignore
-						     (ACCESSIBILITY-v8, SVELTE-UI-v8, анти-патерни). -->
-						<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-						<div
-							class="slide-wrapper"
-							class:active={state.currentIndex === state.activeChunks.length + 1 + i}
-							onclick={() => state.goToSlide(state.activeChunks.length + 1 + i)}
-						>
+						<SeaSlide {state} index={state.activeChunks.length + 1 + i}>
 							<div
 								class="info-slide glass-panel info-block slide-project"
 								use:fitCard={langState.current}
@@ -519,7 +476,7 @@
 									</a>
 								</div>
 							</div>
-						</div>
+						</SeaSlide>
 					{/each}
 				{/if}
 			</div>
@@ -634,102 +591,9 @@
 		transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
-	.slide-wrapper {
-		width: 100%;
-		height: 75dvh; /* Менша висота для слайдів */
-		flex-shrink: 0;
-		position: relative; /* Додано для абсолютного позиціонування */
-		box-sizing: border-box;
-
-		/* Візуальне зменшення неактивних слайдів */
-		transition:
-			transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-			opacity 0.8s ease,
-			filter 0.8s ease;
-		transform: scale(0.9); /* Збільшили з 0.85 до 0.9 щоб більше стирчали */
-		opacity: 0.4;
-		filter: blur(2px);
-		cursor: pointer; /* Вказує що на них можна клікнути */
-	}
-
-	/* Абсолютне позиціонування для динамічного вирівнювання висоти карток */
-	.slide-wrapper > .info-slide,
-	.slide-wrapper > .chunk-content {
-		position: absolute;
-		left: 50%;
-		width: calc(100% - 20px);
-		max-width: 510px; /* Було 600px */
-
-		/* За замовчуванням (наступні слайди): притискаємо до верху (з відступом 40px) */
-		top: 40px;
-		transform: translate(-50%, 0);
-
-		transition:
-			top 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-			transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-	}
-
-	/* Активний слайд: по центру */
-	.slide-wrapper.active > .info-slide,
-	.slide-wrapper.active > .chunk-content {
-		top: 50%;
-		transform: translate(-50%, -50%);
-	}
-
-	/* Попередні слайди (перед активним): притискаємо до низу (з відступом 40px) */
-	.slide-wrapper:has(~ .slide-wrapper.active) > .info-slide,
-	.slide-wrapper:has(~ .slide-wrapper.active) > .chunk-content {
-		top: calc(100% - 40px);
-		transform: translate(-50%, -100%);
-	}
-
-	/* Вимикаємо кліки всередині неактивних слайдів (щоб лінки не натискались випадково) */
-	.slide-wrapper:not(.active) .info-slide {
-		pointer-events: none;
-	}
-
-	.slide-wrapper.active {
-		transform: scale(1);
-		opacity: 1;
-		filter: none; /* Забираємо filter повністю, щоб запрацював backdrop-filter */
-		cursor: default;
-		pointer-events: auto; /* Вмикаємо кліки для активного слайду */
-		transition:
-			transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
-			opacity 0.8s ease; /* Прибираємо filter з транзиції, щоб він вимикався миттєво */
-	}
-
 	.info-slide {
 		width: 100%;
 		max-width: 510px; /* Було 600px */
-	}
-
-	/* Анімація для блюру, щоб вона спрацьовувала і при гортанні слайдів, і при зміні вкладок (монтуванні) */
-	@keyframes blurIn {
-		0% {
-			backdrop-filter: blur(0px);
-		}
-		100% {
-			backdrop-filter: blur(20px);
-		}
-	}
-
-	.slide-wrapper.active .info-block {
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-
-		/* Фон з'являється одразу (без затримки) */
-		transition: box-shadow 0.4s ease;
-	}
-
-	.slide-wrapper.active .info-block::before {
-		backdrop-filter: blur(20px);
-		background: rgba(0, 0, 0, 0.25);
-
-		/* Використовуємо animation замість transition для блюру, щоб воно працювало при монтуванні (зміна вкладки) */
-		animation: blurIn 5s ease 0.8s backwards;
-
-		/* Фон з'являється одразу (без затримки) */
-		transition: background 0.4s ease;
 	}
 
 	.info-block {
@@ -819,11 +683,6 @@
 		transition:
 			opacity 0.4s ease,
 			transform 0.4s ease;
-	}
-
-	.slide-wrapper:not(.active) .slide-hero :global(.contact-dropdown-wrapper) {
-		opacity: 0;
-		pointer-events: none;
 	}
 
 	.slide-hero .project-btn:hover {
@@ -1094,10 +953,6 @@
 			overflow: visible; /* Щоб не відрізати тіні слайдів */
 			max-width: 100%;
 			height: calc(100dvh - 6.5rem); /* Місце для іконок знизу */
-		}
-
-		.slide-wrapper {
-			padding: 17px; /* Було 20px */
 		}
 
 		.info-block {
