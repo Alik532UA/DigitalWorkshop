@@ -94,6 +94,20 @@ describe('acceptsShortcut', () => {
 		expect(acceptsShortcut(key({ code: 'Escape', target: target(FIELDS) }))).toBe(true);
 	});
 
+	it.each(['Enter', 'NumpadEnter', 'Space'])(
+		'%s на сфокусованій кнопці чи посиланні лишається їм',
+		(code) => {
+			const control = {
+				closest: (s: string) => (/\bbutton\b/.test(s) ? {} : null)
+			} as unknown as EventTarget;
+			expect(acceptsShortcut(key({ code, target: control }))).toBe(false);
+			// Поза елементом керування це й далі скорочення сторінки.
+			expect(acceptsShortcut(key({ code }))).toBe(true);
+			// Літери на кнопці діють: вона на них не реагує.
+			expect(acceptsShortcut(key({ code: 'KeyT', target: control }))).toBe(true);
+		}
+	);
+
 	it('Escape із модифікатором — ні', () => {
 		expect(acceptsShortcut(key({ code: 'Escape', ctrlKey: true }))).toBe(false);
 	});

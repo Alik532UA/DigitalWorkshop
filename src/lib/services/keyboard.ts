@@ -28,8 +28,8 @@
  * | `F` | ✅ на весь екран | там же |
  * | `H` | ✅ на початок | там же |
  * | `1`–`5` | ✅ вкладки | Numpad включно: коди різні, намір той самий |
- * | `Space` | ✅ пауза/дія сцени | там же |
- * | `Enter` | ✅ Telegram | головна дія сторінки |
+ * | `Space` | ✅ наступний слайд | там же; на сфокусованій кнопці — натискає її |
+ * | `Enter` | ✅ Telegram | головна дія сторінки; на кнопці чи посиланні — натискає їх |
  * | `W A S D`, стрілки | ✅ рух у сцені | `SeaPageState`, ігрова частина |
  * | `V` | ✅ службове табло | серія натискань у `routes/+layout.svelte` |
  * | `R` | ✅ аварійне скидання | там же; `services/resetService.ts` |
@@ -88,5 +88,22 @@ export function isPlainKey(event: {
 export function acceptsShortcut(event: KeyboardEvent): boolean {
 	if (!isPlainKey(event)) return false;
 	if (event.code === 'Escape') return true;
+	if (ACTIVATION_KEY.test(event.code) && isControlTarget(event.target)) return false;
 	return !isTypingTarget(event.target);
+}
+
+/** Клавіші, якими з клавіатури НАТИСКАЮТЬ сфокусований елемент. */
+const ACTIVATION_KEY = /^(?:Enter|NumpadEnter|Space)$/;
+
+/**
+ * Чи стоїть фокус на тому, що саме реагує на Enter або пробіл.
+ *
+ * Обробник сторінки висить на вікні й гасить типову дію, тож без цієї перевірки
+ * Enter на будь-якій кнопці чи посиланні відкривав Telegram, а пробіл гортав
+ * слайд — самі ж кнопки з клавіатури не натискалися взагалі (WCAG SC 2.1.1).
+ */
+export function isControlTarget(target: EventTarget | null | undefined): boolean {
+	const element = target as HTMLElement | null | undefined;
+	if (!element || typeof element.closest !== 'function') return false;
+	return element.closest('a[href], button, summary, [role="button"]') !== null;
 }
