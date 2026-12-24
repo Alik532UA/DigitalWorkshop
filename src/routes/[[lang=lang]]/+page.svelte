@@ -21,6 +21,9 @@
 	import SeaNavControls from '#lib/components/sea/SeaNavControls.svelte';
 	import SeaBackdrop from '#lib/components/sea/SeaBackdrop.svelte';
 	import SeaSlide from '#lib/components/sea/SeaSlide.svelte';
+	import SlideCard from '#lib/components/sea/SlideCard.svelte';
+	import SlideLink from '#lib/components/sea/SlideLink.svelte';
+	import { fitCard } from '#lib/components/sea/fitCard.ts';
 	import SlideNavArrows from '#lib/components/sea/SlideNavArrows.svelte';
 
 	import { sanitizeHtml } from '#lib/security/sanitize.ts';
@@ -143,38 +146,6 @@
 			window.removeEventListener('popstate', onPopState);
 		};
 	});
-
-	function fitCard(node: HTMLElement, _dep?: unknown) {
-		const check = () => {
-			if (!state.isMobile && window.innerWidth > 768) {
-				node.style.removeProperty('--card-scale');
-				return;
-			}
-			node.style.setProperty('--card-scale', '1');
-			const h = node.offsetHeight,
-				winH = window.innerHeight,
-				max = Math.min(winH * 0.85, winH - 160);
-			if (h > max && h > 0) {
-				let s = Math.max(0.65, Math.min(1, max / h));
-				node.style.setProperty('--card-scale', s.toFixed(3));
-				if (node.offsetHeight > max) {
-					s = Math.max(0.62, Math.min(s, s * (max / node.offsetHeight)));
-					node.style.setProperty('--card-scale', s.toFixed(3));
-				}
-			}
-		};
-		requestAnimationFrame(check);
-		window.addEventListener('resize', check, { passive: true });
-		if (document.fonts) document.fonts.ready.then(check);
-		return {
-			update() {
-				requestAnimationFrame(check);
-			},
-			destroy() {
-				window.removeEventListener('resize', check);
-			}
-		};
-	}
 </script>
 
 <svelte:window
@@ -313,10 +284,7 @@
 				{#if state.currentTab === 'anchor'}
 					<!-- Slide 1: Hero -->
 					<SeaSlide {state} index={0}>
-						<div
-							class="info-slide glass-panel info-block slide-hero"
-							use:fitCard={langState.current}
-						>
+						<SlideCard {state} variant="slide-hero">
 							<div class="photo-wrapper">
 								<!-- Найбільше зображення першого екрана, тобто кандидат на LCP:
 								     `eager` + висока пріоритетність, а не `lazy`
@@ -374,59 +342,44 @@
 									<span class="mobile-text">{t.hero.description_sea_mobile}</span>
 								</p>
 								<ContactDropdown customStyle="margin-top: 2rem;">
-									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
-									<a href={config.telegramUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="btn-primary project-btn glass"
-										data-testid="sea-hero-cta-btn"
-									>
+									<SlideLink href={config.telegramUrl} data-testid="sea-hero-cta-btn">
 										{t.footer.ask}
-									</a>
+									</SlideLink>
 								</ContactDropdown>
 							</div>
-						</div>
+						</SlideCard>
 					</SeaSlide>
 				{:else}
 					{@const tabData = t.tabs[state.currentTab as keyof typeof t.tabs]}
 
 					<!-- Tab intro slide -->
 					<SeaSlide {state} index={0}>
-						<div
-							class="info-slide glass-panel info-block slide-hero"
-							use:fitCard={langState.current}
-						>
+						<SlideCard {state} variant="slide-hero">
 							<div class="hero-text">
 								<h2 class="tab-title">{tabData?.title}</h2>
 								<p class="tab-intro">
 									{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}
 								</p>
 								<ContactDropdown customStyle="margin-top: 2rem;">
-									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішнє посилання Telegram -->
-									<a href={config.telegramUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="btn-primary project-btn glass"
-										data-testid="sea-tab-cta-btn"
-									>
+									<SlideLink href={config.telegramUrl} data-testid="sea-tab-cta-btn">
 										{tabData?.cta}
-									</a>
+									</SlideLink>
 								</ContactDropdown>
 							</div>
-						</div>
+						</SlideCard>
 					</SeaSlide>
 
 					<!-- Details slides (FAQ / Benefits) -->
 					{#each state.activeChunks as chunk, i}
 						<SeaSlide {state} index={i + 1}>
-							<div class="chunk-content" use:fitCard={langState.current}>
+							<div class="chunk-content" {@attach fitCard(state, langState.current)}>
 								{#each chunk as item}
-									<div class="info-slide glass-panel info-block content-item">
+									<SlideCard {state} variant="content-item">
 										<h3 class="item-title">{item.h || item.q}</h3>
 										<div class="item-desc">
 											{@html sanitizeHtml(state.parseMarkdown(item.p || item.a))}
 										</div>
-									</div>
+									</SlideCard>
 								{/each}
 							</div>
 						</SeaSlide>
@@ -437,10 +390,7 @@
 						{@const data = t.portfolio.projects[p.id as keyof typeof t.portfolio.projects]}
 						{@const Icon = p.icon}
 						<SeaSlide {state} index={state.activeChunks.length + 1 + i}>
-							<div
-								class="info-slide glass-panel info-block slide-project"
-								use:fitCard={langState.current}
-							>
+							<SlideCard {state} variant="slide-project">
 								<div class="project-img">
 									<!-- Слайди проєктів зсунуті за межі екрана (`translateY` на
 									     трек), тож на першому кадрі жодне з цих зображень не
@@ -465,17 +415,12 @@
 										<strong>{t.portfolio.featureLabel}</strong>
 										{data.feature}
 									</p>
-									<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
-									<a href={p.link}
-										target="_blank"
-										rel="noopener noreferrer"
-										class="btn-primary project-btn glass"
-									>
+									<SlideLink href={p.link}>
 										{data.linkText}
 										<ExternalLink size={20} />
-									</a>
+									</SlideLink>
 								</div>
-							</div>
+							</SlideCard>
 						</SeaSlide>
 					{/each}
 				{/if}
@@ -538,7 +483,7 @@
 	/* Disable blur animation on the main page while the clock is active.
 	   When the clock closes, this rule is removed, causing the browser to natively restart the blurIn animation 
 	   (which has a 0.8s delay, perfectly hiding the transform bug and then smoothly building up the blur). */
-	.sea-container.clock-active .info-block::before {
+	.sea-container.clock-active :global(.info-block)::before {
 		animation: none !important;
 	}
 
@@ -591,54 +536,7 @@
 		transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
 	}
 
-	.info-slide {
-		width: 100%;
-		max-width: 510px; /* Було 600px */
-	}
-
-	.info-block {
-		border-radius: 20px; /* Було 24px */
-		padding: 2.1rem; /* Було 2.5rem */
-		flex-shrink: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 17px; /* Було 20px */
-		position: relative; /* контейнер для ::before з фростом */
-
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0);
-
-		/* Апаратне прискорення для вирішення багів браузера з блюром під час анімації */
-		transform: translateZ(0);
-		-webkit-transform: translateZ(0);
-		will-change: transform;
-
-		/* Fix for hardware acceleration 1px edge artifact */
-		outline: 1px solid transparent;
-
-		/* При втраті фокусу (неактивний слайд) все зникає швидко без затримок */
-		transition: box-shadow 0.3s ease;
-	}
-
-	/* Фрост панелі винесено на псевдоелемент, щоб сам .info-block НЕ був
-	   "backdrop root". Інакше backdrop-filter кнопок-нащадків (.project-btn.glass)
-	   не мав би чого розмивати. Тепер кнопка над морем розмиває море напряму. */
-	.info-block::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		z-index: -1;
-		/* Початковий стан: прозорий, щоб не навантажувати неактивні слайди */
-		background: rgba(0, 0, 0, 0);
-		backdrop-filter: blur(0px);
-		will-change: backdrop-filter;
-		transition:
-			backdrop-filter 0.3s ease,
-			-webkit-backdrop-filter 0.3s ease,
-			background 0.3s ease;
-	}
-
-	.sea-container.clock-active .info-block::before {
+	.sea-container.clock-active :global(.info-block)::before {
 		backdrop-filter: blur(0px);
 		transition:
 			backdrop-filter 0.1s ease,
@@ -646,12 +544,12 @@
 	}
 
 	/* Блюр вмісту контейнера під час зміни мови */
-	.sea-container.lang-changing .info-block {
+	.sea-container.lang-changing :global(.info-block) {
 		filter: blur(15px);
 		opacity: 1; /* Контейнер залишається видимим, адаптуючи розмір */
 	}
 
-	.sea-container.lang-changing .info-block > * {
+	.sea-container.lang-changing :global(.info-block > *) {
 		opacity: 0; /* Плавно зникає тільки вміст */
 		transition: opacity 0.25s ease-out;
 	}
@@ -662,31 +560,6 @@
 		flex-direction: column;
 		gap: 17px; /* Було 20px */
 		max-width: 510px; /* Було 600px */
-	}
-
-	/* Hero Slide */
-	.slide-hero {
-		align-items: center;
-		text-align: center;
-		position: relative; /* Щоб абсолютно спозіціонувати фото та кнопку */
-	}
-
-	/* Виносимо кнопку за межі контейнера на перших слайдах */
-	.slide-hero :global(.contact-dropdown-wrapper) {
-		position: absolute;
-		bottom: -68px; /* Було -80px */
-		left: 50%;
-		transform: translateX(-50%);
-		margin-top: 0 !important;
-		width: max-content;
-		opacity: 1;
-		transition:
-			opacity 0.4s ease,
-			transform 0.4s ease;
-	}
-
-	.slide-hero .project-btn:hover {
-		transform: scale(1.05);
 	}
 
 	.photo-wrapper {
@@ -747,12 +620,6 @@
 
 	:global(button.inline-badge:active) {
 		transform: scale(0.95);
-	}
-
-	/* Project Slide */
-	.slide-project {
-		padding: 0; /* Remove padding to let image reach edges at top */
-		overflow: hidden;
 	}
 
 	.project-img {
@@ -876,30 +743,6 @@
 		color: white;
 	}
 
-	.project-btn {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 7px; /* Було 8px */
-		background: var(--accent-primary, #646cff);
-		color: white;
-		padding: 10px 20px; /* Було 12px 24px */
-		border-radius: 14px; /* Було 16px */
-		text-decoration: none;
-		font-size: 0.95rem; /* Було 1.1rem */
-		font-weight: 600;
-		transition:
-			transform 0.3s ease,
-			box-shadow 0.3s ease,
-			background 0.3s ease;
-		border: none;
-	}
-
-	.project-btn:hover {
-		transform: scale(1.05);
-		box-shadow: 0 5px 15px rgba(100, 108, 255, 0.4);
-	}
-
 	/* Таб контент */
 	.tab-title {
 		font-size: 2.1rem; /* Було 2.5rem */
@@ -911,12 +754,6 @@
 		font-size: 1rem;
 		color: rgba(255, 255, 255, 0.9);
 		line-height: 1.6;
-	}
-
-	.content-item {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
 	}
 
 	.item-title {
@@ -954,17 +791,9 @@
 			max-width: 100%;
 			height: calc(100dvh - 6.5rem); /* Місце для іконок знизу */
 		}
-
-		.info-block {
-			padding: calc(1.3rem * var(--card-scale, 1));
-			gap: calc(17px * var(--card-scale, 1));
-		}
 		.chunk-content {
 			gap: calc(17px * var(--card-scale, 1));
 			height: auto;
-		}
-		.content-item {
-			gap: calc(0.5rem * var(--card-scale, 1));
 		}
 		.item-title {
 			font-size: calc(1.3rem * var(--card-scale, 1));
