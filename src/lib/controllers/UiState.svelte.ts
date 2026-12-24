@@ -81,7 +81,7 @@ export class TabState {
 		// Автоматично змінюємо фон на дефолтний для нової вкладки
 		if (backgroundState) {
 			const defaultBg = tabDefaultBackgrounds[tab];
-			backgroundState.setQuiet(defaultBg);
+			backgroundState.set(defaultBg);
 		}
 
 		if (browser) {
@@ -300,14 +300,12 @@ export class BackgroundState {
 		}
 	}
 
+	/**
+	 * Вибір діє до зміни вкладки й живе в адресі (`?bg=`), а не у сховищі:
+	 * кожна вкладка відкривається зі своїм типовим фоном (`init`). Читання
+	 * збереженого значення прибрали саме заради цього, а запис тоді забули.
+	 */
 	set(type: 0 | 1 | 2 | 3) {
-		this.type = type;
-		if (browser && type !== 0) {
-			storage.set('backgroundType', type.toString());
-		}
-	}
-
-	setQuiet(type: 0 | 1 | 2 | 3) {
 		this.type = type;
 	}
 }

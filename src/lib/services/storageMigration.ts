@@ -6,7 +6,7 @@ const PREFIX = STORAGE_PREFIX;
 const MIGRATION_KEY = 'migrated_to_v5';
 
 /** Ключі, які до появи префікса лежали в кореневому просторі спільного origin. */
-const LEGACY_KEYS = ['lang', 'theme', 'backgroundType', 'enableBlur'];
+const LEGACY_KEYS = ['lang', 'theme', 'enableBlur'];
 
 /**
  * Одноразове перенесення ключів без префікса у простір проєкту
