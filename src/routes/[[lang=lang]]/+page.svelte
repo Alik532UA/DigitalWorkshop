@@ -213,6 +213,7 @@
 		state.handleTouchStart(e);
 	}}
 	ontouchend={(e) => state.handleTouchEnd(e)}
+	ontouchcancel={() => (state.isSwiping = false)}
 	onwheel={(e) => {
 		state.handleMove(e);
 		state.handleWheel(e, (deltaY) => audioState.adjustVolumeByWheel(deltaY));

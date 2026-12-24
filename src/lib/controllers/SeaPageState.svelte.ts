@@ -260,6 +260,9 @@ export class SeaPageState {
 		this.isMouseActive = true;
 		if (e && 'clientX' in e) {
 			this.mouseX = (e as MouseEvent).clientX;
+			// Рух без натиснутої кнопки: `mouseup` не дійшов (наприклад, браузер
+			// почав власне перетягування посилання чи картинки).
+			if (e.type === 'mousemove' && (e as MouseEvent).buttons === 0) this.isSwiping = false;
 		}
 
 		if (
@@ -322,21 +325,20 @@ export class SeaPageState {
 
 	handleTouchStart(e: TouchEvent | MouseEvent) {
 		if (this.isGalleryOpen) return;
-		if ('touches' in e) {
-			this.touchStartY = e.touches[0].clientY;
-			this.touchStartX = e.touches[0].clientX;
-		} else {
-			this.touchStartY = e.clientY;
-			this.touchStartX = e.clientX;
-		}
+		const point = 'touches' in e ? e.touches[0] : e;
+		this.touchStartY = point.clientY;
+		this.touchStartX = point.clientX;
 		this.lastDragY = this.touchStartY;
 		this.lastDragX = this.touchStartX;
 		this.isSwiping = true;
 	}
 
 	handleTouchEnd(e: TouchEvent | MouseEvent) {
-		if (this.isGalleryOpen || this.isScrolling || !this.isSwiping) return;
+		// Палець піднято — свайп скінчився, навіть якщо гортати зараз не можна:
+		// скинутий після виходу прапорець лишав карусель «приклеєною» до вказівника.
+		const wasSwiping = this.isSwiping;
 		this.isSwiping = false;
+		if (this.isGalleryOpen || this.isScrolling || !wasSwiping) return;
 
 		const touchEndY = 'changedTouches' in e ? e.changedTouches[0].clientY : e.clientY;
 		const touchEndX = 'changedTouches' in e ? e.changedTouches[0].clientX : e.clientX;
