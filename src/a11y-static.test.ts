@@ -44,7 +44,7 @@ import { describe, expect, it } from 'vitest';
  *   ніколи не спрацює.
  * - `aria-label={tab.id}` і `aria-label={label}` — ім'я з даних. Літералом воно
  *   не є, у борг не потрапляє; чи перекладене джерело, цей гейт не знає.
- * - `<style>`, `<script>` і HTML-коментарі вирізаються ДО розбору: у `+page.svelte`
+ * - `<style>`, `<script>` і HTML-коментарі вирізаються ДО розбору: у `SeaNavControls`
  *   є селектори `.glass-icon[aria-label='website']`, і без цього вони читалися б
  *   як розмітка.
  *

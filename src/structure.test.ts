@@ -507,7 +507,6 @@ const DATA_MODULES = /^src\/lib\/(i18n\/locales|data)\//;
  * межу, запис ВИЛУЧАЄТЬСЯ.
  */
 const OVERSIZED: Readonly<Record<string, number>> = {
-	'src/routes/[[lang=lang]]/+page.svelte': 1382,
 	'src/lib/controllers/SeaPageState.svelte.ts': 524,
 	'src/lib/components/layout/Header.svelte': 496,
 	'src/lib/components/sea/ClockOverlay.svelte': 460,

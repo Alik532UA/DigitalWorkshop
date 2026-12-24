@@ -1,14 +1,12 @@
 <script lang="ts">
-	import { asset, resolve } from '$app/paths';
+	import { asset } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { untrack, onMount } from 'svelte';
 	import { browser } from '$app/env';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { fly } from 'svelte/transition';
 	import { cubicOut, backIn } from 'svelte/easing';
-	import { ExternalLink } from '@lucide/svelte';
 	import { config } from '#lib/config.ts';
-	import ContactDropdown from '#lib/components/ui/ContactDropdown.svelte';
 
 	import { SeaPageState } from '#lib/controllers/SeaPageState.svelte.ts';
 	import { getTheme } from '#lib/controllers/UiState.svelte.ts';
@@ -20,13 +18,11 @@
 	import MobileProjectsGallery from '#lib/components/sea/MobileProjectsGallery.svelte';
 	import SeaNavControls from '#lib/components/sea/SeaNavControls.svelte';
 	import SeaBackdrop from '#lib/components/sea/SeaBackdrop.svelte';
-	import SeaSlide from '#lib/components/sea/SeaSlide.svelte';
-	import SlideCard from '#lib/components/sea/SlideCard.svelte';
-	import SlideLink from '#lib/components/sea/SlideLink.svelte';
-	import { fitCard } from '#lib/components/sea/fitCard.ts';
+	import HeroSlide from '#lib/components/sea/HeroSlide.svelte';
+	import TabIntroSlide from '#lib/components/sea/TabIntroSlide.svelte';
+	import TabDetailsSlide from '#lib/components/sea/TabDetailsSlide.svelte';
+	import ProjectSlide from '#lib/components/sea/ProjectSlide.svelte';
 	import SlideNavArrows from '#lib/components/sea/SlideNavArrows.svelte';
-
-	import { sanitizeHtml } from '#lib/security/sanitize.ts';
 
 	const state = new SeaPageState();
 	const audioState = new AudioState();
@@ -282,146 +278,16 @@
 				out:fly={{ x: state.slideDirection * -100, duration: 400, easing: backIn }}
 			>
 				{#if state.currentTab === 'anchor'}
-					<!-- Slide 1: Hero -->
-					<SeaSlide {state} index={0}>
-						<SlideCard {state} variant="slide-hero">
-							<div class="photo-wrapper">
-								<!-- Найбільше зображення першого екрана, тобто кандидат на LCP:
-								     `eager` + висока пріоритетність, а не `lazy`
-								     (PERFORMANCE-v8 § 3.1). `width`/`height` — щоб браузер знав
-								     пропорції до завантаження; CSS (`100%`/`100%`) їх перекриває,
-								     тож вигляд не змінюється. Ті самі атрибути вже стоять на цій
-								     самій фотографії в архівному `HeroSection` — тут їх просто
-								     не було. -->
-								<img
-									src={asset('images/profile.jpg')}
-									alt="Alik"
-									class="profile-photo"
-									width="280"
-									height="280"
-									loading="eager"
-									fetchpriority="high"
-									decoding="async"
-								/>
-							</div>
-							<!-- Делегування, а не власна інтерактивність: справжні цілі всередині —
-							     `<button class="inline-badge">`, і Enter/Space на них дають звичайний
-							     клік, який цей обробник і ловить сплиттям. Тобто клавіатура працює
-							     через них, а не попри них. `onmouseover`/`onmouseout` лишаються
-							     оформленням (підсвітка вкладки під курсором) і клавіатурного
-							     відповідника не потребують. -->
-							<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_mouse_events_have_key_events -->
-							<div
-								class="hero-text"
-								onclick={(e) => {
-									const target = e.target as HTMLElement;
-									if (target.tagName === 'BUTTON' && target.classList.contains('inline-badge')) {
-										e.stopPropagation();
-										const tabId = target.dataset.tab;
-										if (tabId) {
-											state.setTab(tabId);
-										}
-									}
-								}}
-								onmouseover={(e) => {
-									const target = e.target as HTMLElement;
-									if (target.tagName === 'BUTTON' && target.classList.contains('inline-badge')) {
-										state.hoveredTab = target.dataset.tab || null;
-									}
-								}}
-								onmouseout={(e) => {
-									const target = e.target as HTMLElement;
-									if (target.tagName === 'BUTTON' && target.classList.contains('inline-badge')) {
-										state.hoveredTab = null;
-									}
-								}}
-							>
-								<p>
-									{@html sanitizeHtml(state.formattedGreeting)}<br /><br />
-									<span class="desktop-text">{t.hero.description_sea_desktop}</span>
-									<span class="mobile-text">{t.hero.description_sea_mobile}</span>
-								</p>
-								<ContactDropdown customStyle="margin-top: 2rem;">
-									<SlideLink href={config.telegramUrl} data-testid="sea-hero-cta-btn">
-										{t.footer.ask}
-									</SlideLink>
-								</ContactDropdown>
-							</div>
-						</SlideCard>
-					</SeaSlide>
+					<HeroSlide {state} />
 				{:else}
-					{@const tabData = t.tabs[state.currentTab as keyof typeof t.tabs]}
+					<TabIntroSlide {state} />
 
-					<!-- Tab intro slide -->
-					<SeaSlide {state} index={0}>
-						<SlideCard {state} variant="slide-hero">
-							<div class="hero-text">
-								<h2 class="tab-title">{tabData?.title}</h2>
-								<p class="tab-intro">
-									{@html sanitizeHtml(tabData?.intro.replace(/\n/g, '<br />') ?? '')}
-								</p>
-								<ContactDropdown customStyle="margin-top: 2rem;">
-									<SlideLink href={config.telegramUrl} data-testid="sea-tab-cta-btn">
-										{tabData?.cta}
-									</SlideLink>
-								</ContactDropdown>
-							</div>
-						</SlideCard>
-					</SeaSlide>
-
-					<!-- Details slides (FAQ / Benefits) -->
 					{#each state.activeChunks as chunk, i}
-						<SeaSlide {state} index={i + 1}>
-							<div class="chunk-content" {@attach fitCard(state, langState.current)}>
-								{#each chunk as item}
-									<SlideCard {state} variant="content-item">
-										<h3 class="item-title">{item.h || item.q}</h3>
-										<div class="item-desc">
-											{@html sanitizeHtml(state.parseMarkdown(item.p || item.a))}
-										</div>
-									</SlideCard>
-								{/each}
-							</div>
-						</SeaSlide>
+						<TabDetailsSlide {state} items={chunk} index={i + 1} />
 					{/each}
 
-					<!-- Project slides -->
-					{#each state.activeProjects as p, i}
-						{@const data = t.portfolio.projects[p.id as keyof typeof t.portfolio.projects]}
-						{@const Icon = p.icon}
-						<SeaSlide {state} index={state.activeChunks.length + 1 + i}>
-							<SlideCard {state} variant="slide-project">
-								<div class="project-img">
-									<!-- Слайди проєктів зсунуті за межі екрана (`translateY` на
-									     трек), тож на першому кадрі жодне з цих зображень не
-									     видно: `lazy` тут не компроміс, а точний опис
-									     (PERFORMANCE-v8, анти-патерни). -->
-									<img
-										src="{resolve('/[[lang=lang]]', {})}images/{p.img}"
-										alt={data.title}
-										class="img-{p.id}"
-										loading="lazy"
-										decoding="async"
-									/>
-									<span class="tech-badge">{data.tech}</span>
-								</div>
-								<div class="project-content">
-									<div class="title-row">
-										<Icon size={32} class="accent-icon" />
-										<h3>{data.title}</h3>
-									</div>
-									<p class="project-desc">{data.description}</p>
-									<p class="project-feature">
-										<strong>{t.portfolio.featureLabel}</strong>
-										{data.feature}
-									</p>
-									<SlideLink href={p.link}>
-										{data.linkText}
-										<ExternalLink size={20} />
-									</SlideLink>
-								</div>
-							</SlideCard>
-						</SeaSlide>
+					{#each state.activeProjects as project, i}
+						<ProjectSlide {state} {project} index={state.activeChunks.length + 1 + i} />
 					{/each}
 				{/if}
 			</div>
@@ -554,231 +420,11 @@
 		transition: opacity 0.25s ease-out;
 	}
 
-	.chunk-content {
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		gap: 17px; /* Було 20px */
-		max-width: 510px; /* Було 600px */
-	}
-
-	.photo-wrapper {
-		width: 127px; /* Було 150px */
-		height: 127px; /* Було 150px */
-		border-radius: 50%;
-		padding: 7px; /* Було 8px */
-		background: rgba(255, 255, 255, 0.1);
-		border: 2px solid rgba(255, 255, 255, 0.3);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-		overflow: hidden;
-		flex-shrink: 0;
-
-		/* Повертаємо у нормальний потік, але з від'ємним відступом, 
-		   щоб воно стирчало на ~63px (97px - 34px padding) */
-		margin-top: -98px; /* Було -115px */
-		z-index: 10;
-	}
-
-	.profile-photo {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		border-radius: 50%;
-	}
-
-	.hero-text {
-		font-size: 1rem;
-		line-height: 1.6;
-		color: rgba(255, 255, 255, 0.9);
-	}
-
-	:global(button.inline-badge) {
-		background: rgba(255, 255, 255, 0.15);
-		padding: 2px 8px; /* Було 2px 10px */
-		border-radius: 10px; /* Було 12px */
-		font-weight: 600;
-		color: white;
-		border: 1px solid rgba(255, 255, 255, 0.3);
-		white-space: nowrap;
-		cursor: pointer;
-		font-family: inherit;
-		font-size: inherit;
-		transition: all 0.3s ease;
-		display: inline-block;
-		vertical-align: baseline;
-	}
-
-	:global(button.inline-badge:hover),
-	.sea-container[data-hovered-tab='website'] :global(button.inline-badge[data-tab='website']),
-	.sea-container[data-hovered-tab='apps'] :global(button.inline-badge[data-tab='apps']),
-	.sea-container[data-hovered-tab='games'] :global(button.inline-badge[data-tab='games']),
-	.sea-container[data-hovered-tab='promo'] :global(button.inline-badge[data-tab='promo']) {
-		background: rgba(255, 255, 255, 0.25);
-		transform: scale(1.1);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-	}
-
-	:global(button.inline-badge:active) {
-		transform: scale(0.95);
-	}
-
-	.project-img {
-		height: 187px; /* Було 220px */
-		width: 100%;
-		position: relative;
-	}
-
-	.project-img img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.project-img img.img-cv_web {
-		object-position: center 22%; /* Зсуваємо зображення трохи вниз, щоб взяти вищу частину кадру */
-	}
-
-	.project-img img.img-teatralo4ka {
-		object-position: center 30%; /* Зсуваємо зображення трохи вниз, щоб взяти вищу частину кадру */
-	}
-
-	.project-img img.img-and_dvergr {
-		object-position: center 10%; /* Зсуваємо зображення трохи вниз, щоб взяти вищу частину кадру */
-	}
-
-	.project-img img.img-as5 {
-		object-position: center 40%; /* Зсуваємо зображення трохи вниз, щоб взяти вищу частину кадру */
-	}
-
-	.project-img img.img-slovko {
-		object-position: center 45%; /* Зсуваємо зображення трохи вниз, щоб взяти вищу частину кадру */
-	}
-
-	.tech-badge {
-		position: absolute;
-		top: 13px; /* Було 15px */
-		right: 13px; /* Було 15px */
-		background: var(--accent-primary, #646cff);
-		color: white;
-		padding: 5px 12px; /* Було 6px 14px */
-		border-radius: 10px; /* Було 12px */
-		font-size: 0.75rem; /* Було 0.9rem */
-		font-weight: 600;
-		box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-	}
-
-	.project-content {
-		padding: 21px; /* Було 25px */
-		display: flex;
-		flex-direction: column;
-		gap: 13px; /* Було 15px */
-	}
-
-	.title-row {
-		display: flex;
-		align-items: center;
-		gap: 10px; /* Було 12px */
-	}
-
-	:global(.accent-icon) {
-		color: white;
-		flex-shrink: 0;
-	}
-
-	.project-content h3 {
-		font-size: 1.5rem; /* Було 1.8rem */
-		margin: 0;
-		color: white;
-	}
-
-	/*
-	 * Колір ТУТ обов’язковий, і його відсутність була дефектом, а не стилем.
-	 *
-	 * Ця картка стоїть НАД ВІДЕО, а не над тлом теми. Без власного `color`
-	 * абзац успадковував `body { color: var(--text-primary) }` з `app.css`, а
-	 * це `light-dark(#1d1d1f, #f5f5f5)` — тобто у СВІТЛІЙ темі майже чорний
-	 * текст на морі. Сусіди в тій самій картці (`h3`, `.project-feature`,
-	 * кнопка) свій білий оголошують, тож чорнів рівно один абзац із чотирьох:
-	 * саме так це й виглядало у звіті — «частина тексту чорного кольору».
-	 *
-	 * На машині розробника з темною системною темою `--text-primary` віддає
-	 * `#f5f5f5`, і дефекту не видно взагалі. Тому це не «баг Apple»: те саме
-	 * дає будь-який пристрій зі світлою системною темою.
-	 *
-	 * Значення взяте з `LeftCarousel.svelte`, де та сама картка малюється
-	 * другий раз і де цей рядок не загубився.
-	 */
-	.project-desc {
-		color: rgba(255, 255, 255, 0.85);
-	}
-
-	.item-desc {
-		font-size: 1.05rem; /* Було 1.2rem */
-		color: rgba(255, 255, 255, 0.85);
-		line-height: 1.6;
-		margin: 0;
-	}
-
-	.item-desc :global(ul.custom-list) {
-		margin: 0.5rem 0;
-		padding-left: 1.5rem;
-		list-style-type: disc;
-	}
-
-	.item-desc :global(ul.custom-list li) {
-		margin-bottom: 0.25rem;
-	}
-
-	.item-desc :global(strong) {
-		color: white;
-		font-weight: 600;
-	}
-
-	.project-feature {
-		font-size: 0.95rem; /* Було 1.1rem */
-		padding: 10px; /* Було 12px */
-		background: rgba(255, 255, 255, 0.05);
-		border-radius: 10px; /* Було 12px */
-		border-left: 3px solid white;
-		color: white;
-	}
-
-	/* Таб контент */
-	.tab-title {
-		font-size: 2.1rem; /* Було 2.5rem */
-		margin-bottom: 1.3rem; /* Було 1.5rem */
-		color: white;
-	}
-
-	.tab-intro {
-		font-size: 1rem;
-		color: rgba(255, 255, 255, 0.9);
-		line-height: 1.6;
-	}
-
-	.item-title {
-		font-size: 1.3rem; /* Було 1.5rem */
-		color: white;
-		margin: 0;
-	}
-
-	.mobile-text {
-		display: none;
-	}
-
 	@media (max-width: 768px) {
 		/* Clock mode on mobile: panels fly straight down */
 		.sea-container.clock-active .info-layout,
 		.sea-container.clock-active :global(.nav-controls-container) {
 			transform: translate(-50%, 120%);
-		}
-
-		.desktop-text {
-			display: none;
-		}
-
-		.mobile-text {
-			display: inline;
 		}
 
 		/* Адаптуємо головний блок щоб звільнити місце знизу */
@@ -790,49 +436,6 @@
 			overflow: visible; /* Щоб не відрізати тіні слайдів */
 			max-width: 100%;
 			height: calc(100dvh - 6.5rem); /* Місце для іконок знизу */
-		}
-		.chunk-content {
-			gap: calc(17px * var(--card-scale, 1));
-			height: auto;
-		}
-		.item-title {
-			font-size: calc(1.3rem * var(--card-scale, 1));
-		}
-		.item-desc {
-			font-size: calc(1rem * var(--card-scale, 1));
-			line-height: 1.5;
-		}
-		.item-desc :global(ul.custom-list) {
-			margin: calc(0.5rem * var(--card-scale, 1)) 0;
-			padding-left: calc(1.3rem * var(--card-scale, 1));
-		}
-		.item-desc :global(ul.custom-list li) {
-			margin-bottom: calc(0.25rem * var(--card-scale, 1));
-		}
-		.tab-title {
-			font-size: calc(2.1rem * var(--card-scale, 1));
-			margin-bottom: calc(1rem * var(--card-scale, 1));
-		}
-		.tab-intro {
-			font-size: calc(1rem * var(--card-scale, 1));
-			line-height: 1.6;
-		}
-		.project-img {
-			height: calc(136px * var(--card-scale, 1));
-		}
-
-		.hero-text {
-			font-size: calc(0.9rem * var(--card-scale, 1));
-		}
-		.project-content h3 {
-			font-size: calc(1.3rem * var(--card-scale, 1));
-		}
-		.project-desc {
-			font-size: calc(0.9rem * var(--card-scale, 1));
-		}
-		.project-feature {
-			font-size: calc(0.95rem * var(--card-scale, 1));
-			padding: calc(10px * var(--card-scale, 1));
 		}
 	}
 </style>
