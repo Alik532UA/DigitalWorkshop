@@ -99,7 +99,6 @@ export class LanguageState {
 			 * `SvelteURLSearchParams` тут ні до чого: об'єкт живе три рядки
 			 * всередині `init()` і на нього ніхто не підписаний.
 			 */
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const params = new URLSearchParams(window.location.search);
 			const asked = params.get('lang');
 

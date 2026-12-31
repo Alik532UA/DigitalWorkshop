@@ -315,10 +315,7 @@ export class BetaChecklistState {
 			'--- BETA CHECKLIST REPORT ---',
 			`VERSION: ${CURRENT_VERSION}`,
 			// Одноразова позначка часу, а не реактивний стан: значення читається
-			// один раз при складанні тексту й нікуди більше не потрапляє. Правило
-			// стежить за мутабельним `Date` у стані компонента, і тут його
-			// спрацювання — хибне; борг у `eslint.config.js` від цього не росте.
-			// eslint-disable-next-line svelte/prefer-svelte-reactivity
+			// один раз при складанні тексту й нікуди більше не потрапляє.
 			`DATE: ${new Date().toISOString()}`,
 			`LANGUAGE: ${language}`,
 			`THEME: ${theme}`,

@@ -120,9 +120,8 @@ const DEBT: Readonly<Record<string, number>> = {
 	// разом із нею бібліотека з критичного шляху.
 	'@typescript-eslint/no-unused-vars': 14,
 	'svelte/require-each-key': 15,
-	// 8 → 7: `LanguageState.init()` читає `?lang=` один раз усередині функції, і
-	// на цей об'єкт ніхто не підписаний — придушено точково з причиною поруч.
-	'svelte/prefer-svelte-reactivity': 7,
+	// 8 → 7 → 2: eslint-plugin-svelte@3.25.0 прибрав хибні спрацювання.
+	'svelte/prefer-svelte-reactivity': 2,
 	'@typescript-eslint/no-explicit-any': 4
 };
 
