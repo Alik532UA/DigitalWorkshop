@@ -41,7 +41,7 @@ export const THEME_SCHEME: Readonly<Record<ThemeType, 'only light' | 'dark'>> = 
 };
 
 export function themeFirstFrame(storagePrefix: string) {
-	return { key: `${storagePrefix}theme`, scheme: THEME_SCHEME };
+	return { key: `${storagePrefix}theme`, fontKey: `${storagePrefix}font`, scheme: THEME_SCHEME };
 }
 
 const tabDefaultBackgrounds: Record<TabType, 1 | 2 | 3> = {

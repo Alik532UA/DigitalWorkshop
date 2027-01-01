@@ -13,6 +13,7 @@
 	import iconMusicOn from '#lib/assets/tabler/music.svg?raw';
 	import iconMusicOff from '#lib/assets/tabler/music-off.svg?raw';
 	import { sanitizeSvg } from '#lib/security/sanitize.ts';
+	import FontToggle from '#lib/components/ui/FontToggle.svelte';
 
 	interface Props {
 		isMouseActive: boolean;
@@ -104,9 +105,7 @@
 	// mouse activity. Containment check keeps the menu open on its own clicks.
 	function handleWindowClick(event: MouseEvent) {
 		if (!isLangOpen) return;
-		if (langWrapper && !langWrapper.contains(event.target as Node)) {
-			closeLangMenu();
-		}
+		if (langWrapper && !langWrapper.contains(event.target as Node)) closeLangMenu();
 	}
 
 	$effect(() => {
@@ -226,6 +225,7 @@
 			</div>
 		{/if}
 	</div>
+	<FontToggle language={currentLanguage} />
 	<div class="audio-control-wrapper">
 		<button
 			class="icon-btn"
