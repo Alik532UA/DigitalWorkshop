@@ -13,7 +13,7 @@
 
 <div class="nav-controls-container">
 	<div class="sidebar-icons" style="--total-tabs: {state.tabsList.length};">
-		{#each state.tabIcons as tab, index}
+		{#each state.tabIcons as tab, index (tab.id)}
 			<div class="sidebar-item">
 				{#if state.currentTab === tab.id && state.totalSlides > 1}
 					<div
@@ -24,7 +24,7 @@
 							10 - state.totalSlides * 0.5
 						)}px;"
 					>
-						{#each Array(state.totalSlides) as _, i}
+						{#each Array(state.totalSlides) as _, i (i)}
 							<button
 								class="slide-dot"
 								class:active={state.currentIndex === i}

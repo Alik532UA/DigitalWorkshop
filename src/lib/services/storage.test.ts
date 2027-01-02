@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * «сховище відмовило», який живе до кінця сесії. Без скидання перший тест на
  * квоту вимкнув би сховище для решти файлу.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 function makeStorage(overrides: Partial<Storage> = {}): Storage {
 	const data = new Map<string, string>();
@@ -179,12 +179,12 @@ describe('storage', () => {
 describe('storage без браузера (SSR і prerender)', () => {
 	beforeEach(() => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: false, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: false, dev: false }));
 		vi.stubEnv('VITE_ENV', 'prod');
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.unstubAllGlobals();
 		vi.unstubAllEnvs();
 	});

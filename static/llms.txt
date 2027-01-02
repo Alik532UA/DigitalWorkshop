@@ -17,7 +17,7 @@
 
 ## Key Capabilities
 
-- Web application architecture with SvelteKit 2 and Svelte 5 runes.
+- Web application architecture with SvelteKit 3 and Svelte 5 runes.
 - Offline-first Progressive Web Apps (PWA) with fast prerendered delivery.
 - Comprehensive accessibility (WCAG 2.1 AA) and fluid design systems.
 - Generative Engine Optimization (GEO/LLMO) and Schema.org structured data.

@@ -17,7 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  *     на `prefers-color-scheme` не спрацьовувала ніколи. Мертвий код, який
  *     виглядав робочим.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 
 const KEY = 'digitalworkshop_theme';
 

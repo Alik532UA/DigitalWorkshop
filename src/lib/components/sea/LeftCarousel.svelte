@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { fade } from 'svelte/transition';
+	import type { Component } from 'svelte';
 	import { ExternalLink } from '@lucide/svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { track } from '#lib/services/analytics.ts';
@@ -8,7 +9,7 @@
 	interface Project {
 		id: string;
 		img: string;
-		icon: any;
+		icon: Component<{ size?: number; class?: string }>;
 		link: string;
 		tabs: string[];
 	}
@@ -63,8 +64,8 @@
 </script>
 
 {#snippet carouselItems()}
-	{#each [1, 2, 3, 4] as _}
-		{#each projects as p}
+	{#each [1, 2, 3, 4] as copy (copy)}
+		{#each projects as p (`${copy}-${p.id}`)}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- зовнішній URL проєкту -->
 			<a href={p.link}
 				target="_blank"

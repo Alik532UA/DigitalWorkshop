@@ -7,14 +7,13 @@
 	import { Check, Copy, Eye, RotateCcw, EyeOff } from '@lucide/svelte';
 	import { fade, scale } from 'svelte/transition';
 
+	const uid = $props.id();
+	let menu: HTMLElement | undefined = $state();
 	let copied = $state(false);
 	let fallbackReport = $state<string | null>(null);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
-	let showMenu = $state(false);
 	let isModalOpen = $state(false);
 	let userDismissed = $state(false);
-	let menuX = $state(16);
-	let menuY = $state(60);
 
 	const appVersion = logService.appVersion;
 
@@ -24,12 +23,6 @@
 	onDestroy(() => {
 		if (copyTimer) clearTimeout(copyTimer);
 	});
-
-	function handleGlobalKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape' && showMenu) {
-			showMenu = false;
-		}
-	}
 
 	async function copyReport() {
 		const report = logService.getReport();
@@ -46,47 +39,18 @@
 		}
 	}
 
-	function openMenu(e: MouseEvent) {
-		e.stopPropagation();
-		const target = e.currentTarget as HTMLElement | null;
-		const rect = target?.getBoundingClientRect();
-		if (rect) {
-			menuX = rect.left;
-			menuY = Math.max(8, rect.top - 180);
-		}
-		showMenu = !showMenu;
-	}
-
-	function handleCopyReport() {
-		showMenu = false;
-		void copyReport();
-	}
-
-	function handleViewErrors() {
-		showMenu = false;
-		isModalOpen = true;
-	}
-
-	function handleClearLogs() {
-		showMenu = false;
-		logService.clear();
+	function runAction(action: () => void) {
+		menu?.hidePopover();
+		action();
 	}
 
 	function handleHideBadge() {
-		showMenu = false;
 		userDismissed = true;
 		if (debugMode.enabled) {
 			debugMode.toggle();
 		}
 	}
 </script>
-
-<svelte:window
-	onkeydown={handleGlobalKeydown}
-	onclick={() => {
-		if (showMenu) showMenu = false;
-	}}
-/>
 
 {#if isVisible}
 	<div
@@ -108,15 +72,13 @@
 			class="log-fab"
 			class:has-errors={logService.errorCount > 0}
 			class:copied
-			onclick={openMenu}
+			popovertarget="{uid}-menu"
 			oncontextmenu={(e) => {
 				e.preventDefault();
-				openMenu(e);
+				menu?.togglePopover();
 			}}
 			title="Copy debug report — {appVersion} ({logService.errorCount} errors)"
 			aria-label="Copy debug report — {appVersion}"
-			aria-haspopup="menu"
-			aria-expanded={showMenu}
 			data-testid="app-version-value"
 		>
 			{#if copied}
@@ -129,60 +91,53 @@
 			<span class="version">{appVersion}</span>
 		</button>
 
-		{#if showMenu}
-			<div
-				class="context-menu"
-				role="menu"
-				tabindex="-1"
-				style="left: {menuX}px; top: {menuY}px;"
-				data-testid="service-badge-context-menu"
-				onclick={(e) => e.stopPropagation()}
-				onkeydown={(e) => {
-					if (e.key === 'Escape') showMenu = false;
-				}}
+		<!-- popover="auto": Escape і клік повз закривають меню без слухачів на window (DEBUGGING-v11). -->
+		<div
+			bind:this={menu}
+			id="{uid}-menu"
+			popover="auto"
+			class="context-menu"
+			role="group"
+			aria-label="Diagnostic actions"
+			data-testid="service-badge-context-menu"
+		>
+			<button
+				type="button"
+				class="menu-item"
+				onclick={() => runAction(() => void copyReport())}
+				data-testid="service-badge-copy-report-btn"
 			>
-				<button
-					type="button"
-					role="menuitem"
-					class="menu-item"
-					onclick={handleCopyReport}
-					data-testid="service-badge-copy-report-btn"
-				>
-					<Copy size={14} />
-					<span>Copy diagnostic report</span>
-				</button>
-				<button
-					type="button"
-					role="menuitem"
-					class="menu-item"
-					onclick={handleViewErrors}
-					data-testid="service-badge-view-errors-btn"
-				>
-					<Eye size={14} />
-					<span>View error logs ({logService.errorCount})</span>
-				</button>
-				<button
-					type="button"
-					role="menuitem"
-					class="menu-item"
-					onclick={handleClearLogs}
-					data-testid="service-badge-clear-btn"
-				>
-					<RotateCcw size={14} />
-					<span>Clear error logs</span>
-				</button>
-				<button
-					type="button"
-					role="menuitem"
-					class="menu-item menu-item--hide"
-					onclick={handleHideBadge}
-					data-testid="service-badge-hide-btn"
-				>
-					<EyeOff size={14} />
-					<span>Hide badge</span>
-				</button>
-			</div>
-		{/if}
+				<Copy size={14} />
+				<span>Copy diagnostic report</span>
+			</button>
+			<button
+				type="button"
+				class="menu-item"
+				onclick={() => runAction(() => (isModalOpen = true))}
+				data-testid="service-badge-view-errors-btn"
+			>
+				<Eye size={14} />
+				<span>View error logs ({logService.errorCount})</span>
+			</button>
+			<button
+				type="button"
+				class="menu-item"
+				onclick={() => runAction(() => logService.clear())}
+				data-testid="service-badge-clear-btn"
+			>
+				<RotateCcw size={14} />
+				<span>Clear error logs</span>
+			</button>
+			<button
+				type="button"
+				class="menu-item menu-item--hide"
+				onclick={() => runAction(handleHideBadge)}
+				data-testid="service-badge-hide-btn"
+			>
+				<EyeOff size={14} />
+				<span>Hide badge</span>
+			</button>
+		</div>
 
 		{#if isModalOpen}
 			{#await import('./ErrorLogModal.svelte') then { default: ErrorLogModal }}
@@ -289,18 +244,24 @@
 		resize: none;
 	}
 
+	/* Таблиця браузера центрує popover (inset: 0; margin: auto) — місце задано явно. */
 	.context-menu {
 		position: fixed;
+		inset: auto auto calc(56px + env(safe-area-inset-bottom)) 16px;
+		margin: 0;
 		z-index: 10000;
 		background: #1e1e24;
 		border: 1px solid rgba(255, 255, 255, 0.15);
 		border-radius: 10px;
 		padding: 6px;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+		min-width: 210px;
+	}
+
+	.context-menu:popover-open {
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-		min-width: 210px;
 	}
 
 	.menu-item {

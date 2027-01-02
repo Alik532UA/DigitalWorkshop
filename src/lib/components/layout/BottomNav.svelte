@@ -1,12 +1,11 @@
 <script lang="ts">
 	import { config } from '#lib/config.ts';
 	import { standMode } from '#lib/services/standMode.svelte.ts';
-	import { getTabs, getTheme } from '#lib/controllers/UiState.svelte.ts';
+	import { getTabs } from '#lib/controllers/UiState.svelte.ts';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { MessageSquare, Zap } from '@lucide/svelte';
 
 	const tabs = getTabs();
-	const theme = getTheme();
 
 	let orderText = $derived.by(() => {
 		if (tabs.current === 'about') return t.footer.order;

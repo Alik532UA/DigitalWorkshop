@@ -29,7 +29,7 @@ import { BetaChecklistState } from './BetaChecklistState.svelte';
  * життєвий цикл таймера. Змішати їх означало б тест, який червоніє з двох
  * різних причин і не каже, з якої.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 vi.stubGlobal('localStorage', {
 	getItem: vi.fn(() => null),

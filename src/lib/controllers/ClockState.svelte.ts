@@ -1,5 +1,3 @@
-import { storage } from '#lib/services/storage.ts';
-
 export class ClockState {
 	isActive = $state(false);
 	clockMode = $state(0); // 0: digital, 1: analog smooth, 2: analog sharp

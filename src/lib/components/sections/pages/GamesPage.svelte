@@ -14,7 +14,7 @@
 			<p class="intro-text">{t.tabs.games.intro}</p>
 
 			<div class="faq-list">
-				{#each t.tabs.games.faq as item}
+				{#each t.tabs.games.faq as item (item.q)}
 					<div class="faq-card glass card">
 						<div class="faq-q">
 							<CircleHelp size={22} class="accent-icon" />

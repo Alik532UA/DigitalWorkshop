@@ -5,31 +5,33 @@
 	const MODE_OPTIONS: ContactMode[] = ['messengers', 'adaptive', 'qr'];
 
 	let { qrStrings }: { qrStrings: QrStrings } = $props();
+	const groupName = $props.id();
 </script>
 
-<div class="stand-menu" data-testid="qr-stand-menu">
-	<span class="stand-menu-label">{qrStrings.modeLabel}</span>
-	<div class="ios-segmented" role="radiogroup" aria-label={qrStrings.modeLabel}>
+<fieldset class="stand-menu" data-testid="qr-stand-menu">
+	<legend class="stand-menu-label">{qrStrings.modeLabel}</legend>
+	<div class="ios-segmented">
 		{#each MODE_OPTIONS as modeOption (modeOption)}
-			<button
-				type="button"
-				role="radio"
-				aria-checked={standMode.mode === modeOption}
-				class="ios-segmented-btn"
-				class:active={standMode.mode === modeOption}
-				data-testid="qr-mode-{modeOption}-btn"
-				onclick={() => standMode.setMode(modeOption)}
-			>
-				{qrStrings.modeOptions[modeOption]}
-			</button>
+			<label class="ios-segmented-btn" class:active={standMode.mode === modeOption}>
+				<input
+					type="radio"
+					name={groupName}
+					value={modeOption}
+					checked={standMode.mode === modeOption}
+					data-testid="qr-mode-{modeOption}-option"
+					onchange={() => standMode.setMode(modeOption)}
+				/>
+				<span>{qrStrings.modeOptions[modeOption]}</span>
+			</label>
 		{/each}
 	</div>
 	<p class="stand-hint">{qrStrings.modeHints[standMode.mode]}</p>
-</div>
+</fieldset>
 
 <style>
 	.stand-menu {
 		width: 100%;
+		margin: 0;
 		padding: 12px;
 		border-radius: 16px;
 		background: rgba(128, 128, 128, 0.14);
@@ -38,9 +40,13 @@
 		flex-direction: column;
 		gap: 8px;
 		text-align: center;
+		min-inline-size: 0;
 	}
 
 	.stand-menu-label {
+		float: left;
+		width: 100%;
+		padding: 0;
 		font-size: 0.82rem;
 		font-weight: 600;
 		color: var(--text-secondary);
@@ -56,9 +62,13 @@
 	}
 
 	.ios-segmented-btn {
+		position: relative;
 		flex: 1 1 auto;
 		min-width: 0;
-		border: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid transparent;
 		background: transparent;
 		color: var(--text-primary);
 		font-size: 0.78rem;
@@ -74,10 +84,29 @@
 			box-shadow 0.2s ease;
 	}
 
+	.ios-segmented-btn input {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.ios-segmented-btn:has(:focus-visible) {
+		outline: 2px solid var(--focus-ring);
+		outline-offset: 2px;
+	}
+
 	.ios-segmented-btn.active {
 		background: rgba(255, 255, 255, 0.92);
 		color: #111827;
 		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+	}
+
+	@media (pointer: coarse) {
+		.ios-segmented-btn {
+			min-block-size: 44px;
+		}
 	}
 
 	.stand-hint {

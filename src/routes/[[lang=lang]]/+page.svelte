@@ -2,7 +2,6 @@
 	import { asset } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { untrack, onMount } from 'svelte';
-	import { browser } from '$app/env';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 	import { fly } from 'svelte/transition';
 	import { cubicOut, backIn } from 'svelte/easing';
@@ -129,7 +128,9 @@
 		};
 		window.addEventListener('popstate', onPopState);
 
-		state.isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
+		state.isIOS =
+			/iPad|iPhone|iPod/.test(navigator.userAgent) &&
+			!('MSStream' in window && Boolean((window as Window & { MSStream?: unknown }).MSStream));
 
 		// PERFORMANCE-v8, анти-патерни (HIGH): підписки без знімання тут не було
 		// зовсім. Ця сторінка — маршрут, а не сингтон: перехід на /2026-04/ і назад
@@ -282,11 +283,11 @@
 				{:else}
 					<TabIntroSlide {state} />
 
-					{#each state.activeChunks as chunk, i}
+					{#each state.activeChunks as chunk, i (`${state.currentTab}-chunk-${i}`)}
 						<TabDetailsSlide {state} items={chunk} index={i + 1} />
 					{/each}
 
-					{#each state.activeProjects as project, i}
+					{#each state.activeProjects as project, i (project.id)}
 						<ProjectSlide {state} {project} index={state.activeChunks.length + 1 + i} />
 					{/each}
 				{/if}

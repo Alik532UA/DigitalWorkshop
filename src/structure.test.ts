@@ -514,7 +514,6 @@ const OVERSIZED: Readonly<Record<string, number>> = {
 	'src/lib/i18n/LanguageState.svelte.ts': 431,
 	'src/lib/components/ui/ErrorLogModal.svelte': 311,
 	'src/lib/components/sea/MobileProjectsGallery.svelte': 307,
-	'src/lib/components/ui/LogCopyButton.svelte': 306,
 	'src/lib/components/ui/ContactDropdown.svelte': 304
 };
 

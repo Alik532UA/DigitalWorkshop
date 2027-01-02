@@ -3,7 +3,6 @@
 	import { cubicInOut } from 'svelte/easing';
 	import { getBackground, getMenu } from '#lib/controllers/UiState.svelte.ts';
 	import { hotkeys } from '#lib/services/hotkeys.svelte.ts';
-	import { t } from '#lib/i18n/LanguageState.svelte.ts';
 
 	const background = getBackground();
 	const menu = getMenu();
@@ -29,7 +28,7 @@
 		<div class="settings-group">
 			<span class="label">Background</span>
 			<div class="options debug-options">
-				{#each backgrounds as bg}
+				{#each backgrounds as bg (bg.id)}
 					<button class:active={background.type === bg.id} onclick={() => background.set(bg.id)}>
 						{bg.label()}
 					</button>

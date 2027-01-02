@@ -63,6 +63,7 @@
 		class="theme-opt"
 		class:active={theme.current === key}
 		data-theme-key={key}
+		data-testid="theme-{key}-btn"
 		onclick={() => theme.set(key)}
 		onpointerenter={(e) => previewOn(key, e)}
 		onpointerleave={previewOff}

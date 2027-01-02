@@ -13,7 +13,7 @@
 	// Spelled out rather than taken from page.url / $app/paths: these tags are
 	// read out of the prerendered HTML, where page.url.origin is SvelteKit's
 	// "sveltekit-prerender" placeholder, and `base` resolves to a relative "."
-	// that cannot be glued onto an absolute origin.
+	// that cannot be glued onto an absolute origin. Custom domain (CUSTOM-DOMAIN-v11).
 	const SITE_ORIGIN = 'https://digitalworkshop.pp.ua';
 	const SITE_BASE = '';
 

@@ -23,6 +23,8 @@
 export const A11Y_KNOWN: Record<string, readonly string[]> = {
 	home: [],
 	homeDark: [],
+	homeColorful: [],
+	archive: [],
 	betaChecklist: []
 };
 
@@ -30,5 +32,7 @@ export const A11Y_KNOWN: Record<string, readonly string[]> = {
 export const A11Y_BASELINE: Record<string, number> = {
 	home: 0,
 	homeDark: 0,
+	homeColorful: 0,
+	archive: 0,
 	betaChecklist: 0
 };

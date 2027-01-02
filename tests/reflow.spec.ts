@@ -44,8 +44,9 @@ const NARROW = { width: 320, height: 800 };
 /** Півпікселя допуску: `getBoundingClientRect` віддає дробові значення. */
 const SLACK = 0.5;
 
-const PAGES = [
+const PAGES: ReadonlyArray<{ key: string; url: string; ready?: string }> = [
 	{ key: 'головна', url: '/', ready: 'sea-hero-cta-btn' },
+	{ key: 'архів', url: '/2026-04/' },
 	{ key: 'чеклист', url: '/beta-test-checklists/', ready: 'beta-progress-value' }
 ];
 
@@ -53,7 +54,8 @@ for (const { key, url, ready } of PAGES) {
 	test(`${key}: 320 CSS px без горизонтального гортання`, async ({ page }) => {
 		await page.setViewportSize(NARROW);
 		await page.goto(url);
-		await expect(page.getByTestId(ready).first()).toBeVisible();
+		const target = ready ? page.getByTestId(ready).first() : page.locator('main');
+		await expect(target).toBeVisible();
 
 		const measured = await page.evaluate(
 			({ vw, slack }) => {

@@ -10,7 +10,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  *  2. **Логер не кидає.** Виняток усередині логера валить саме той код, який
  *     намагалися залогувати, — тобто гасить діагностику там, де вона потрібна.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 
 function makeSession(overrides: Partial<Storage> = {}): Storage {
 	const data = new Map<string, string>();

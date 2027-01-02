@@ -40,7 +40,7 @@ import { withoutComments } from '../../test-support/source-text';
  * після підстановки дають ще й свіжий синглтон на кожен тест — тобто перевірки
  * перестають залежати одна від одної.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 /** Мок сховища за зразком `storage.test.ts` — з `length`/`key`, як у справжнього. */
 function makeStorage(seed: Record<string, string> = {}): Storage {

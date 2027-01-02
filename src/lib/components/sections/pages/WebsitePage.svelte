@@ -14,7 +14,7 @@
 			<p class="intro-text">{t.tabs.website.intro}</p>
 
 			<div class="benefits-grid">
-				{#each t.tabs.website.benefits as benefit}
+				{#each t.tabs.website.benefits as benefit (benefit.h)}
 					<div class="benefit-card glass card">
 						<div class="benefit-icon"><CircleCheck size={24} /></div>
 						<h3>{benefit.h}</h3>

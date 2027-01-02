@@ -14,7 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  * виняток звідси обриває весь колбек — разом з ініціалізацією мови, вкладок,
  * теми, фону та аналітики.
  */
-vi.mock('$app/environment', () => ({ browser: true, dev: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: false }));
 
 const PREFIX = 'digitalworkshop_';
 
@@ -168,11 +168,11 @@ describe('міграція ключів без префікса', () => {
 describe('міграція без браузера (SSR і prerender)', () => {
 	beforeEach(() => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: false, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: false, dev: false }));
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.unstubAllGlobals();
 		vi.unstubAllEnvs();
 	});

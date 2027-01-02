@@ -61,8 +61,9 @@ describe('кнопки закриття (UI-ELEMENTS-v8 § 3)', () => {
 	 *     expect(tags.length, 'жодної кнопки закриття не знайдено').toBeGreaterThan(0);
 	 * Без нього наступне зникнення локатора не помітить ніхто.
 	 */
-	it('сканер живий — .svelte-файли читаються', () => {
+	it('сканер живий — .svelte-файли читаються і кнопки закриття знайдено', () => {
 		expect(SVELTE.length).toBeGreaterThan(10);
+		expect(tags.length, 'жодної кнопки закриття не знайдено').toBeGreaterThan(0);
 	});
 
 	/**

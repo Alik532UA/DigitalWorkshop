@@ -2,9 +2,18 @@ import { browser } from '$app/env';
 import { goto } from '$app/navigation';
 import { storage } from '#lib/services/storage.ts';
 import { getContext, setContext, untrack } from 'svelte';
+import {
+	THEMES,
+	THEME_KEY,
+	THEME_SCHEME,
+	isTheme,
+	themeFirstFrame,
+	type ThemeType
+} from './colorScheme';
+
+export { THEMES, THEME_KEY, THEME_SCHEME, isTheme, themeFirstFrame, type ThemeType };
 
 export type TabType = 'about' | 'website' | 'apps' | 'games' | 'promo';
-export type ThemeType = 'dark' | 'light' | 'colorful';
 
 export const tabColors: Record<TabType, string> = {
 	about: '#86efac', // Green
@@ -15,34 +24,6 @@ export const tabColors: Record<TabType, string> = {
 };
 
 export const tabOrder: TabType[] = ['website', 'apps', 'about', 'games', 'promo'];
-
-const themeOrder: ThemeType[] = ['dark', 'light', 'colorful'];
-
-/**
- * SECURITY-v8 § 1.3: схема ВІДКИДАЄ непридатне, а не підставляє значення.
- *
- * `params.get('theme') as ThemeType` було твердженням, а не перевіркою: `as`
- * нічого не звіряє, тож посилання `?theme=zzz` доводило рядок до
- * `setAttribute('data-theme', …)` і, найгірше, до `storage.set('theme', …)`.
- * Записане значення переживає перезавантаження, тому один такий клік ламав
- * тему відвідувачу назавжди — доти, доки він не здогадається почистити сховище.
- *
- * Той самий guard прикриває й сховище: у ньому вже може лежати сміття,
- * записане до цієї правки.
- */
-export function isTheme(value: unknown): value is ThemeType {
-	return typeof value === 'string' && themeOrder.includes(value as ThemeType);
-}
-
-export const THEME_SCHEME: Readonly<Record<ThemeType, 'only light' | 'dark'>> = {
-	dark: 'dark',
-	light: 'only light',
-	colorful: 'only light'
-};
-
-export function themeFirstFrame(storagePrefix: string) {
-	return { key: `${storagePrefix}theme`, fontKey: `${storagePrefix}font`, scheme: THEME_SCHEME };
-}
 
 const tabDefaultBackgrounds: Record<TabType, 1 | 2 | 3> = {
 	website: 3, // Shapes
@@ -362,7 +343,7 @@ export class MenuState {
 
 // Context keys
 const TABS_KEY = Symbol('tabs');
-const THEME_KEY = Symbol('theme');
+const THEME_CTX_KEY = Symbol('theme');
 const BACKGROUND_KEY = Symbol('background');
 const MENU_KEY = Symbol('menu');
 
@@ -378,7 +359,7 @@ export function setUiState(ownsTabParam: () => boolean) {
 	const menu = new MenuState();
 
 	setContext(TABS_KEY, tabs);
-	setContext(THEME_KEY, theme);
+	setContext(THEME_CTX_KEY, theme);
 	setContext(BACKGROUND_KEY, background);
 	setContext(MENU_KEY, menu);
 
@@ -490,7 +471,7 @@ export function getTabs(): TabState {
 	return fromContext<TabState>(TABS_KEY, 'getTabs');
 }
 export function getTheme(): ThemeState {
-	return fromContext<ThemeState>(THEME_KEY, 'getTheme');
+	return fromContext<ThemeState>(THEME_CTX_KEY, 'getTheme');
 }
 export function getBackground(): BackgroundState {
 	return fromContext<BackgroundState>(BACKGROUND_KEY, 'getBackground');

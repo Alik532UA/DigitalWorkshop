@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ExternalLink, Rocket, Code, Globe, Gamepad2, Box, FileUser } from '@lucide/svelte';
+	import { ExternalLink, Rocket, Globe, Gamepad2, Box, FileUser } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 	import SectionContainer from '../ui/SectionContainer.svelte';
 	import { t } from '#lib/i18n/LanguageState.svelte.ts';
@@ -43,7 +43,7 @@
 	<p class="portfolio-subtitle">{t.portfolio.subtitle}</p>
 
 	<div class="projects-grid">
-		{#each projects as p}
+		{#each projects as p (p.id)}
 			{@const data = t.portfolio.projects[p.id]}
 			<div class="project-card glass card">
 				<div class="project-img">

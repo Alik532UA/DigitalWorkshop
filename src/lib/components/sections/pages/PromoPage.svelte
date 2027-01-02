@@ -22,14 +22,14 @@
 				<p class="intro-text">{promo.intro}</p>
 
 				<div class="faq-list">
-					{#each promo.faq as item}
+					{#each promo.faq as item (item.q)}
 						<div class="faq-item glass card">
 							<div class="faq-q">
 								<CircleHelp size={22} class="accent-icon" />
 								<h4>{item.q}</h4>
 							</div>
 							<div class="faq-a">
-								{#each item.a.split('\n') as line}
+								{#each item.a.split('\n') as line, idx (`${item.q}-${idx}`)}
 									{#if line.trim().startsWith('*')}
 										<div class="faq-list-item">
 											<span class="bullet">•</span>

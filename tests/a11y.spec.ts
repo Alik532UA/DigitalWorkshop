@@ -67,9 +67,11 @@ async function audit(page: Page, key: string) {
 	expect(ids, `новий тип порушення, якого не було в базі (${key})`).toEqual(
 		[...A11Y_KNOWN[key]].sort()
 	);
+	// A11Y-AXE-BASELINE (v11): рахуємо ВУЗЛИ (nodes.length), а не лише кількість правил.
+	const nodes = results.violations.reduce((sum, v) => sum + v.nodes.length, 0);
 	expect(
-		results.violations.length,
-		`порушень побільшало (${key}): ${results.violations.map((v) => v.id).join(', ')}`
+		nodes,
+		`кількість порушених вузлів зросла (${key}): ${results.violations.map((v) => `${v.id}(${v.nodes.length})`).join(', ')}`
 	).toBeLessThanOrEqual(A11Y_BASELINE[key]);
 }
 
@@ -97,6 +99,26 @@ test.describe('темна тема', () => {
 		await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
 		await audit(page, 'homeDark');
 	});
+});
+
+/**
+ * Третя тема проєкту (`colorful`) — окремий прогін: контраст є властивістю
+ * пари кольорів, тож світла й темна теми нічого не гарантують для кольорової.
+ */
+test('головна сторінка (тема colorful) не має машинно-виявних порушень WCAG', async ({ page }) => {
+	await page.goto('/?theme=colorful');
+	await expect(page.getByTestId('sea-hero-cta-btn')).toBeVisible();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'colorful');
+	await audit(page, 'homeColorful');
+});
+
+/**
+ * Архівна сторінка `/2026-04/` — окремий макет із шапкою, боковими арками й секціями.
+ */
+test('архівна сторінка не має машинно-виявних порушень WCAG', async ({ page }) => {
+	await page.goto('/2026-04/');
+	await expect(page.locator('main')).toBeVisible();
+	await audit(page, 'archive');
 });
 
 /**

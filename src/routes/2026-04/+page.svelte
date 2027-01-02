@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { cubicOut, cubicIn } from 'svelte/easing';
 	import { getTabs, tabOrder } from '#lib/controllers/UiState.svelte.ts';
 
@@ -12,19 +11,6 @@
 	import AppsPage from '#lib/components/sections/pages/AppsPage.svelte';
 	import GamesPage from '#lib/components/sections/pages/GamesPage.svelte';
 	import PromoPage from '#lib/components/sections/pages/PromoPage.svelte';
-
-	let isMobile = $state(false);
-
-	onMount(() => {
-		const mediaQuery = window.matchMedia('(max-width: 768px)');
-		isMobile = mediaQuery.matches;
-
-		const handler = (e: MediaQueryListEvent) => {
-			isMobile = e.matches;
-		};
-		mediaQuery.addEventListener('change', handler);
-		return () => mediaQuery.removeEventListener('change', handler);
-	});
 
 	function arcTransition(
 		node: HTMLElement,
@@ -87,7 +73,7 @@
 			>
 				<div class="content-centering">
 					{#if tabs.current === 'about'}
-						<HeroSection {isMobile} />
+						<HeroSection />
 						<ProjectsSection />
 					{:else if tabs.current === 'website'}
 						<WebsitePage />

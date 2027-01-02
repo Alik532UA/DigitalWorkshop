@@ -11,7 +11,6 @@
 
 	const tabs = getTabs();
 	const background = getBackground();
-	let { isMobile = false }: { isMobile?: boolean } = $props();
 
 	function selectTab(tab: TabType) {
 		tabs.set(tab, background);

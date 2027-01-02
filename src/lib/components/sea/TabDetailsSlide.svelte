@@ -21,7 +21,7 @@
 
 <SeaSlide {state} {index}>
 	<div class="chunk-content" {@attach fitCard(state, langState.current)}>
-		{#each items as item}
+		{#each items as item, idx (`${index}-${idx}-${item.h ?? item.q ?? ''}`)}
 			<SlideCard {state} variant="content-item">
 				<h3 class="item-title">{item.h || item.q}</h3>
 				<div class="item-desc">

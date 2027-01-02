@@ -253,7 +253,7 @@
 				out:fly={{ y: 80, duration: 400, easing: cubicOut }}
 			>
 				<div class="marker-container">
-					{#each Array(12) as _, i}
+					{#each Array(12) as _, i (i)}
 						<div
 							class="marker"
 							class:bold={i % 3 === 0}

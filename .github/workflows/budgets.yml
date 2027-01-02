@@ -65,6 +65,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Node.js
         uses: actions/setup-node@v7
@@ -117,8 +119,8 @@ jobs:
               '(CI-CD-AND-TOOLS-v9 § 1.18). Числа й журнал стель — у',
               '`scripts/check-bundle.mjs`.',
               '',
-              'Приріст ДАНИХ — рутина: підняти `DATA_KB` разом із рядком у журналі.',
-              'Приріст КОДУ — рішення: спершу подивитися, що саме приїхало.'
+              'Приріст ДАНИХ — рутина: підняти `TOTAL_LIMIT_KB` разом із рядком у журналі.',
+              'Приріст КОДУ — рішення: спершу подивитися, що саме приїхало (`CODE_LIMIT_KB`).'
             ].join('\n');
 
             // Один відкритий Issue на цю тему, а не по одному на кожен push:

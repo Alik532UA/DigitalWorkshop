@@ -49,13 +49,13 @@ const context = readFileSync(join(ROOT, CONTEXT), 'utf8').replace(/\r\n/g, '\n')
 type Status = 'chosen' | 'not-applicable';
 
 /**
- * Склад `sveltekit-canon/selection_criteria/v9` (версія пакета 9.2) і рішення
+ * Склад `sveltekit-canon/selection_criteria/v11` (версія пакета 11.0) і рішення
  * щодо кожного optional-файлу тут.
  *
  * `priority` — з `canon.json` пакета: `core` і `recommended` не є предметом
  * вибору, тому в них немає `status`. Вибір робиться лише для `optional`.
  */
-const CANON_V9: Readonly<
+const CANON_V11: Readonly<
 	Record<string, { priority: 'core' | 'recommended' | 'optional'; status?: Status }>
 > = {
 	'AI-AGENT-PITFALLS': { priority: 'core' },
@@ -68,8 +68,11 @@ const CANON_V9: Readonly<
 
 	ACCESSIBILITY: { priority: 'recommended' },
 	'CI-CD-AND-TOOLS': { priority: 'recommended' },
+	DEBUGGING: { priority: 'recommended' },
+	DEPENDENCIES: { priority: 'recommended' },
 	'ERROR-HANDLING': { priority: 'recommended' },
 	'FLUID-SIZING': { priority: 'recommended' },
+	I18N: { priority: 'recommended' },
 	PERFORMANCE: { priority: 'recommended' },
 	SEO: { priority: 'recommended' },
 	'STORAGE-NAMESPACE': { priority: 'recommended' },
@@ -77,20 +80,19 @@ const CANON_V9: Readonly<
 	'UI-ELEMENTS': { priority: 'recommended' },
 	'UI-UX': { priority: 'recommended' },
 
+	'AI-PROVIDERS': { priority: 'optional', status: 'not-applicable' },
 	ANALYTICS: { priority: 'optional', status: 'chosen' },
 	'BETA-CHECKLIST': { priority: 'optional', status: 'chosen' },
-	DEBUGGING: { priority: 'optional', status: 'chosen' },
-	DEPENDENCIES: { priority: 'optional', status: 'chosen' },
+	'CLOUD-DATABASE': { priority: 'optional', status: 'not-applicable' },
+	'CUSTOM-DOMAIN': { priority: 'optional', status: 'chosen' },
+	'DEPLOY-ENVIRONMENTS': { priority: 'optional', status: 'not-applicable' },
+	'DESKTOP-TAURI': { priority: 'optional', status: 'not-applicable' },
 	DOCUMENTATION: { priority: 'optional', status: 'chosen' },
 	HOTKEYS: { priority: 'optional', status: 'chosen' },
-	I18N: { priority: 'optional', status: 'chosen' },
 	OBSERVABILITY: { priority: 'optional', status: 'chosen' },
-	VERSIONING: { priority: 'optional', status: 'chosen' },
-
-	'AI-PROVIDERS': { priority: 'optional', status: 'not-applicable' },
-	'CLOUD-DATABASE': { priority: 'optional', status: 'not-applicable' },
-	'CUSTOM-DOMAIN': { priority: 'optional', status: 'not-applicable' },
-	'DEPLOY-ENVIRONMENTS': { priority: 'optional', status: 'not-applicable' }
+	PWA: { priority: 'optional', status: 'not-applicable' },
+	'REALTIME-SESSIONS': { priority: 'optional', status: 'not-applicable' },
+	VERSIONING: { priority: 'optional', status: 'chosen' }
 };
 
 /** Файли, що вийшли з пакета у v9 і живуть тепер у `product_criteria/v1`. */
@@ -138,9 +140,9 @@ const CORPUS = ['src', 'scripts', 'tests', 'docs']
 	.filter((f) => /\.(ts|js|mjs|svelte|css|md)$/.test(f))
 	.map((f) => ({ file: f.slice(toPosix(ROOT).length + 1), text: readFileSync(f, 'utf8') }));
 
-/** Скільки файлів корпусу цитують цей файл пакета. Мажор `v8`/`v9` — обидва. */
+/** Скільки файлів корпусу цитують цей файл пакета. Мажор `v8`–`v11`. */
 const mentionsOf = (name: string) =>
-	CORPUS.filter(({ text }) => new RegExp(`${name}-v([89]|10)`).test(text)).length;
+	CORPUS.filter(({ text }) => new RegExp(`${name}-v([89]|1[01])`).test(text)).length;
 
 describe('перевірка жива', () => {
 	it('розділ вибору й корпус прочитано', () => {
@@ -152,7 +154,7 @@ describe('перевірка жива', () => {
 	});
 
 	it('ознака жива: хоча б один файл пакета справді цитується', () => {
-		const cited = Object.keys(CANON_V9).filter((name) => mentionsOf(name) > 0);
+		const cited = Object.keys(CANON_V11).filter((name) => mentionsOf(name) > 0);
 		expect(
 			cited.length,
 			'жоден файл пакета не цитується в коді — регулярка ознаки зламана, ' +
@@ -160,15 +162,15 @@ describe('перевірка жива', () => {
 		).toBeGreaterThan(10);
 	});
 
-	it('реєстр повний: 30 файлів пакета v9', () => {
-		// Число з `canon.json` пакета (версія 9.2). Розходження означає, що пакет
+	it('реєстр повний: 33 файли пакета v11', () => {
+		// Число з `canon.json` пакета (версія 11.0). Розходження означає, що пакет
 		// змінився, а реєстр — ні.
-		expect(Object.keys(CANON_V9).length).toBe(30);
+		expect(Object.keys(CANON_V11).length).toBe(33);
 	});
 });
 
 describe('вибір optional-файлів звірений із документом', () => {
-	const optional = Object.entries(CANON_V9).filter(([, v]) => v.priority === 'optional');
+	const optional = Object.entries(CANON_V11).filter(([, v]) => v.priority === 'optional');
 
 	it('кожен optional-файл названий у документі', () => {
 		const missing = optional
@@ -198,7 +200,7 @@ describe('вибір optional-файлів звірений із докумен�
 
 	it('жоден core- чи recommended-файл не оголошений необовʼязковим', () => {
 		const notApplicableBlock = CHOICE_LIST.slice(CHOICE_LIST.indexOf('Не застосовуються'));
-		const wrong = Object.entries(CANON_V9)
+		const wrong = Object.entries(CANON_V11)
 			.filter(([, v]) => v.priority !== 'optional')
 			.map(([name]) => name)
 			.filter((name) => new RegExp(`\`${name}\``).test(notApplicableBlock));
@@ -226,7 +228,7 @@ describe('вибір optional-файлів звірений із докумен�
 
 describe('ознака розходження: згадки в коді (аудит 2026-08-28)', () => {
 	it('обраний файл цитується хоча б раз', () => {
-		const silent = Object.entries(CANON_V9)
+		const silent = Object.entries(CANON_V11)
 			.filter(([, v]) => v.status === 'chosen')
 			.map(([name]) => name)
 			.filter((name) => mentionsOf(name) === 0);
@@ -238,7 +240,7 @@ describe('ознака розходження: згадки в коді (ауд�
 	});
 
 	it('файл «не застосовується» не цитується ніде', () => {
-		const contradicted = Object.entries(CANON_V9)
+		const contradicted = Object.entries(CANON_V11)
 			.filter(([, v]) => v.status === 'not-applicable')
 			.map(([name]) => ({ name, mentions: mentionsOf(name) }))
 			.filter(({ mentions }) => mentions > 0)

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getTheme, getBackground, getTabs } from '#lib/controllers/UiState.svelte.ts';
+	import { getTheme, getTabs } from '#lib/controllers/UiState.svelte.ts';
 	import { getLanguage } from '#lib/i18n/LanguageState.svelte.ts';
 	import { Sun, Moon, Palette } from '@lucide/svelte';
 	import RightSideArcSvg from './RightSideArcSvg.svelte';
@@ -8,17 +8,8 @@
 	import { spring } from 'svelte/motion';
 
 	const theme = getTheme();
-	const background = getBackground();
 	const tabs = getTabs();
 	const language = getLanguage();
-
-	function selectBackground(type: 0 | 1 | 2 | 3) {
-		background.set(type);
-	}
-
-	let ThemeIcon = $derived(
-		theme.current === 'colorful' ? Palette : theme.current === 'dark' ? Moon : Sun
-	);
 
 	let h = $state(0);
 	let w = $state(0);

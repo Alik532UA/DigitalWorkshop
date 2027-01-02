@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { focusTrap } from '#lib/utils/focusTrap.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
 	import { Bug, Check, Copy, Trash2, X } from '@lucide/svelte';
 	import { onDestroy } from 'svelte';
@@ -15,6 +14,7 @@
 	let activeFilter = $state<FilterType>('all');
 	let copied = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
+	let dialog: HTMLDialogElement | undefined = $state();
 
 	const labelClose = 'Close';
 
@@ -28,6 +28,13 @@
 			.slice()
 			.reverse()
 	);
+
+	$effect(() => {
+		const el = dialog;
+		if (!el) return;
+		if (isOpen && !el.open) el.showModal();
+		else if (!isOpen && el.open) el.close();
+	});
 
 	onDestroy(() => {
 		if (copyTimer) clearTimeout(copyTimer);
@@ -43,171 +50,159 @@
 			logService.warn?.('ui', 'Failed to copy error report', error);
 		}
 	}
-
-	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape') {
-			event.preventDefault();
-			onclose();
-		}
-	}
 </script>
 
-{#if isOpen}
-	<div
-		class="modal-backdrop"
-		role="dialog"
-		aria-modal="true"
-		aria-labelledby="error-log-modal-title"
-		data-testid="error-log-modal-overlay"
-		tabindex="-1"
-		onclick={(e) => {
-			if (e.target === e.currentTarget) onclose();
-		}}
-		onkeydown={handleKeydown}
-		use:focusTrap
-	>
-		<div class="modal-card" data-testid="error-log-modal-container">
-			<div class="modal-header" data-testid="error-log-modal-header">
-				<div class="header-left">
-					<div class="icon-wrap"><Bug size={18} /></div>
-					<div>
-						<h2 id="error-log-modal-title" class="modal-title" data-testid="error-log-modal-title">
-							Error and Event Log
-						</h2>
-						<span class="version-badge">v{logService.appVersion}</span>
-					</div>
+<!-- Нативний <dialog> (showModal): focus trap, Escape і backdrop забезпечує браузер (DEBUGGING-v11). -->
+<dialog
+	bind:this={dialog}
+	class="modal-card"
+	aria-labelledby="error-log-modal-title"
+	data-testid="error-log-modal-overlay"
+	{onclose}
+	onclick={(e) => {
+		if (e.target === e.currentTarget) onclose();
+	}}
+>
+	<div class="modal-inner" data-testid="error-log-modal-container">
+		<div class="modal-header" data-testid="error-log-modal-header">
+			<div class="header-left">
+				<div class="icon-wrap"><Bug size={18} /></div>
+				<div>
+					<h2 id="error-log-modal-title" class="modal-title" data-testid="error-log-modal-title">
+						Error and Event Log
+					</h2>
+					<span class="version-badge">v{logService.appVersion}</span>
 				</div>
+			</div>
+			<button
+				type="button"
+				class="btn-close"
+				onclick={onclose}
+				aria-label={labelClose}
+				data-testid="error-log-modal-close-btn"
+			>
+				<X size={18} />
+			</button>
+		</div>
+
+		<div class="modal-toolbar">
+			<div class="tabs" role="tablist" data-testid="error-log-modal-tabs">
 				<button
 					type="button"
-					class="btn-close"
-					onclick={onclose}
-					aria-label={labelClose}
-					data-testid="error-log-modal-close-btn"
+					role="tab"
+					aria-selected={activeFilter === 'all'}
+					class="tab"
+					class:tab--active={activeFilter === 'all'}
+					onclick={() => (activeFilter = 'all')}
+					data-testid="error-log-modal-all-tab"
 				>
-					<X size={18} />
+					All <span class="tab-badge tab-badge--all">{allLogs.length}</span>
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeFilter === 'error'}
+					class="tab"
+					class:tab--active={activeFilter === 'error'}
+					onclick={() => (activeFilter = 'error')}
+					data-testid="error-log-modal-error-tab"
+				>
+					Errors <span class="tab-badge tab-badge--error">{errorCount}</span>
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeFilter === 'warn'}
+					class="tab"
+					class:tab--active={activeFilter === 'warn'}
+					onclick={() => (activeFilter = 'warn')}
+					data-testid="error-log-modal-warn-tab"
+				>
+					Warnings <span class="tab-badge tab-badge--warn">{warnCount}</span>
+				</button>
+				<button
+					type="button"
+					role="tab"
+					aria-selected={activeFilter === 'info'}
+					class="tab"
+					class:tab--active={activeFilter === 'info'}
+					onclick={() => (activeFilter = 'info')}
+					data-testid="error-log-modal-info-tab"
+				>
+					Info <span class="tab-badge tab-badge--info">{infoCount}</span>
 				</button>
 			</div>
 
-			<div class="modal-toolbar">
-				<div class="tabs" role="tablist" data-testid="error-log-modal-tabs">
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeFilter === 'all'}
-						class="tab"
-						class:tab--active={activeFilter === 'all'}
-						onclick={() => (activeFilter = 'all')}
-						data-testid="error-log-modal-all-tab"
-					>
-						All <span class="tab-badge tab-badge--all">{allLogs.length}</span>
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeFilter === 'error'}
-						class="tab"
-						class:tab--active={activeFilter === 'error'}
-						onclick={() => (activeFilter = 'error')}
-						data-testid="error-log-modal-error-tab"
-					>
-						Errors <span class="tab-badge tab-badge--error">{errorCount}</span>
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeFilter === 'warn'}
-						class="tab"
-						class:tab--active={activeFilter === 'warn'}
-						onclick={() => (activeFilter = 'warn')}
-						data-testid="error-log-modal-warn-tab"
-					>
-						Warnings <span class="tab-badge tab-badge--warn">{warnCount}</span>
-					</button>
-					<button
-						type="button"
-						role="tab"
-						aria-selected={activeFilter === 'info'}
-						class="tab"
-						class:tab--active={activeFilter === 'info'}
-						onclick={() => (activeFilter = 'info')}
-						data-testid="error-log-modal-info-tab"
-					>
-						Info <span class="tab-badge tab-badge--info">{infoCount}</span>
-					</button>
-				</div>
-
-				<div class="actions">
-					<button
-						type="button"
-						class="btn-action"
-						class:btn-action--copied={copied}
-						onclick={handleCopy}
-						data-testid="error-log-modal-copy-btn"
-					>
-						{#if copied}<Check size={14} /><span>Copied</span>{:else}<Copy size={14} /><span
-								>Copy report</span
-							>{/if}
-					</button>
-					<button
-						type="button"
-						class="btn-action btn-action--danger"
-						onclick={() => logService.clear()}
-						disabled={allLogs.length === 0}
-						data-testid="error-log-modal-clear-btn"
-					>
-						<Trash2 size={14} /><span>Clear</span>
-					</button>
-				</div>
-			</div>
-
-			<div class="modal-body" data-testid="error-log-modal-list">
-				{#if filteredList.length === 0}
-					<div class="empty-state" data-testid="error-log-modal-empty-message">
-						<Check size={28} class="empty-icon" />
-						<p class="empty-text">Log is empty. No events recorded!</p>
-					</div>
-				{:else}
-					<div class="event-list">
-						{#each filteredList as item, idx (idx)}
-							<ErrorLogItem {item} />
-						{/each}
-					</div>
-				{/if}
+			<div class="actions">
+				<button
+					type="button"
+					class="btn-action"
+					class:btn-action--copied={copied}
+					onclick={handleCopy}
+					data-testid="error-log-modal-copy-btn"
+				>
+					{#if copied}<Check size={14} /><span>Copied</span>{:else}<Copy size={14} /><span
+							>Copy report</span
+						>{/if}
+				</button>
+				<button
+					type="button"
+					class="btn-action btn-action--danger"
+					onclick={() => logService.clear()}
+					disabled={allLogs.length === 0}
+					data-testid="error-log-modal-clear-btn"
+				>
+					<Trash2 size={14} /><span>Clear</span>
+				</button>
 			</div>
 		</div>
+
+		<div class="modal-body" data-testid="error-log-modal-list">
+			{#if filteredList.length === 0}
+				<div class="empty-state" data-testid="error-log-modal-empty-message">
+					<Check size={28} class="empty-icon" />
+					<p class="empty-text">Log is empty. No events recorded!</p>
+				</div>
+			{:else}
+				<div class="event-list">
+					{#each filteredList as item, idx (`${item.timestamp}-${item.category}-${item.level}-${idx}`)}
+						<ErrorLogItem {item} />
+					{/each}
+				</div>
+			{/if}
+		</div>
 	</div>
-{/if}
+</dialog>
 
 <style>
-	.modal-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: 10001;
-		background: rgba(0, 0, 0, 0.7);
-		backdrop-filter: blur(6px);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 16px;
-	}
 	.modal-card {
 		background: #18181b;
 		color: #f4f4f5;
 		border: 1px solid rgba(255, 255, 255, 0.15);
 		border-radius: 16px;
-		width: 100%;
-		max-width: 800px;
+		width: min(800px, calc(100vw - 32px));
 		max-height: 85dvh;
-		display: flex;
-		flex-direction: column;
+		padding: 0;
+		margin: auto;
 		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 		overflow: hidden;
+	}
+	.modal-card::backdrop {
+		background: rgba(0, 0, 0, 0.7);
+		backdrop-filter: blur(6px);
+	}
+	.modal-inner {
+		display: flex;
+		flex-direction: column;
+		max-height: 85dvh;
 	}
 	.modal-header,
 	.modal-toolbar {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 8px;
 		padding: 10px 16px;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 	}

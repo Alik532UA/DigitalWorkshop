@@ -19,6 +19,7 @@ const ALL_TABS = [
 	{ id: 'promo', icon: iconHeart }
 ];
 
+type TabDetail = { h?: string; p?: string; q?: string; a?: string };
 export class SeaPageState {
 	// Constants
 	LEFT_PANEL_SCROLL_RATIO = 0.4;
@@ -107,7 +108,8 @@ export class SeaPageState {
 		const tabData = t.tabs[this.currentTab as keyof typeof t.tabs];
 		// tabs.promo is absent outside Ukrainian, so a stale tab id must not throw
 		if (!tabData) return [];
-		const items = (tabData as any).benefits || (tabData as any).faq || [];
+		const { benefits, faq } = tabData as { benefits?: TabDetail[]; faq?: TabDetail[] };
+		const items = benefits || faq || [];
 
 		const result = [];
 		let currentChunk = [];

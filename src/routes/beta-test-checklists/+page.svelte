@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { Path } from '$app/types';
 	import { getLanguage } from '#lib/i18n/LanguageState.svelte.ts';
@@ -14,8 +15,8 @@
 	/**
 	 * Сторінка чеклиста бета-тестування (BETA-CHECKLIST-v8).
 	 *
-	 * Службова: немає в меню, немає в sitemap, `noindex, nofollow`, `Disallow` у
-	 * robots.txt, без canonical і без hreflang. Перелік прихованих маршрутів —
+	 * Службова: немає в меню, немає в sitemap, `noindex, nofollow`, без `Disallow` у
+	 * robots.txt (BETA-NOINDEX-OVER-DISALLOW), без canonical і без hreflang. Перелік прихованих маршрутів —
 	 * один, у `src/lib/i18n/routing.ts`; SEO-компонент читає його звідти, а
 	 * `npm run check:build` перевіряє в ЗІБРАНОМУ HTML протилежне до звичайної
 	 * сторінки (§ 5.5).
@@ -37,7 +38,8 @@
 		if (typeof window !== 'undefined') {
 			const url = new URL(window.location.href);
 			url.searchParams.set('tab', id);
-			window.history.replaceState(window.history.state, '', url.href);
+			// eslint-disable-next-line svelte/no-navigation-without-resolve -- поточний URL разом із базою та іншими параметрами
+			void goto(url.toString(), { shallow: true, replace: true });
 		}
 	}
 

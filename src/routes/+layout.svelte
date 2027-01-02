@@ -1,14 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import {
-		setUiState,
-		getTabs,
-		getTheme,
-		getBackground,
-		getMenu,
-		themeFirstFrame
-	} from '#lib/controllers/UiState.svelte.ts';
+	import { setUiState, themeFirstFrame } from '#lib/controllers/UiState.svelte.ts';
 	import { setLanguageState } from '#lib/i18n/LanguageState.svelte.ts';
 	import { page, updated } from '$app/state';
 	import { LANGUAGE_ROUTE_ID } from '#lib/i18n/routing.ts';

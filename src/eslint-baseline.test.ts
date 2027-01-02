@@ -113,16 +113,14 @@ describe('базовий набір ESLint (CODE-QUALITY-v8 § 6.4.1)', () => {
  */
 const DEBT: Readonly<Record<string, number>> = {
 	'svelte/no-navigation-without-resolve': 0,
-	// 16 → 15: у `education.ts` зник невикористаний `type EducationItem` разом
-	// із рантайм-схемами реєстрів (SVELTEKIT-DATA-v9 § 7.3 `SKD-SATISFIES`).
-	// 15 → 14: `TranslationSchema` — саме той випадок, який це правило й
-	// називало вголос: «assigned a value but only used as a type». Схема пішла,
-	// разом із нею бібліотека з критичного шляху.
-	'@typescript-eslint/no-unused-vars': 14,
-	'svelte/require-each-key': 15,
-	// 8 → 7 → 2: eslint-plugin-svelte@3.25.0 прибрав хибні спрацювання.
+	// 16 → 15 → 14 → 0: усі невикористані імпорти, змінні й пропси прибрано.
+	'@typescript-eslint/no-unused-vars': 0,
+	// 15 → 0: кожен {#each} має явний ключ.
+	'svelte/require-each-key': 0,
+	// 8 → 7 → 2: локальні не-реактивні Map/URL (pointer tracking / snapshot адреси).
 	'svelte/prefer-svelte-reactivity': 2,
-	'@typescript-eslint/no-explicit-any': 4
+	// 4 → 0: замінено на Component / Window & { MSStream?: unknown } / типізований tabData.
+	'@typescript-eslint/no-explicit-any': 0
 };
 
 describe('борг ESLint — число, що лише спадає (CODE-QUALITY-v8 § 6.4.1)', () => {
