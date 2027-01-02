@@ -5,28 +5,28 @@ import { storage } from '#lib/services/storage.ts';
 const ZAKON_LANGUAGES: readonly string[] = ['uk', 'en', 'en-us', 'pl', 'ga', 'kos', 'pon', 'yap'];
 
 class FontState {
-	/** Типовий шрифт — Zakon; «ні» лише тоді, коли людина сама його вимкнула. */
-	zakon = $state(true);
+	/** Zakon замість типового шрифту: «так» лише тоді, коли людина сама увімкнула. */
+	zakon = $state(false);
 
 	supports(language: string): boolean {
 		return ZAKON_LANGUAGES.includes(language);
 	}
 
 	init(): void {
-		this.zakon = storage.get('font') !== 'previous';
+		this.zakon = storage.get('font') === 'zakon';
 		this.apply();
 	}
 
 	toggle(): void {
 		this.zakon = !this.zakon;
-		storage.set('font', this.zakon ? 'zakon' : 'previous');
+		storage.set('font', this.zakon ? 'zakon' : 'default');
 		this.apply();
 	}
 
 	private apply(): void {
 		if (!browser) return;
-		if (this.zakon) document.documentElement.removeAttribute('data-font');
-		else document.documentElement.setAttribute('data-font', 'previous');
+		if (this.zakon) document.documentElement.setAttribute('data-font', 'zakon');
+		else document.documentElement.removeAttribute('data-font');
 	}
 }
 
